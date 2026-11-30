@@ -15,11 +15,6 @@
 
     <style>
 
-        /* =====================================
-           KARAKUS — PROJECTS
-           Editorial Portfolio
-        ===================================== */
-
         :root {
             --paper: #faf9f6;
             --ink: #292623;
@@ -37,17 +32,8 @@
 
         html {
             scroll-behavior: smooth;
-
-            /* Native snapping for touch screens
-               and browsers without JavaScript */
-
             scroll-snap-type: y mandatory;
         }
-
-        /*
-           Desktop scroll is controlled by JS
-           so its duration can be adjusted.
-        */
 
         html.controlled-scroll {
             scroll-snap-type: none;
@@ -57,10 +43,8 @@
         body {
             background: var(--paper);
             color: var(--ink);
-
             font-family: var(--serif);
             font-weight: 400;
-
             -webkit-font-smoothing: antialiased;
         }
 
@@ -80,7 +64,7 @@
 
 
         /* =====================================
-           HEADER — TOP LEFT
+           HEADER
         ===================================== */
 
         .site-header {
@@ -95,13 +79,11 @@
             align-items: flex-start;
 
             padding: 22px 4%;
-
             background: var(--paper);
         }
 
         .site-brand {
             font-family: var(--serif);
-
             font-size: 23px;
             font-weight: 400;
 
@@ -140,7 +122,6 @@
             display: block;
 
             font-family: var(--serif);
-
             font-size: 13px;
             font-weight: 400;
 
@@ -183,7 +164,6 @@
 
         .secondary-menu a {
             font-family: var(--serif);
-
             font-size: 13px;
             font-weight: 400;
 
@@ -202,8 +182,6 @@
 
         /* =====================================
            PROJECT PANELS
-
-           One complete screen per project
         ===================================== */
 
         .project-panel {
@@ -230,13 +208,6 @@
 
         /* =====================================
            PROJECT COMPOSITION
-
-           Larger image area
-
-           Left: image
-           Right: information
-
-           Bottom edges aligned
         ===================================== */
 
         .project-stage {
@@ -257,8 +228,6 @@
 
         /* =====================================
            PROJECT IMAGE
-
-           Larger, editorial presentation
         ===================================== */
 
         .project-visual {
@@ -309,7 +278,6 @@
 
         .image-frame.is-empty {
             min-height: 50vh;
-
             background: #e8e5e0;
         }
 
@@ -328,16 +296,10 @@
 
         /* =====================================
            PROJECT INFORMATION
-
-           Name: 14px
-           Category: 12px
-           Year: 12px
-           More info: 12px
         ===================================== */
 
         .project-information {
             width: 100%;
-
             align-self: end;
 
             margin: 0;
@@ -345,7 +307,7 @@
         }
 
 
-        /* Name closer to category */
+        /* NAME — MORE LETTER SPACING */
 
         .project-information h2 {
             font-family: var(--serif);
@@ -353,11 +315,14 @@
             font-size: 14px;
             font-weight: 400;
 
-            letter-spacing: 0;
+            letter-spacing: 0.14em;
             line-height: 1.25;
 
             margin-bottom: 1px;
         }
+
+
+        /* TYPE — TITLE CASE */
 
         .project-category {
             font-family: var(--serif);
@@ -368,12 +333,13 @@
             letter-spacing: 0.015em;
             line-height: 1.5;
 
+            text-transform: none;
+
             color: var(--ink);
         }
 
 
-        /* Year and More info grouped together,
-           slightly indented to the right */
+        /* YEAR + MORE INFO */
 
         .project-secondary {
             margin-top: 6px;
@@ -459,9 +425,6 @@
                 font-size: 19px;
             }
 
-
-            /* Horizontal project menu */
-
             .project-menu {
                 top: 65px;
 
@@ -484,9 +447,6 @@
                 letter-spacing: 0.015em;
             }
 
-
-            /* Bottom menu */
-
             .secondary-menu {
                 left: 5%;
                 bottom: 18px;
@@ -499,15 +459,11 @@
                 font-size: 11px;
             }
 
-
-            /* Mobile project layout */
-
             .project-panel {
                 height: 100svh;
                 min-height: 560px;
 
                 display: flex;
-
                 padding: 135px 6% 80px;
             }
 
@@ -518,7 +474,6 @@
                 grid-template-rows: auto auto;
 
                 gap: 18px;
-
                 align-items: center;
             }
 
@@ -544,6 +499,7 @@
 
             .project-information h2 {
                 font-size: 14px;
+                letter-spacing: 0.14em;
                 margin-bottom: 1px;
             }
 
@@ -586,10 +542,7 @@
 
 <body>
 
-
-    <!-- =====================================
-         HEADER
-    ===================================== -->
+    <!-- HEADER -->
 
     <header class="site-header">
 
@@ -600,9 +553,7 @@
     </header>
 
 
-    <!-- =====================================
-         PROJECT MENU
-    ===================================== -->
+    <!-- PROJECT MENU -->
 
     <nav class="project-menu"
          aria-label="Project selection">
@@ -626,9 +577,7 @@
     </nav>
 
 
-    <!-- =====================================
-         BOTTOM LEFT MENU
-    ===================================== -->
+    <!-- BOTTOM LEFT MENU -->
 
     <nav class="secondary-menu"
          aria-label="Secondary navigation">
@@ -647,9 +596,7 @@
     <main>
 
 
-        <!-- =====================================
-             SERENITY
-        ===================================== -->
+        <!-- SERENITY -->
 
         <section class="project-panel" id="serenity">
 
@@ -680,7 +627,7 @@
                     <h2>SERENITY</h2>
 
                     <p class="project-category">
-                        YACHT DESIGN CONCEPT
+                        Yacht Design Concept
                     </p>
 
                     <div class="project-secondary">
@@ -704,9 +651,7 @@
 
 
 
-        <!-- =====================================
-             AMICHE
-        ===================================== -->
+        <!-- AMICHE -->
 
         <section class="project-panel" id="amiche">
 
@@ -737,7 +682,7 @@
                     <h2>AMICHE</h2>
 
                     <p class="project-category">
-                        60M MOTOR YACHT
+                        60m Motor Yacht
                     </p>
 
                     <div class="project-secondary">
@@ -761,9 +706,7 @@
 
 
 
-        <!-- =====================================
-             KAI
-        ===================================== -->
+        <!-- KAI -->
 
         <section class="project-panel" id="kai">
 
@@ -794,7 +737,7 @@
                     <h2>KAI</h2>
 
                     <p class="project-category">
-                        24M SAILING YACHT
+                        24m Sailing Yacht
                     </p>
 
                     <div class="project-secondary">
@@ -818,9 +761,7 @@
 
 
 
-        <!-- =====================================
-             PHOENIX
-        ===================================== -->
+        <!-- PHOENIX -->
 
         <section class="project-panel" id="phoenix">
 
@@ -851,7 +792,7 @@
                     <h2>PHOENIX</h2>
 
                     <p class="project-category">
-                        42M MOTOR YACHT
+                        42m Motor Yacht
                     </p>
 
                     <div class="project-secondary">
@@ -873,13 +814,12 @@
 
         </section>
 
-
     </main>
 
 
 
     <!-- =====================================
-         SMOOTH PROJECT-TO-PROJECT NAVIGATION
+         SMOOTH PROJECT NAVIGATION
     ===================================== -->
 
     <script>
@@ -900,16 +840,6 @@
             "(min-width: 701px) and (hover: hover) and (pointer: fine)"
         );
 
-
-        /* =====================================
-           ANIMATION SETTINGS
-
-           1400 = 1.4 seconds
-
-           Increase to 1600 for slower movement.
-           Decrease to 1100 for faster movement.
-        ===================================== */
-
         const SCROLL_DURATION = 1400;
 
         let isAnimating = false;
@@ -918,11 +848,7 @@
         let scrollUpdateScheduled = false;
 
 
-        /* =====================================
-           ENABLE CONTROLLED DESKTOP SCROLL
-
-           Touch devices keep native snapping.
-        ===================================== */
+        /* DESKTOP SCROLL */
 
         if (desktopControl.matches) {
 
@@ -933,12 +859,7 @@
         }
 
 
-        /* =====================================
-           EASING FUNCTION
-
-           Gentle acceleration
-           and deceleration
-        ===================================== */
+        /* EASING */
 
         function easeInOutCubic(t) {
 
@@ -949,9 +870,7 @@
         }
 
 
-        /* =====================================
-           UPDATE ACTIVE PROJECT IN MENU
-        ===================================== */
+        /* ACTIVE PROJECT */
 
         function setActiveProject(id) {
 
@@ -985,9 +904,7 @@
         }
 
 
-        /* =====================================
-           FIND CLOSEST PROJECT
-        ===================================== */
+        /* CLOSEST PANEL */
 
         function getClosestProjectIndex() {
 
@@ -1021,9 +938,7 @@
         }
 
 
-        /* =====================================
-           UPDATE MENU DURING SCROLL
-        ===================================== */
+        /* UPDATE MENU ON SCROLL */
 
         function updateActiveOnScroll() {
 
@@ -1050,12 +965,7 @@
         );
 
 
-        /* =====================================
-           ANIMATE BETWEEN PROJECTS
-
-           Uses requestAnimationFrame to control
-           the duration precisely.
-        ===================================== */
+        /* ANIMATED SCROLL */
 
         function animateToProject(index) {
 
@@ -1152,21 +1062,13 @@
         }
 
 
-        /* =====================================
-           MOUSE WHEEL AND TRACKPAD
-
-           Move exactly one project per gesture.
-
-           Ignore additional wheel events while
-           the transition is taking place.
-        ===================================== */
+        /* WHEEL NAVIGATION */
 
         window.addEventListener(
             "wheel",
             event => {
 
                 if (!desktopControl.matches) return;
-
                 if (event.ctrlKey) return;
 
                 event.preventDefault();
@@ -1203,11 +1105,7 @@
         );
 
 
-        /* =====================================
-           PROJECT MENU CLICKS
-
-           Smoothly navigate to selected project.
-        ===================================== */
+        /* MENU NAVIGATION */
 
         menuLinks.forEach(link => {
 
@@ -1252,9 +1150,7 @@
         });
 
 
-        /* =====================================
-           KEYBOARD NAVIGATION
-        ===================================== */
+        /* KEYBOARD NAVIGATION */
 
         window.addEventListener(
             "keydown",
@@ -1331,9 +1227,7 @@
         });
 
 
-        /* =====================================
-           BROWSER BACK / FORWARD NAVIGATION
-        ===================================== */
+        /* BROWSER NAVIGATION */
 
         window.addEventListener("popstate", () => {
 
@@ -1362,9 +1256,7 @@
         });
 
 
-        /* =====================================
-           INITIAL ACTIVE PROJECT
-        ===================================== */
+        /* INITIAL POSITION */
 
         window.addEventListener("load", () => {
 
@@ -1392,9 +1284,7 @@
         });
 
 
-        /* =====================================
-           MISSING IMAGE FALLBACK
-        ===================================== */
+        /* IMAGE FALLBACK */
 
         document.querySelectorAll(
             ".image-frame"
