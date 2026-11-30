@@ -21,7 +21,14 @@
             --muted: #aaa39d;
 
             --serif: Georgia, "Times New Roman", serif;
-            --sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+
+            /* Sans serif similar to the preview */
+            --project-font: -apple-system,
+                            BlinkMacSystemFont,
+                            "Segoe UI",
+                            Helvetica,
+                            Arial,
+                            sans-serif;
         }
 
         * {
@@ -62,7 +69,6 @@
             display: none !important;
         }
 
-
         /* =====================================
            HEADER
         ===================================== */
@@ -97,7 +103,6 @@
         .site-brand:hover {
             opacity: 0.6;
         }
-
 
         /* =====================================
            PROJECT MENU — TOP LEFT
@@ -142,7 +147,6 @@
             font-weight: 700;
         }
 
-
         /* =====================================
            SECONDARY MENU — BOTTOM LEFT
         ===================================== */
@@ -179,7 +183,6 @@
             color: var(--ink);
         }
 
-
         /* =====================================
            PROJECT PANELS
         ===================================== */
@@ -205,7 +208,6 @@
             scroll-snap-stop: always;
         }
 
-
         /* =====================================
            PROJECT COMPOSITION
         ===================================== */
@@ -224,7 +226,6 @@
             width: 100%;
             min-width: 0;
         }
-
 
         /* =====================================
            PROJECT IMAGE
@@ -271,7 +272,6 @@
             transform: scale(1.012);
         }
 
-
         /* =====================================
            MISSING IMAGE PLACEHOLDER
         ===================================== */
@@ -293,9 +293,10 @@
             text-align: center;
         }
 
-
         /* =====================================
            PROJECT INFORMATION
+
+           SANS SERIF — LIKE PREVIEW
         ===================================== */
 
         .project-information {
@@ -304,13 +305,14 @@
 
             margin: 0;
             padding: 0;
+
+            font-family: var(--project-font);
         }
 
-
-        /* NAME — MORE LETTER SPACING */
+        /* BOAT NAME */
 
         .project-information h2 {
-            font-family: var(--serif);
+            font-family: var(--project-font);
 
             font-size: 14px;
             font-weight: 400;
@@ -321,23 +323,21 @@
             margin-bottom: 1px;
         }
 
-
-        /* TYPE — TITLE CASE */
+        /* BOAT TYPE */
 
         .project-category {
-            font-family: var(--serif);
+            font-family: var(--project-font);
 
             font-size: 12px;
             font-weight: 400;
 
-            letter-spacing: 0.015em;
+            letter-spacing: 0;
             line-height: 1.5;
 
             text-transform: none;
 
             color: var(--ink);
         }
-
 
         /* YEAR + MORE INFO */
 
@@ -347,11 +347,12 @@
         }
 
         .project-year {
-            font-family: var(--serif);
+            font-family: var(--project-font);
 
             font-size: 12px;
             font-weight: 400;
 
+            letter-spacing: 0;
             line-height: 1.4;
 
             color: var(--muted);
@@ -362,11 +363,12 @@
 
             margin-top: 1px;
 
-            font-family: var(--serif);
+            font-family: var(--project-font);
 
             font-size: 12px;
             font-weight: 400;
 
+            letter-spacing: 0;
             line-height: 1.4;
 
             color: var(--muted);
@@ -377,7 +379,6 @@
         .project-link:hover {
             color: var(--ink);
         }
-
 
         /* =====================================
            TABLET
@@ -408,7 +409,6 @@
             }
 
         }
-
 
         /* =====================================
            MOBILE
@@ -516,7 +516,6 @@
 
         }
 
-
         /* =====================================
            REDUCED MOTION
         ===================================== */
@@ -595,7 +594,6 @@
 
     <main>
 
-
         <!-- SERENITY -->
 
         <section class="project-panel" id="serenity">
@@ -648,7 +646,6 @@
             </div>
 
         </section>
-
 
 
         <!-- AMICHE -->
@@ -705,7 +702,6 @@
         </section>
 
 
-
         <!-- KAI -->
 
         <section class="project-panel" id="kai">
@@ -758,7 +754,6 @@
             </div>
 
         </section>
-
 
 
         <!-- PHOENIX -->
@@ -817,10 +812,7 @@
     </main>
 
 
-
-    <!-- =====================================
-         SMOOTH PROJECT NAVIGATION
-    ===================================== -->
+    <!-- SMOOTH PROJECT NAVIGATION -->
 
     <script>
 
@@ -847,7 +839,6 @@
         let wheelLockUntil = 0;
         let scrollUpdateScheduled = false;
 
-
         /* DESKTOP SCROLL */
 
         if (desktopControl.matches) {
@@ -858,7 +849,6 @@
 
         }
 
-
         /* EASING */
 
         function easeInOutCubic(t) {
@@ -868,7 +858,6 @@
                 : 1 - Math.pow(-2 * t + 2, 3) / 2;
 
         }
-
 
         /* ACTIVE PROJECT */
 
@@ -903,7 +892,6 @@
 
         }
 
-
         /* CLOSEST PANEL */
 
         function getClosestProjectIndex() {
@@ -937,7 +925,6 @@
 
         }
 
-
         /* UPDATE MENU ON SCROLL */
 
         function updateActiveOnScroll() {
@@ -963,7 +950,6 @@
             updateActiveOnScroll,
             { passive: true }
         );
-
 
         /* ANIMATED SCROLL */
 
@@ -1061,7 +1047,6 @@
 
         }
 
-
         /* WHEEL NAVIGATION */
 
         window.addEventListener(
@@ -1103,7 +1088,6 @@
             },
             { passive: false }
         );
-
 
         /* MENU NAVIGATION */
 
@@ -1148,7 +1132,6 @@
             });
 
         });
-
 
         /* KEYBOARD NAVIGATION */
 
@@ -1226,7 +1209,6 @@
 
         });
 
-
         /* BROWSER NAVIGATION */
 
         window.addEventListener("popstate", () => {
@@ -1255,7 +1237,6 @@
 
         });
 
-
         /* INITIAL POSITION */
 
         window.addEventListener("load", () => {
@@ -1282,7 +1263,6 @@
             }
 
         });
-
 
         /* IMAGE FALLBACK */
 
