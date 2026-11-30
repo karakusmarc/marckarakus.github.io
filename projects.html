@@ -215,7 +215,9 @@
             text-align: center;
         }
 
-        /* PROJECT INFORMATION */
+        /* =====================================
+           PROJECT INFORMATION
+        ===================================== */
 
         .project-information {
             width: 100%;
@@ -225,7 +227,7 @@
             font-family: var(--project-font);
         }
 
-        /* BOAT NAME — 12 PX */
+        /* BOAT NAME */
 
         .project-information h2 {
             font-family: var(--project-font);
@@ -236,7 +238,7 @@
             margin-bottom: 1px;
         }
 
-        /* BOAT TYPE — 12 PX */
+        /* BOAT TYPE */
 
         .project-category {
             font-family: var(--project-font);
@@ -255,23 +257,28 @@
             padding-left: 12px;
         }
 
+        /* SAME SPACING AS NAME */
+
         .project-year {
             font-family: var(--project-font);
             font-size: 12px;
             font-weight: 400;
             letter-spacing: 0;
-            line-height: 1.4;
+            line-height: 1.25;
             color: var(--muted);
         }
 
+        /* SAME SPACING AS CATEGORY */
+
         .project-link {
-            display: inline-block;
+            display: block;
+            width: fit-content;
             margin-top: 1px;
             font-family: var(--project-font);
             font-size: 12px;
             font-weight: 400;
             letter-spacing: 0;
-            line-height: 1.4;
+            line-height: 1.5;
             color: var(--muted);
             transition: color 0.3s ease;
         }
