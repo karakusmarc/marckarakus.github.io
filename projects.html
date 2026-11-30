@@ -3,7 +3,6 @@
 <html lang="en">
 
 <head>
-
     <meta charset="UTF-8">
 
     <meta name="viewport"
@@ -37,21 +36,22 @@
         }
 
         html {
-
-            /* Smooth navigation when clicking menu */
-
             scroll-behavior: smooth;
 
-            /*
-               No mandatory scroll snapping.
+            /* Native snapping for touch screens
+               and browsers without JavaScript */
 
-               The visitor can move naturally
-               between projects without
-               abrupt automatic jumps.
-            */
+            scroll-snap-type: y mandatory;
+        }
 
+        /*
+           Desktop scroll is controlled by JS
+           so its duration can be adjusted.
+        */
+
+        html.controlled-scroll {
             scroll-snap-type: none;
-
+            scroll-behavior: auto;
         }
 
         body {
@@ -80,12 +80,11 @@
 
 
         /* =====================================
-           FIXED BRAND — TOP LEFT
+           HEADER — TOP LEFT
         ===================================== */
 
         .site-header {
             position: fixed;
-
             top: 0;
             left: 0;
             right: 0;
@@ -108,7 +107,6 @@
 
             letter-spacing: 0.01em;
             line-height: 1.2;
-
             white-space: nowrap;
 
             transition: opacity 0.3s ease;
@@ -120,7 +118,7 @@
 
 
         /* =====================================
-           FIXED PROJECT MENU — TOP LEFT
+           PROJECT MENU — TOP LEFT
         ===================================== */
 
         .project-menu {
@@ -151,9 +149,7 @@
 
             color: var(--muted);
 
-            transition:
-                color 0.4s ease,
-                opacity 0.4s ease;
+            transition: color 0.35s ease;
         }
 
         .project-menu a:hover {
@@ -167,7 +163,7 @@
 
 
         /* =====================================
-           FIXED BOTTOM LEFT MENU
+           SECONDARY MENU — BOTTOM LEFT
         ===================================== */
 
         .secondary-menu {
@@ -207,71 +203,69 @@
         /* =====================================
            PROJECT PANELS
 
-           Each panel occupies approximately
-           one full screen.
-
-           Natural scrolling between panels.
+           One complete screen per project
         ===================================== */
 
         .project-panel {
             width: 100%;
 
-            min-height: 100vh;
-            min-height: 100svh;
+            height: 100vh;
+            height: 100svh;
 
-            display: grid;
+            min-height: 540px;
 
-            grid-template-columns:
-                minmax(155px, 19%)
-                minmax(0, 1fr);
-
-            column-gap: clamp(20px, 3vw, 60px);
-
+            display: flex;
             align-items: center;
 
-            padding: 90px 4% 45px;
+            padding:
+                90px
+                4%
+                45px
+                clamp(185px, 16vw, 290px);
 
-            /*
-               No scroll-snap-align or
-               scroll-snap-stop, so scrolling
-               remains continuous.
-            */
+            scroll-snap-align: start;
+            scroll-snap-stop: always;
         }
 
 
         /* =====================================
-           IMAGE + INFORMATION COMPOSITION
+           PROJECT COMPOSITION
 
-           Both elements share one grid.
-           Bottom edges remain aligned.
+           Larger image area
+
+           Left: image
+           Right: information
+
+           Bottom edges aligned
         ===================================== */
 
         .project-stage {
-            grid-column: 2;
-
             display: grid;
 
             grid-template-columns:
                 minmax(0, 1fr)
-                minmax(170px, 24%);
+                clamp(145px, 13vw, 205px);
 
-            column-gap: clamp(20px, 3vw, 60px);
+            column-gap: clamp(16px, 2.2vw, 40px);
 
             align-items: end;
 
             width: 100%;
+            min-width: 0;
         }
 
 
         /* =====================================
-           CENTRAL PROJECT IMAGE
+           PROJECT IMAGE
+
+           Larger, editorial presentation
         ===================================== */
 
         .project-visual {
-            grid-column: 1;
-
             display: block;
+
             width: 100%;
+            min-width: 0;
 
             cursor: pointer;
         }
@@ -294,28 +288,27 @@
 
             max-width: 100%;
 
-            max-height: 65vh;
-            max-height: 65svh;
+            max-height: 76vh;
+            max-height: min(76svh, calc(100svh - 155px));
 
             object-fit: contain;
             object-position: center;
 
-            transition: transform 1.1s
+            transition: transform 1.2s
                 cubic-bezier(0.22, 1, 0.36, 1);
         }
 
         .project-visual:hover img {
-            transform: scale(1.015);
+            transform: scale(1.012);
         }
 
 
         /* =====================================
-           IMAGE PLACEHOLDER
+           MISSING IMAGE PLACEHOLDER
         ===================================== */
 
         .image-frame.is-empty {
             min-height: 50vh;
-            min-height: 50svh;
 
             background: #e8e5e0;
         }
@@ -325,9 +318,10 @@
 
             font-size: 20px;
             font-weight: 400;
-            letter-spacing: 0.08em;
 
+            letter-spacing: 0.08em;
             color: #aaa39a;
+
             text-align: center;
         }
 
@@ -335,16 +329,13 @@
         /* =====================================
            PROJECT INFORMATION
 
-           Bottom right of each image
-
            Name: 14px
            Category: 12px
            Year: 12px
+           More info: 12px
         ===================================== */
 
         .project-information {
-            grid-column: 2;
-
             width: 100%;
 
             align-self: end;
@@ -353,6 +344,9 @@
             padding: 0;
         }
 
+
+        /* Name closer to category */
+
         .project-information h2 {
             font-family: var(--serif);
 
@@ -360,9 +354,9 @@
             font-weight: 400;
 
             letter-spacing: 0;
-            line-height: 1.4;
+            line-height: 1.25;
 
-            margin-bottom: 5px;
+            margin-bottom: 1px;
         }
 
         .project-category {
@@ -377,28 +371,37 @@
             color: var(--ink);
         }
 
+
+        /* Year and More info grouped together,
+           slightly indented to the right */
+
+        .project-secondary {
+            margin-top: 6px;
+            padding-left: 12px;
+        }
+
         .project-year {
             font-family: var(--serif);
 
             font-size: 12px;
             font-weight: 400;
 
-            line-height: 1.5;
+            line-height: 1.4;
 
             color: var(--muted);
-
-            margin-top: 3px;
         }
 
         .project-link {
             display: inline-block;
 
-            margin-top: 8px;
+            margin-top: 1px;
 
             font-family: var(--serif);
 
             font-size: 12px;
             font-weight: 400;
+
+            line-height: 1.4;
 
             color: var(--muted);
 
@@ -417,19 +420,16 @@
         @media (max-width: 1050px) {
 
             .project-panel {
-                grid-template-columns:
-                    minmax(125px, 18%)
-                    minmax(0, 1fr);
-
-                column-gap: 20px;
+                padding-left: clamp(160px, 17vw, 220px);
+                padding-right: 4%;
             }
 
             .project-stage {
                 grid-template-columns:
                     minmax(0, 1fr)
-                    minmax(135px, 24%);
+                    minmax(130px, 21%);
 
-                column-gap: 20px;
+                column-gap: 22px;
             }
 
             .project-menu a,
@@ -437,18 +437,8 @@
                 font-size: 12px;
             }
 
-            .project-information h2 {
-                font-size: 14px;
-            }
-
-            .project-category,
-            .project-year,
-            .project-link {
-                font-size: 12px;
-            }
-
             .project-visual img {
-                max-height: 58svh;
+                max-height: min(72svh, calc(100svh - 150px));
             }
 
         }
@@ -494,12 +484,8 @@
                 letter-spacing: 0.015em;
             }
 
-            .project-menu a.active {
-                font-weight: 700;
-            }
 
-
-            /* Bottom secondary menu */
+            /* Bottom menu */
 
             .secondary-menu {
                 left: 5%;
@@ -517,17 +503,16 @@
             /* Mobile project layout */
 
             .project-panel {
-                min-height: 100svh;
+                height: 100svh;
+                min-height: 560px;
 
-                grid-template-columns: 1fr;
-
-                gap: 0;
+                display: flex;
 
                 padding: 135px 6% 80px;
             }
 
             .project-stage {
-                grid-column: 1;
+                display: grid;
 
                 grid-template-columns: 1fr;
                 grid-template-rows: auto auto;
@@ -543,7 +528,7 @@
             }
 
             .project-visual img {
-                max-height: 47svh;
+                max-height: 53svh;
             }
 
             .image-frame.is-empty {
@@ -559,7 +544,7 @@
 
             .project-information h2 {
                 font-size: 14px;
-                margin-bottom: 5px;
+                margin-bottom: 1px;
             }
 
             .project-category,
@@ -568,8 +553,9 @@
                 font-size: 12px;
             }
 
-            .project-link {
-                margin-top: 8px;
+            .project-secondary {
+                margin-top: 6px;
+                padding-left: 12px;
             }
 
         }
@@ -615,7 +601,7 @@
 
 
     <!-- =====================================
-         FIXED PROJECT MENU
+         PROJECT MENU
     ===================================== -->
 
     <nav class="project-menu"
@@ -641,7 +627,7 @@
 
 
     <!-- =====================================
-         FIXED BOTTOM LEFT MENU
+         BOTTOM LEFT MENU
     ===================================== -->
 
     <nav class="secondary-menu"
@@ -662,7 +648,7 @@
 
 
         <!-- =====================================
-             PROJECT 01 — SERENITY
+             SERENITY
         ===================================== -->
 
         <section class="project-panel" id="serenity">
@@ -677,7 +663,8 @@
 
                         <img
                             src="WEB/home/serenity.webp"
-                            alt="SERENITY yacht design concept">
+                            alt="SERENITY yacht design concept"
+                            fetchpriority="high">
 
                         <span class="image-fallback" hidden>
                             SERENITY
@@ -696,14 +683,18 @@
                         YACHT DESIGN CONCEPT
                     </p>
 
-                    <p class="project-year">
-                        2026
-                    </p>
+                    <div class="project-secondary">
 
-                    <a class="project-link"
-                       href="serenity.html">
-                        More info
-                    </a>
+                        <p class="project-year">
+                            2026
+                        </p>
+
+                        <a class="project-link"
+                           href="serenity.html">
+                            More info
+                        </a>
+
+                    </div>
 
                 </div>
 
@@ -712,8 +703,9 @@
         </section>
 
 
+
         <!-- =====================================
-             PROJECT 02 — AMICHE
+             AMICHE
         ===================================== -->
 
         <section class="project-panel" id="amiche">
@@ -748,14 +740,18 @@
                         60M MOTOR YACHT
                     </p>
 
-                    <p class="project-year">
-                        2025
-                    </p>
+                    <div class="project-secondary">
 
-                    <a class="project-link"
-                       href="amiche.html">
-                        More info
-                    </a>
+                        <p class="project-year">
+                            2025
+                        </p>
+
+                        <a class="project-link"
+                           href="amiche.html">
+                            More info
+                        </a>
+
+                    </div>
 
                 </div>
 
@@ -764,8 +760,9 @@
         </section>
 
 
+
         <!-- =====================================
-             PROJECT 03 — KAI
+             KAI
         ===================================== -->
 
         <section class="project-panel" id="kai">
@@ -800,14 +797,18 @@
                         24M SAILING YACHT
                     </p>
 
-                    <p class="project-year">
-                        2025
-                    </p>
+                    <div class="project-secondary">
 
-                    <a class="project-link"
-                       href="kai.html">
-                        More info
-                    </a>
+                        <p class="project-year">
+                            2025
+                        </p>
+
+                        <a class="project-link"
+                           href="kai.html">
+                            More info
+                        </a>
+
+                    </div>
 
                 </div>
 
@@ -816,8 +817,9 @@
         </section>
 
 
+
         <!-- =====================================
-             PROJECT 04 — PHOENIX
+             PHOENIX
         ===================================== -->
 
         <section class="project-panel" id="phoenix">
@@ -852,14 +854,18 @@
                         42M MOTOR YACHT
                     </p>
 
-                    <p class="project-year">
-                        2025
-                    </p>
+                    <div class="project-secondary">
 
-                    <a class="project-link"
-                       href="phoenix.html">
-                        More info
-                    </a>
+                        <p class="project-year">
+                            2025
+                        </p>
+
+                        <a class="project-link"
+                           href="phoenix.html">
+                            More info
+                        </a>
+
+                    </div>
 
                 </div>
 
@@ -871,38 +877,95 @@
     </main>
 
 
+
     <!-- =====================================
-         ACTIVE PROJECT DETECTION
+         SMOOTH PROJECT-TO-PROJECT NAVIGATION
     ===================================== -->
 
     <script>
 
-        const panels = document.querySelectorAll(
-            ".project-panel"
+        const panels = Array.from(
+            document.querySelectorAll(".project-panel")
         );
 
-        const menuLinks = document.querySelectorAll(
-            ".project-menu a"
+        const menuLinks = Array.from(
+            document.querySelectorAll(".project-menu a")
+        );
+
+        const reduceMotion = window.matchMedia(
+            "(prefers-reduced-motion: reduce)"
+        );
+
+        const desktopControl = window.matchMedia(
+            "(min-width: 701px) and (hover: hover) and (pointer: fine)"
         );
 
 
         /* =====================================
-           UPDATE ACTIVE MENU ITEM
+           ANIMATION SETTINGS
+
+           1400 = 1.4 seconds
+
+           Increase to 1600 for slower movement.
+           Decrease to 1100 for faster movement.
+        ===================================== */
+
+        const SCROLL_DURATION = 1400;
+
+        let isAnimating = false;
+        let animationFrame = null;
+        let wheelLockUntil = 0;
+        let scrollUpdateScheduled = false;
+
+
+        /* =====================================
+           ENABLE CONTROLLED DESKTOP SCROLL
+
+           Touch devices keep native snapping.
+        ===================================== */
+
+        if (desktopControl.matches) {
+
+            document.documentElement.classList.add(
+                "controlled-scroll"
+            );
+
+        }
+
+
+        /* =====================================
+           EASING FUNCTION
+
+           Gentle acceleration
+           and deceleration
+        ===================================== */
+
+        function easeInOutCubic(t) {
+
+            return t < 0.5
+                ? 4 * t * t * t
+                : 1 - Math.pow(-2 * t + 2, 3) / 2;
+
+        }
+
+
+        /* =====================================
+           UPDATE ACTIVE PROJECT IN MENU
         ===================================== */
 
         function setActiveProject(id) {
 
             menuLinks.forEach(link => {
 
-                const isActive =
+                const active =
                     link.getAttribute("href") === "#" + id;
 
                 link.classList.toggle(
                     "active",
-                    isActive
+                    active
                 );
 
-                if (isActive) {
+                if (active) {
 
                     link.setAttribute(
                         "aria-current",
@@ -923,56 +986,264 @@
 
 
         /* =====================================
-           OBSERVE VISIBLE PANELS
-
-           The project closest to the middle
-           of the screen becomes active.
-
-           This works with natural scrolling.
+           FIND CLOSEST PROJECT
         ===================================== */
 
-        const observer = new IntersectionObserver(
+        function getClosestProjectIndex() {
 
-            entries => {
+            const middle = window.innerHeight / 2;
 
-                entries.forEach(entry => {
+            let closestIndex = 0;
+            let closestDistance = Infinity;
 
-                    if (entry.isIntersecting) {
+            panels.forEach((panel, index) => {
 
-                        setActiveProject(
-                            entry.target.id
-                        );
+                const rect = panel.getBoundingClientRect();
 
-                    }
+                const panelMiddle =
+                    rect.top + rect.height / 2;
 
-                });
+                const distance = Math.abs(
+                    panelMiddle - middle
+                );
 
-            },
+                if (distance < closestDistance) {
 
-            {
-                rootMargin: "-45% 0px -45% 0px",
-                threshold: 0
-            }
+                    closestDistance = distance;
+                    closestIndex = index;
 
-        );
+                }
 
+            });
 
-        panels.forEach(panel => {
-            observer.observe(panel);
-        });
+            return closestIndex;
+
+        }
 
 
         /* =====================================
-           MENU CLICK
+           UPDATE MENU DURING SCROLL
+        ===================================== */
+
+        function updateActiveOnScroll() {
+
+            if (scrollUpdateScheduled) return;
+
+            scrollUpdateScheduled = true;
+
+            requestAnimationFrame(() => {
+
+                const index = getClosestProjectIndex();
+
+                setActiveProject(panels[index].id);
+
+                scrollUpdateScheduled = false;
+
+            });
+
+        }
+
+        window.addEventListener(
+            "scroll",
+            updateActiveOnScroll,
+            { passive: true }
+        );
+
+
+        /* =====================================
+           ANIMATE BETWEEN PROJECTS
+
+           Uses requestAnimationFrame to control
+           the duration precisely.
+        ===================================== */
+
+        function animateToProject(index) {
+
+            index = Math.max(
+                0,
+                Math.min(index, panels.length - 1)
+            );
+
+            if (animationFrame !== null) {
+
+                cancelAnimationFrame(animationFrame);
+                animationFrame = null;
+
+            }
+
+            const target = panels[index];
+
+            const startY = window.scrollY;
+
+            const endY =
+                target.getBoundingClientRect().top
+                + window.scrollY;
+
+            const distance = endY - startY;
+
+            if (
+                reduceMotion.matches ||
+                Math.abs(distance) < 2
+            ) {
+
+                window.scrollTo({
+                    top: endY,
+                    behavior: "instant"
+                });
+
+                isAnimating = false;
+
+                setActiveProject(target.id);
+
+                return;
+
+            }
+
+            isAnimating = true;
+
+            const startTime = performance.now();
+
+            function step(now) {
+
+                const elapsed = now - startTime;
+
+                const progress = Math.min(
+                    elapsed / SCROLL_DURATION,
+                    1
+                );
+
+                const eased = easeInOutCubic(progress);
+
+                const currentY =
+                    startY + distance * eased;
+
+                window.scrollTo({
+                    top: currentY,
+                    behavior: "instant"
+                });
+
+                if (progress < 1) {
+
+                    animationFrame =
+                        requestAnimationFrame(step);
+
+                } else {
+
+                    window.scrollTo({
+                        top: endY,
+                        behavior: "instant"
+                    });
+
+                    animationFrame = null;
+
+                    isAnimating = false;
+
+                    wheelLockUntil =
+                        performance.now() + 300;
+
+                    setActiveProject(target.id);
+
+                }
+
+            }
+
+            animationFrame = requestAnimationFrame(step);
+
+        }
+
+
+        /* =====================================
+           MOUSE WHEEL AND TRACKPAD
+
+           Move exactly one project per gesture.
+
+           Ignore additional wheel events while
+           the transition is taking place.
+        ===================================== */
+
+        window.addEventListener(
+            "wheel",
+            event => {
+
+                if (!desktopControl.matches) return;
+
+                if (event.ctrlKey) return;
+
+                event.preventDefault();
+
+                if (
+                    isAnimating ||
+                    performance.now() < wheelLockUntil
+                ) {
+                    return;
+                }
+
+                if (Math.abs(event.deltaY) < 4) {
+                    return;
+                }
+
+                const current = getClosestProjectIndex();
+
+                const direction =
+                    event.deltaY > 0 ? 1 : -1;
+
+                const next = current + direction;
+
+                if (
+                    next >= 0 &&
+                    next < panels.length
+                ) {
+
+                    animateToProject(next);
+
+                }
+
+            },
+            { passive: false }
+        );
+
+
+        /* =====================================
+           PROJECT MENU CLICKS
+
+           Smoothly navigate to selected project.
         ===================================== */
 
         menuLinks.forEach(link => {
 
-            link.addEventListener("click", () => {
+            link.addEventListener("click", event => {
+
+                event.preventDefault();
 
                 const id = link
                     .getAttribute("href")
                     .substring(1);
+
+                const index = panels.findIndex(
+                    panel => panel.id === id
+                );
+
+                if (index === -1) return;
+
+                history.pushState(
+                    null,
+                    "",
+                    "#" + id
+                );
+
+                if (desktopControl.matches) {
+
+                    animateToProject(index);
+
+                } else {
+
+                    panels[index].scrollIntoView({
+                        behavior: reduceMotion.matches
+                            ? "instant"
+                            : "smooth"
+                    });
+
+                }
 
                 setActiveProject(id);
 
@@ -982,7 +1253,147 @@
 
 
         /* =====================================
-           FALLBACK FOR MISSING IMAGES
+           KEYBOARD NAVIGATION
+        ===================================== */
+
+        window.addEventListener(
+            "keydown",
+            event => {
+
+                if (!desktopControl.matches) return;
+
+                if (
+                    event.altKey ||
+                    event.ctrlKey ||
+                    event.metaKey
+                ) {
+                    return;
+                }
+
+                const tag = event.target.tagName;
+
+                if (
+                    ["INPUT", "TEXTAREA", "SELECT", "BUTTON"].includes(tag) ||
+                    event.target.isContentEditable
+                ) {
+                    return;
+                }
+
+                if (
+                    tag === "A" &&
+                    (event.key === " " || event.key === "Enter")
+                ) {
+                    return;
+                }
+
+                let next = getClosestProjectIndex();
+
+                if (
+                    event.key === "ArrowDown" ||
+                    event.key === "PageDown" ||
+                    (event.key === " " && !event.shiftKey)
+                ) {
+
+                    next += 1;
+
+                } else if (
+                    event.key === "ArrowUp" ||
+                    event.key === "PageUp" ||
+                    (event.key === " " && event.shiftKey)
+                ) {
+
+                    next -= 1;
+
+                } else if (event.key === "Home") {
+
+                    next = 0;
+
+                } else if (event.key === "End") {
+
+                    next = panels.length - 1;
+
+                } else {
+
+                    return;
+
+                }
+
+                event.preventDefault();
+
+                if (!isAnimating) {
+
+                    animateToProject(next);
+
+                }
+
+            });
+
+        });
+
+
+        /* =====================================
+           BROWSER BACK / FORWARD NAVIGATION
+        ===================================== */
+
+        window.addEventListener("popstate", () => {
+
+            const id = location.hash.substring(1);
+
+            const index = panels.findIndex(
+                panel => panel.id === id
+            );
+
+            if (index !== -1) {
+
+                if (desktopControl.matches) {
+
+                    animateToProject(index);
+
+                } else {
+
+                    panels[index].scrollIntoView({
+                        behavior: "auto"
+                    });
+
+                }
+
+            }
+
+        });
+
+
+        /* =====================================
+           INITIAL ACTIVE PROJECT
+        ===================================== */
+
+        window.addEventListener("load", () => {
+
+            const id = location.hash.substring(1);
+
+            const index = panels.findIndex(
+                panel => panel.id === id
+            );
+
+            if (index !== -1) {
+
+                window.scrollTo({
+                    top: panels[index].offsetTop,
+                    behavior: "instant"
+                });
+
+                setActiveProject(id);
+
+            } else {
+
+                updateActiveOnScroll();
+
+            }
+
+        });
+
+
+        /* =====================================
+           MISSING IMAGE FALLBACK
         ===================================== */
 
         document.querySelectorAll(
@@ -1013,7 +1424,9 @@
                 image.complete &&
                 image.naturalWidth === 0
             ) {
+
                 showFallback();
+
             }
 
         });
@@ -1021,5 +1434,4 @@
     </script>
 
 </body>
-
 </html>
