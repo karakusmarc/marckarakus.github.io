@@ -3,29 +3,30 @@
 <html lang="en">
 
 <head>
-
     <meta charset="UTF-8">
-
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
 
     <meta name="description"
-          content="Marc Karakus Pérez — Yacht Designer and Design Engineer.">
+          content="Marc Karakus — Yacht Designer and Design Engineer.">
 
-    <title>Marc Karakus | Yacht Design</title>
+    <title>Marc Karakus | Yacht Designer</title>
 
     <style>
 
-        /* =====================================
-           KARAKUS — HOMEPAGE
-           Minimal Editorial Portfolio
-        ===================================== */
-
         :root {
-            --white: #f8f7f4;
+            --white: #ffffff;
 
-            --serif: Georgia, "Times New Roman", serif;
-            --sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+            --serif:
+                Georgia,
+                "Times New Roman",
+                serif;
+
+            --sans:
+                "Helvetica Neue",
+                Helvetica,
+                Arial,
+                sans-serif;
         }
 
         * {
@@ -41,12 +42,9 @@
         }
 
         body {
-            background: #303c3f;
+            overflow: hidden;
+            background: #111;
             color: var(--white);
-
-            font-family: var(--sans);
-            font-weight: 300;
-
             -webkit-font-smoothing: antialiased;
         }
 
@@ -57,10 +55,10 @@
 
 
         /* =====================================
-           FULLSCREEN CLICKABLE HOMEPAGE
+           FULLSCREEN HOME
         ===================================== */
 
-        .hero-link {
+        .home {
             position: relative;
 
             display: block;
@@ -69,14 +67,9 @@
             height: 100vh;
             height: 100svh;
 
-            min-height: 420px;
-
             overflow: hidden;
-            isolation: isolate;
-
-            background: #303c3f;
-
             cursor: pointer;
+            isolation: isolate;
         }
 
 
@@ -84,7 +77,7 @@
            BACKGROUND VIDEO
         ===================================== */
 
-        .hero-video {
+        .background-video {
             position: absolute;
             inset: 0;
 
@@ -95,44 +88,34 @@
             object-position: center;
 
             z-index: -2;
-
-            pointer-events: none;
         }
 
 
         /* =====================================
-           SUBTLE VIDEO OVERLAY
+           SUBTLE DARK OVERLAY
         ===================================== */
 
-        .hero-link::before {
+        .home::before {
             content: "";
 
             position: absolute;
             inset: 0;
 
-            background: linear-gradient(
-                180deg,
-                rgba(0, 0, 0, 0.18) 0%,
-                rgba(0, 0, 0, 0.12) 40%,
-                rgba(0, 0, 0, 0.24) 100%
-            );
+            background: rgba(0, 0, 0, 0.15);
 
             z-index: -1;
-            pointer-events: none;
         }
 
 
         /* =====================================
-           BRAND — TOP LEFT
+           TOP LEFT BRAND
         ===================================== */
 
         .site-brand {
             position: absolute;
 
-            top: 32px;
+            top: 22px;
             left: 4%;
-
-            z-index: 2;
 
             font-family: var(--serif);
             font-size: 23px;
@@ -142,6 +125,8 @@
             line-height: 1.2;
 
             color: var(--white);
+
+            z-index: 3;
         }
 
 
@@ -151,54 +136,69 @@
 
         .hero-content {
             position: absolute;
-            inset: 0;
+
+            top: 50%;
+            left: 50%;
+
+            transform: translate(-50%, -50%);
+
+            width: 100%;
+            padding: 0 4%;
 
             display: flex;
             flex-direction: column;
-
             align-items: center;
             justify-content: center;
 
             text-align: center;
-
-            padding: 60px 24px;
-            color: var(--white);
-
-            pointer-events: none;
-        }
-
-        .hero-title {
-            font-family: var(--serif);
-
-            font-size: clamp(65px, 10vw, 160px);
-            font-weight: 400;
-
-            line-height: 1;
-
-            letter-spacing: 0.075em;
-            padding-left: 0.075em;
-        }
-
-        .hero-subtitle {
-            margin-top: 28px;
-
-            font-family: var(--sans);
-
-            font-size: 12px;
-            font-weight: 300;
-
-            letter-spacing: 0.3em;
-            line-height: 1.8;
         }
 
 
         /* =====================================
-           INTERACTION
+           KARAKUS — AOUMM INSPIRED TYPOGRAPHY
         ===================================== */
 
-        .hero-link:focus-visible {
-            outline: 3px solid var(--white);
-            outline-offset: -8px;
+        .hero-title {
+            font-family:
+                "Helvetica Neue",
+                "Arial Black",
+                Helvetica,
+                Arial,
+                sans-serif;
+
+            font-size: clamp(60px, 13vw, 250px);
+
+            font-weight: 900;
+
+            letter-spacing: -0.045em;
+            line-height: 0.95;
+
+            color: var(--white);
+
+            white-space: nowrap;
+
+            margin: 0;
+        }
+
+
+        /* =====================================
+           SUBTITLE
+        ===================================== */
+
+        .hero-subtitle {
+            margin-top: 20px;
+
+            font-family: var(--sans);
+
+            font-size: 12px;
+            font-weight: 400;
+
+            letter-spacing: 0.18em;
+            line-height: 1.5;
+
+            text-transform: uppercase;
+
+            color: var(--white);
         }
 
 
@@ -206,16 +206,15 @@
            TABLET
         ===================================== */
 
-        @media (max-width: 1000px) {
-
-            .site-brand {
-                top: 28px;
-                left: 5%;
-                font-size: 21px;
-            }
+        @media (max-width: 1050px) {
 
             .hero-title {
-                font-size: clamp(60px, 11vw, 110px);
+                font-size: 13vw;
+            }
+
+            .hero-subtitle {
+                font-size: 11px;
+                letter-spacing: 0.14em;
             }
 
         }
@@ -227,140 +226,93 @@
 
         @media (max-width: 700px) {
 
-            .hero-link {
-                min-height: 500px;
-            }
-
             .site-brand {
-                top: 26px;
+                top: 20px;
                 left: 5%;
 
-                font-size: 21px;
+                font-size: 19px;
             }
 
             .hero-content {
-                padding: 100px 20px;
+                padding: 0 4%;
             }
 
             .hero-title {
-                font-size: clamp(44px, 12vw, 80px);
-
-                letter-spacing: 0.055em;
-                padding-left: 0.055em;
+                font-size: 13vw;
+                font-weight: 900;
+                letter-spacing: -0.045em;
             }
 
             .hero-subtitle {
+                margin-top: 17px;
+
                 font-size: 9px;
-
-                letter-spacing: 0.13em;
-                line-height: 1.8;
-
-                margin-top: 22px;
+                letter-spacing: 0.09em;
             }
 
         }
 
+        @media (max-width: 380px) {
 
-        /* =====================================
-           REDUCED MOTION
-        ===================================== */
-
-        @media (prefers-reduced-motion: reduce) {
-
-            html {
-                scroll-behavior: auto;
+            .hero-subtitle {
+                font-size: 8px;
             }
 
         }
 
     </style>
-
 </head>
 
 
 <body>
 
-    <main>
+    <!-- CLICK ANYWHERE TO VIEW PROJECTS -->
 
-        <!-- =====================================
-             FULLSCREEN CLICKABLE HERO
-        ===================================== -->
-
-        <a class="hero-link"
-           href="projects.html"
-           aria-label="Explore Marc Karakus yacht design projects">
+    <a class="home"
+       href="projects.html"
+       aria-label="Enter Marc Karakus yacht design portfolio">
 
 
-            <!-- BACKGROUND VIDEO -->
+        <!-- BACKGROUND VIDEO -->
 
-            <video
-                class="hero-video"
-                autoplay
-                muted
-                loop
-                playsinline
-                preload="metadata"
-                poster="WEB/home/amiche.webp"
-                aria-hidden="true">
+        <video
+            class="background-video"
+            autoplay
+            muted
+            loop
+            playsinline
+            preload="auto"
+            aria-hidden="true">
 
-                <source
-                    src="WEB/home/hero.mp4"
-                    type="video/mp4">
+            <source
+                src="WEB/home/hero.mp4"
+                type="video/mp4">
 
-            </video>
-
-
-            <!-- TOP LEFT BRAND -->
-
-            <span class="site-brand">
-                Marc Karakus
-            </span>
+        </video>
 
 
-            <!-- CENTERED TYPOGRAPHY -->
+        <!-- TOP LEFT BRAND -->
 
-            <div class="hero-content">
-
-                <h1 class="hero-title">
-                    KARAKUS
-                </h1>
-
-                <p class="hero-subtitle">
-                    YACHT DESIGNER | DESIGN ENGINEER
-                </p>
-
-            </div>
+        <div class="site-brand">
+            Marc Karakus
+        </div>
 
 
-        </a>
+        <!-- CENTERED HERO -->
 
-    </main>
+        <main class="hero-content">
 
+            <h1 class="hero-title">
+                KARAKUS
+            </h1>
 
-    <!-- =====================================
-         ACCESSIBILITY
-    ===================================== -->
+            <p class="hero-subtitle">
+                YACHT DESIGNER | DESIGN ENGINEER
+            </p>
 
-    <script>
+        </main>
 
-        const heroVideo = document.querySelector(
-            ".hero-video"
-        );
-
-        const reducedMotion = window.matchMedia(
-            "(prefers-reduced-motion: reduce)"
-        );
-
-        if (heroVideo && reducedMotion.matches) {
-
-            heroVideo.pause();
-            heroVideo.removeAttribute("autoplay");
-
-        }
-
-    </script>
+    </a>
 
 </body>
-
 </html>
-
