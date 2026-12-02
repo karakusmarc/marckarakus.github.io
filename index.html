@@ -4,6 +4,7 @@
 
 <head>
     <meta charset="UTF-8">
+
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
 
@@ -16,11 +17,6 @@
 
         :root {
             --white: #ffffff;
-
-            --serif:
-                Georgia,
-                "Times New Roman",
-                serif;
 
             --sans:
                 "Helvetica Neue",
@@ -92,7 +88,7 @@
 
 
         /* =====================================
-           SUBTLE DARK OVERLAY
+           DARK OVERLAY
         ===================================== */
 
         .home::before {
@@ -104,29 +100,6 @@
             background: rgba(0, 0, 0, 0.15);
 
             z-index: -1;
-        }
-
-
-        /* =====================================
-           TOP LEFT BRAND
-        ===================================== */
-
-        .site-brand {
-            position: absolute;
-
-            top: 22px;
-            left: 4%;
-
-            font-family: var(--serif);
-            font-size: 23px;
-            font-weight: 400;
-
-            letter-spacing: 0.01em;
-            line-height: 1.2;
-
-            color: var(--white);
-
-            z-index: 3;
         }
 
 
@@ -155,7 +128,10 @@
 
 
         /* =====================================
-           KARAKUS — AOUMM INSPIRED TYPOGRAPHY
+           KARAKUS
+
+           Smaller typography
+           Inspired by AOUMM
         ===================================== */
 
         .hero-title {
@@ -166,7 +142,7 @@
                 Arial,
                 sans-serif;
 
-            font-size: clamp(60px, 13vw, 250px);
+            font-size: clamp(48px, 10vw, 190px);
 
             font-weight: 900;
 
@@ -176,7 +152,6 @@
             color: var(--white);
 
             white-space: nowrap;
-
             margin: 0;
         }
 
@@ -209,7 +184,7 @@
         @media (max-width: 1050px) {
 
             .hero-title {
-                font-size: 13vw;
+                font-size: 10vw;
             }
 
             .hero-subtitle {
@@ -226,20 +201,14 @@
 
         @media (max-width: 700px) {
 
-            .site-brand {
-                top: 20px;
-                left: 5%;
-
-                font-size: 19px;
-            }
-
             .hero-content {
                 padding: 0 4%;
             }
 
             .hero-title {
-                font-size: 13vw;
+                font-size: 12vw;
                 font-weight: 900;
+
                 letter-spacing: -0.045em;
             }
 
@@ -291,13 +260,6 @@
         </video>
 
 
-        <!-- TOP LEFT BRAND -->
-
-        <div class="site-brand">
-            Marc Karakus
-        </div>
-
-
         <!-- CENTERED HERO -->
 
         <main class="hero-content">
@@ -316,3 +278,4 @@
 
 </body>
 </html>
+
