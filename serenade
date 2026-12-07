@@ -1,0 +1,722 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="SERENADE — 65m catamaran concept by Marc Karakus Pérez.">
+
+    <title>SERENADE | Marc Karakus</title>
+
+    <style>
+
+        /* =====================================
+           KARAKUS — SERENADE
+           Editorial Project Page
+        ===================================== */
+
+        :root {
+            --paper: #faf9f6;
+            --ink: #292623;
+            --muted: #928b84;
+
+            --serif:
+                Georgia,
+                "Times New Roman",
+                serif;
+
+            --sans:
+                -apple-system,
+                BlinkMacSystemFont,
+                "Segoe UI",
+                Helvetica,
+                Arial,
+                sans-serif;
+
+            --render-ratio: 16 / 9;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--paper);
+            color: var(--ink);
+            font-family: var(--serif);
+
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        img {
+            display: block;
+            max-width: 100%;
+        }
+
+        figure {
+            margin: 0;
+        }
+
+
+        /* =====================================
+           HEADER
+        ===================================== */
+
+        .site-header {
+            position: fixed;
+
+            top: 0;
+            left: 0;
+            right: 0;
+
+            z-index: 100;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+
+            padding: 22px 4%;
+
+            background: var(--paper);
+        }
+
+        .site-brand {
+            font-family: var(--serif);
+            font-size: 23px;
+            font-weight: 400;
+
+            letter-spacing: 0.01em;
+            line-height: 1.2;
+
+            transition: opacity 0.3s ease;
+        }
+
+        .site-brand:hover {
+            opacity: 0.6;
+        }
+
+
+        /* =====================================
+           CLOSE BUTTON
+        ===================================== */
+
+        .close-button {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            width: 32px;
+            height: 32px;
+
+            font-family: var(--sans);
+
+            font-size: 32px;
+            font-weight: 200;
+            line-height: 1;
+
+            color: var(--ink);
+
+            transition:
+                opacity 0.3s ease,
+                transform 0.3s ease;
+        }
+
+        .close-button:hover {
+            opacity: 0.55;
+            transform: rotate(90deg);
+        }
+
+        .close-button:focus-visible {
+            outline: 1px solid var(--ink);
+            outline-offset: 5px;
+        }
+
+
+        /* =====================================
+           INTRO SECTION
+
+           First render on the left.
+           Project information on the right.
+
+           Both scroll together.
+        ===================================== */
+
+        .project-intro {
+            width: 92%;
+            max-width: 1640px;
+
+            margin: 0 auto;
+            padding-top: 125px;
+
+            display: grid;
+
+            grid-template-columns:
+                minmax(0, 72%)
+                minmax(0, 24%);
+
+            gap: 4%;
+
+            align-items: end;
+        }
+
+
+        /* =====================================
+           SHARED RENDER FRAME
+
+           Identical dimensions for
+           all four images.
+
+           Images are never cropped.
+        ===================================== */
+
+        .render-frame {
+            width: 100%;
+
+            aspect-ratio: var(--render-ratio);
+
+            overflow: hidden;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background: var(--paper);
+        }
+
+        .render-frame img {
+            width: 100%;
+            height: 100%;
+
+            object-fit: contain;
+            object-position: center;
+        }
+
+
+        /* =====================================
+           FIRST IMAGE
+        ===================================== */
+
+        .intro-image {
+            width: 100%;
+            min-width: 0;
+        }
+
+
+        /* =====================================
+           PROJECT INFORMATION
+        ===================================== */
+
+        .intro-information {
+            min-width: 0;
+
+            align-self: end;
+
+            padding-bottom: 2px;
+        }
+
+        .project-title {
+            font-family: var(--serif);
+
+            font-size: 28px;
+            font-weight: 400;
+
+            letter-spacing: 0.015em;
+            line-height: 1.2;
+
+            margin-bottom: 12px;
+        }
+
+        .project-category {
+            font-family: var(--serif);
+
+            font-size: 14px;
+            font-weight: 400;
+
+            line-height: 1.5;
+        }
+
+        .project-year {
+            margin-top: 8px;
+
+            font-family: var(--serif);
+            font-size: 13px;
+
+            color: var(--muted);
+        }
+
+
+        /* =====================================
+           PROJECT DESCRIPTION
+        ===================================== */
+
+        .project-description {
+            margin-top: 35px;
+        }
+
+        .project-description p {
+            font-family: var(--serif);
+
+            font-size: 14px;
+            font-weight: 400;
+
+            line-height: 1.85;
+
+            margin-bottom: 18px;
+        }
+
+        .project-description p:last-child {
+            margin-bottom: 0;
+        }
+
+
+        /* =====================================
+           EDITORIAL GALLERY
+
+           Same dimensions as first image.
+           Centered relative to the page.
+        ===================================== */
+
+        .project-gallery {
+            width: min(66.24vw, 1180.8px);
+
+            margin:
+                clamp(85px, 9vw, 170px)
+                auto
+                130px;
+
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+
+            gap: clamp(70px, 8vw, 150px);
+        }
+
+        .gallery-image {
+            width: 100%;
+
+            aspect-ratio: var(--render-ratio);
+        }
+
+
+        /* =====================================
+           FUTURE DRAWINGS SECTION
+
+           Already styled, but not
+           visible until drawings
+           are added to the HTML.
+        ===================================== */
+
+        .drawings-section {
+            width: 80%;
+            max-width: 1400px;
+
+            margin: 0 auto 130px;
+        }
+
+        .drawing-frame {
+            width: 100%;
+
+            margin-bottom: 80px;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            background: var(--paper);
+        }
+
+        .drawing-frame img {
+            display: block;
+
+            width: 100%;
+            height: auto;
+
+            object-fit: contain;
+        }
+
+
+        /* =====================================
+           PROJECT FOOTER
+        ===================================== */
+
+        .project-footer {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+
+            padding: 45px 4% 50px;
+
+            border-top: 1px solid #e3e0db;
+        }
+
+        .project-footer a {
+            font-family: var(--serif);
+            font-size: 14px;
+
+            transition: opacity 0.3s ease;
+        }
+
+        .project-footer a:hover {
+            opacity: 0.5;
+        }
+
+
+        /* =====================================
+           TABLET
+        ===================================== */
+
+        @media (max-width: 1050px) {
+
+            .project-intro {
+                grid-template-columns:
+                    minmax(0, 65%)
+                    minmax(0, 31%);
+
+                gap: 4%;
+            }
+
+            .project-gallery {
+                width: min(59.8vw, 1066px);
+            }
+
+            .project-title {
+                font-size: 24px;
+            }
+
+            .project-description {
+                margin-top: 20px;
+            }
+
+            .project-description p {
+                font-size: 12px;
+                line-height: 1.7;
+            }
+
+            .drawings-section {
+                width: 85%;
+            }
+
+        }
+
+
+        /* =====================================
+           MOBILE
+        ===================================== */
+
+        @media (max-width: 700px) {
+
+            .site-header {
+                padding: 20px 5%;
+                align-items: center;
+            }
+
+            .site-brand {
+                font-size: 19px;
+            }
+
+            .close-button {
+                width: 30px;
+                height: 30px;
+                font-size: 29px;
+            }
+
+
+            /* First image and text stacked */
+
+            .project-intro {
+                display: block;
+
+                width: 90%;
+
+                padding-top: 110px;
+            }
+
+            .intro-image {
+                width: 100%;
+            }
+
+            .intro-information {
+                margin-top: 30px;
+            }
+
+            .project-title {
+                font-size: 27px;
+            }
+
+            .project-category {
+                font-size: 13px;
+            }
+
+            .project-description {
+                margin-top: 25px;
+            }
+
+            .project-description p {
+                font-size: 14px;
+                line-height: 1.8;
+            }
+
+
+            /* Centered gallery */
+
+            .project-gallery {
+                width: 90%;
+
+                margin: 75px auto 85px;
+
+                gap: 55px;
+            }
+
+
+            /* Future drawings */
+
+            .drawings-section {
+                width: 90%;
+
+                margin-bottom: 85px;
+            }
+
+            .drawing-frame {
+                margin-bottom: 40px;
+            }
+
+
+            /* Footer */
+
+            .project-footer {
+                padding: 35px 5%;
+            }
+
+            .project-footer a {
+                font-size: 13px;
+            }
+
+        }
+
+
+        /* =====================================
+           REDUCED MOTION
+        ===================================== */
+
+        @media (prefers-reduced-motion: reduce) {
+
+            html {
+                scroll-behavior: auto;
+            }
+
+            .close-button {
+                transition: none;
+            }
+
+        }
+
+    </style>
+</head>
+
+
+<body>
+
+
+    <!-- =====================================
+         HEADER
+    ===================================== -->
+
+    <header class="site-header">
+
+        <a class="site-brand" href="index.html">
+            Marc Karakus
+        </a>
+
+        <a class="close-button"
+           href="projects.html#serenity"
+           aria-label="Close project and return to Projects">
+
+            <span aria-hidden="true">&times;</span>
+
+        </a>
+
+    </header>
+
+
+    <main>
+
+
+        <!-- =====================================
+             FIRST SECTION
+        ===================================== -->
+
+        <section class="project-intro">
+
+
+            <!-- IMAGE 01 — MAIN IMAGE -->
+
+            <figure class="intro-image render-frame">
+
+                <img
+                    src="WEB/serenade/01.webp"
+                    alt="SERENADE — 65m catamaran concept"
+                    fetchpriority="high">
+
+            </figure>
+
+
+            <!-- PROJECT INFORMATION -->
+
+            <aside class="intro-information">
+
+                <h1 class="project-title">
+                    SERENADE
+                </h1>
+
+                <p class="project-category">
+                    65M CATAMARAN
+                </p>
+
+                <p class="project-year">
+                    2026
+                </p>
+
+
+                <div class="project-description">
+
+                    <p>
+                        SERENADE is a 65-metre catamaran
+                        designed around the idea of
+                        bringing two families together
+                        at sea, with outdoor living
+                        at the heart of the experience.
+                    </p>
+
+                    <p>
+                        Three opening balconies and
+                        a connecting platform between
+                        the hulls extend life towards
+                        the water, while secluded
+                        seating areas provide quieter
+                        spaces for privacy and retreat.
+                    </p>
+
+                </div>
+
+            </aside>
+
+        </section>
+
+
+
+        <!-- =====================================
+             MAIN IMAGE GALLERY
+
+             All images have the same size.
+             No titles or captions between them.
+        ===================================== -->
+
+        <div class="project-gallery">
+
+
+            <!-- IMAGE 02 -->
+
+            <figure class="gallery-image render-frame">
+
+                <img
+                    src="WEB/serenade/02.webp"
+                    alt="SERENADE catamaran exterior view"
+                    loading="lazy">
+
+            </figure>
+
+
+
+            <!-- IMAGE 03 -->
+
+            <figure class="gallery-image render-frame">
+
+                <img
+                    src="WEB/serenade/03.webp"
+                    alt="SERENADE catamaran design"
+                    loading="lazy">
+
+            </figure>
+
+
+
+            <!-- IMAGE 04 -->
+
+            <figure class="gallery-image render-frame">
+
+                <img
+                    src="WEB/serenade/04.webp"
+                    alt="SERENADE catamaran architectural concept"
+                    loading="lazy">
+
+            </figure>
+
+
+        </div>
+
+
+
+        <!-- =====================================
+             FUTURE DRAWINGS
+
+             This section can be inserted here
+             when the general arrangement plans
+             and other drawings are ready.
+
+             Example:
+
+             <section class="drawings-section">
+
+                 <figure class="drawing-frame">
+                     <img
+                         src="WEB/serenade/ga-01.webp"
+                         alt="SERENADE general arrangement">
+                 </figure>
+
+                 <figure class="drawing-frame">
+                     <img
+                         src="WEB/serenade/ga-02.webp"
+                         alt="SERENADE deck plans">
+                 </figure>
+
+             </section>
+
+             For now nothing is displayed.
+        ===================================== -->
+
+
+    </main>
+
+
+
+    <!-- =====================================
+         NEXT PROJECT
+    ===================================== -->
+
+    <footer class="project-footer">
+
+        <a href="amiche.html">
+            NEXT PROJECT — AMICHE →
+        </a>
+
+    </footer>
+
+
+</body>
+</html>
