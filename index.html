@@ -4,7 +4,6 @@
 
 <head>
     <meta charset="UTF-8">
-
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
 
@@ -23,6 +22,9 @@
                 Helvetica,
                 Arial,
                 sans-serif;
+
+            /* Uniform spacing between letters */
+            --title-spacing: 0.035em;
         }
 
         * {
@@ -49,7 +51,6 @@
             text-decoration: none;
         }
 
-
         /* =====================================
            FULLSCREEN HOME
         ===================================== */
@@ -68,7 +69,6 @@
             isolation: isolate;
         }
 
-
         /* =====================================
            BACKGROUND VIDEO
         ===================================== */
@@ -86,9 +86,8 @@
             z-index: -2;
         }
 
-
         /* =====================================
-           DARK OVERLAY
+           SUBTLE DARK OVERLAY
         ===================================== */
 
         .home::before {
@@ -102,9 +101,8 @@
             z-index: -1;
         }
 
-
         /* =====================================
-           CENTERED CONTENT
+           CENTERED HERO CONTENT
         ===================================== */
 
         .hero-content {
@@ -126,15 +124,17 @@
             text-align: center;
         }
 
-
         /* =====================================
-           KARAKUS
-
-           Smaller typography
-           Inspired by AOUMM
+           KARAKUS — UNIFORM LETTER SPACING
         ===================================== */
 
         .hero-title {
+            display: flex;
+            align-items: baseline;
+            justify-content: center;
+
+            gap: var(--title-spacing);
+
             font-family:
                 "Helvetica Neue",
                 "Arial Black",
@@ -143,11 +143,14 @@
                 sans-serif;
 
             font-size: clamp(48px, 10vw, 190px);
-
             font-weight: 900;
 
-            letter-spacing: -0.045em;
+            letter-spacing: 0;
             line-height: 0.95;
+
+            font-kerning: none;
+            font-variant-ligatures: none;
+            font-feature-settings: "kern" 0, "liga" 0;
 
             color: var(--white);
 
@@ -155,6 +158,10 @@
             margin: 0;
         }
 
+        .hero-title span {
+            display: inline-block;
+            flex: 0 0 auto;
+        }
 
         /* =====================================
            SUBTITLE
@@ -172,10 +179,8 @@
             line-height: 1.5;
 
             text-transform: uppercase;
-
             color: var(--white);
         }
-
 
         /* =====================================
            TABLET
@@ -194,7 +199,6 @@
 
         }
 
-
         /* =====================================
            MOBILE
         ===================================== */
@@ -207,9 +211,6 @@
 
             .hero-title {
                 font-size: 12vw;
-                font-weight: 900;
-
-                letter-spacing: -0.045em;
             }
 
             .hero-subtitle {
@@ -232,7 +233,6 @@
     </style>
 </head>
 
-
 <body>
 
     <!-- CLICK ANYWHERE TO VIEW PROJECTS -->
@@ -240,7 +240,6 @@
     <a class="home"
        href="projects.html"
        aria-label="Enter Marc Karakus yacht design portfolio">
-
 
         <!-- BACKGROUND VIDEO -->
 
@@ -259,13 +258,18 @@
 
         </video>
 
-
         <!-- CENTERED HERO -->
 
         <main class="hero-content">
 
-            <h1 class="hero-title">
-                KARAKUS
+            <h1 class="hero-title" aria-label="KARAKUS">
+                <span aria-hidden="true">K</span>
+                <span aria-hidden="true">A</span>
+                <span aria-hidden="true">R</span>
+                <span aria-hidden="true">A</span>
+                <span aria-hidden="true">K</span>
+                <span aria-hidden="true">U</span>
+                <span aria-hidden="true">S</span>
             </h1>
 
             <p class="hero-subtitle">
@@ -278,4 +282,3 @@
 
 </body>
 </html>
-
