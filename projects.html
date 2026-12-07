@@ -81,7 +81,10 @@
 
 
         /* =====================================
-           HEADER — HELVETICA NEUE
+           HEADER
+
+           Brand moved further left
+           From 4% to 2%
         ===================================== */
 
         .site-header {
@@ -94,7 +97,7 @@
             display: flex;
             align-items: flex-start;
 
-            padding: 22px 4%;
+            padding: 22px 2%;
             background: var(--paper);
         }
 
@@ -117,6 +120,9 @@
 
         /* =====================================
            LEFT PROJECT MENU
+
+           Font: 11px instead of 13px
+           Vertical gap: 6px instead of 9px
         ===================================== */
 
         .project-menu {
@@ -128,14 +134,15 @@
             display: flex;
             flex-direction: column;
             align-items: flex-start;
-            gap: 9px;
+
+            gap: 6px;
         }
 
         .project-menu a {
             display: block;
 
             font-family: var(--sans);
-            font-size: 13px;
+            font-size: 11px;
             font-weight: 400;
 
             line-height: 1.25;
@@ -307,7 +314,7 @@
         }
 
 
-        /* BOAT NAME — BOLD */
+        /* BOAT NAME */
 
         .project-information h2 {
             font-family: var(--project-font);
@@ -385,7 +392,10 @@
                 --image-width: 62vw;
             }
 
-            .project-menu a,
+            .project-menu a {
+                font-size: 10px;
+            }
+
             .secondary-menu a {
                 font-size: 12px;
             }
@@ -411,7 +421,7 @@
         @media (max-width: 700px) {
 
             .site-header {
-                padding: 20px 5%;
+                padding: 20px 2%;
                 align-items: center;
             }
 
@@ -435,7 +445,7 @@
             }
 
             .project-menu a {
-                font-size: 11px;
+                font-size: 9px;
                 letter-spacing: 0.015em;
             }
 
@@ -516,9 +526,7 @@
 
 <body>
 
-    <!-- =====================================
-         HEADER
-    ===================================== -->
+    <!-- HEADER -->
 
     <header class="site-header">
 
@@ -529,9 +537,7 @@
     </header>
 
 
-    <!-- =====================================
-         PROJECT MENU
-    ===================================== -->
+    <!-- PROJECT MENU -->
 
     <nav class="project-menu"
          aria-label="Project selection">
@@ -555,9 +561,7 @@
     </nav>
 
 
-    <!-- =====================================
-         SECONDARY MENU
-    ===================================== -->
+    <!-- SECONDARY MENU -->
 
     <nav class="secondary-menu"
          aria-label="Secondary navigation">
@@ -575,10 +579,7 @@
 
     <main>
 
-
-        <!-- =====================================
-             SERENADE — 65M CATAMARAN
-        ===================================== -->
+        <!-- SERENADE -->
 
         <section class="project-panel" id="serenade">
 
@@ -602,7 +603,6 @@
                     </div>
 
                 </a>
-
 
                 <div class="project-information">
 
@@ -632,9 +632,7 @@
         </section>
 
 
-        <!-- =====================================
-             AMICHE — 60M MOTOR YACHT
-        ===================================== -->
+        <!-- AMICHE -->
 
         <section class="project-panel" id="amiche">
 
@@ -658,7 +656,6 @@
                     </div>
 
                 </a>
-
 
                 <div class="project-information">
 
@@ -688,9 +685,7 @@
         </section>
 
 
-        <!-- =====================================
-             KAI — 24M SAILING YACHT
-        ===================================== -->
+        <!-- KAI -->
 
         <section class="project-panel" id="kai">
 
@@ -714,7 +709,6 @@
                     </div>
 
                 </a>
-
 
                 <div class="project-information">
 
@@ -744,9 +738,7 @@
         </section>
 
 
-        <!-- =====================================
-             PHOENIX — 42M MOTOR YACHT
-        ===================================== -->
+        <!-- PHOENIX -->
 
         <section class="project-panel" id="phoenix">
 
@@ -770,7 +762,6 @@
                     </div>
 
                 </a>
-
 
                 <div class="project-information">
 
@@ -802,9 +793,7 @@
     </main>
 
 
-    <!-- =====================================
-         PROJECT NAVIGATION
-    ===================================== -->
+    <!-- PROJECT NAVIGATION -->
 
     <script>
 
