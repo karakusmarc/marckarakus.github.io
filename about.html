@@ -4,7 +4,6 @@
 
 <head>
     <meta charset="UTF-8">
-
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
 
@@ -45,10 +44,8 @@
         body {
             background: var(--paper);
             color: var(--ink);
-
             font-family: var(--serif);
             font-weight: 400;
-
             -webkit-font-smoothing: antialiased;
         }
 
@@ -62,37 +59,29 @@
             max-width: 100%;
         }
 
-
-        /* =====================================
-           HEADER
-        ===================================== */
+        /* HEADER */
 
         .site-header {
             position: fixed;
-
             top: 0;
             left: 0;
             right: 0;
-
             z-index: 100;
 
             display: flex;
             align-items: flex-start;
 
             padding: 22px 2%;
-
             background: var(--paper);
         }
 
         .site-brand {
             font-family: var(--sans);
-
             font-size: 23px;
             font-weight: 400;
 
             letter-spacing: 0.01em;
             line-height: 1.2;
-
             white-space: nowrap;
 
             transition: opacity 0.3s ease;
@@ -102,41 +91,27 @@
             opacity: 0.6;
         }
 
-
-        /* =====================================
-           LEFT NAVIGATION
-
-           Projects
-           About me
-           Contact
-
-           Previous project menu removed.
-        ===================================== */
+        /* LEFT NAVIGATION */
 
         .secondary-menu {
             position: fixed;
-
             left: 4%;
             bottom: 35px;
-
             z-index: 100;
 
             display: flex;
             flex-direction: column;
             align-items: flex-start;
-
             gap: 7px;
         }
 
         .secondary-menu a {
             font-family: var(--serif);
-
             font-size: 13px;
             font-weight: 400;
 
             letter-spacing: 0.025em;
             line-height: 1.3;
-
             color: var(--muted);
 
             transition: color 0.3s ease;
@@ -150,13 +125,7 @@
             color: var(--ink);
         }
 
-
-        /* =====================================
-           ABOUT LAYOUT
-
-           Portrait on the left.
-           Biography on the right.
-        ===================================== */
+        /* ABOUT LAYOUT */
 
         .about-layout {
             margin-left: 26%;
@@ -172,14 +141,10 @@
                 minmax(0, 47%);
 
             column-gap: 8%;
-
             align-items: start;
         }
 
-
-        /* =====================================
-           PORTRAIT
-        ===================================== */
+        /* PORTRAIT */
 
         .portrait {
             width: 80%;
@@ -195,7 +160,6 @@
             align-items: center;
 
             overflow: hidden;
-
             background: var(--paper);
         }
 
@@ -207,10 +171,7 @@
             object-position: center;
         }
 
-
-        /* =====================================
-           BIOGRAPHY
-        ===================================== */
+        /* BIOGRAPHY */
 
         .about-content {
             width: 100%;
@@ -219,7 +180,6 @@
 
         .about-title {
             font-family: var(--serif);
-
             font-size: 28px;
             font-weight: 400;
 
@@ -231,25 +191,21 @@
 
         .about-text p {
             font-family: var(--serif);
-
             font-size: 12px;
             font-weight: 400;
 
             line-height: 1.85;
-
             text-align: justify;
 
-            margin-bottom: 25px;
+            /* Reduced from 25px to 15px */
+            margin-bottom: 15px;
         }
 
         .about-text p:last-child {
             margin-bottom: 0;
         }
 
-
-        /* =====================================
-           TABLET
-        ===================================== */
+        /* TABLET */
 
         @media (max-width: 1050px) {
 
@@ -273,10 +229,7 @@
             }
         }
 
-
-        /* =====================================
-           MOBILE
-        ===================================== */
+        /* MOBILE */
 
         @media (max-width: 700px) {
 
@@ -289,9 +242,6 @@
                 font-size: 19px;
             }
 
-
-            /* Horizontal bottom navigation */
-
             .secondary-menu {
                 left: 5%;
                 right: 5%;
@@ -299,7 +249,6 @@
 
                 flex-direction: row;
                 align-items: center;
-
                 gap: 25px;
             }
 
@@ -307,12 +256,8 @@
                 font-size: 11px;
             }
 
-
-            /* Portrait above biography */
-
             .about-layout {
                 width: 90%;
-
                 margin: 0 auto;
 
                 padding-top: 110px;
@@ -320,7 +265,6 @@
 
                 display: flex;
                 flex-direction: column;
-
                 gap: 45px;
             }
 
@@ -341,14 +285,12 @@
                 font-size: 13px;
                 line-height: 1.85;
 
-                margin-bottom: 25px;
+                /* Same reduced paragraph spacing */
+                margin-bottom: 15px;
             }
         }
 
-
-        /* =====================================
-           ACCESSIBILITY
-        ===================================== */
+        /* ACCESSIBILITY */
 
         @media (prefers-reduced-motion: reduce) {
 
@@ -365,13 +307,9 @@
     </style>
 </head>
 
-
 <body>
 
-
-    <!-- =====================================
-         HEADER
-    ===================================== -->
+    <!-- HEADER -->
 
     <header class="site-header">
 
@@ -381,12 +319,7 @@
 
     </header>
 
-
-    <!-- =====================================
-         NAVIGATION
-
-         No project-specific menu.
-    ===================================== -->
+    <!-- NAVIGATION -->
 
     <nav class="secondary-menu"
          aria-label="Main navigation">
@@ -407,15 +340,11 @@
 
     </nav>
 
-
-    <!-- =====================================
-         ABOUT ME
-    ===================================== -->
+    <!-- ABOUT ME -->
 
     <main>
 
         <section class="about-layout">
-
 
             <!-- PORTRAIT -->
 
@@ -432,7 +361,6 @@
 
             </figure>
 
-
             <!-- BIOGRAPHY -->
 
             <article class="about-content">
@@ -440,7 +368,6 @@
                 <h1 class="about-title">
                     Marc Karakus Pérez
                 </h1>
-
 
                 <div class="about-text">
 
