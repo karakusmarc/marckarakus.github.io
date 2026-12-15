@@ -1,223 +1,652 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="PHOENIX — 42m motor yacht by Marc Karakus Pérez.">
-  <title>PHOENIX | Marc Karakus</title>
-  <style>
-:root {
-  --paper: #faf9f6;
-  --ink: #292623;
-  --muted: #928b84;
-  --serif: Georgia, "Times New Roman", serif;
-  --sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --render-ratio: 16 / 9;
-  --inspiration-ratio: 4 / 5;
-}
-* { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
-body { background: var(--paper); color: var(--ink); font-family: var(--serif); -webkit-font-smoothing: antialiased; }
-a { color: inherit; text-decoration: none; }
-img { display: block; }
-figure { margin: 0; }
-[hidden] { display: none !important; }
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
 
-/* Same fixed header and close control as AMICHE */
-.site-header {
-  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-  display: flex; justify-content: space-between; align-items: flex-start;
-  padding: 22px 4%; background: var(--paper);
-}
-.site-brand { font-family: var(--serif); font-size: 23px; font-weight: 400; letter-spacing: .01em; line-height: 1.2; transition: opacity .3s ease; }
-.site-brand:hover { opacity: .6; }
-.close-button {
-  display: flex; justify-content: center; align-items: center;
-  width: 32px; height: 32px; font-family: var(--sans);
-  font-size: 32px; font-weight: 200; line-height: 1;
-  color: var(--ink); transition: opacity .3s ease, transform .3s ease;
-}
-.close-button:hover { opacity: .55; transform: rotate(90deg); }
-.close-button:focus-visible { outline: 1px solid var(--ink); outline-offset: 5px; }
+    <meta name="description"
+          content="PHOENIX — yacht design project by Marc Karakus Pérez.">
 
-/* The first render and description scroll together */
-.project-intro {
-  width: 92%; max-width: 1640px; margin: 0 auto; padding-top: 125px;
-  display: grid; grid-template-columns: minmax(0, 72%) minmax(0, 24%);
-  gap: 4%; align-items: end;
-}
-.intro-image { width: 100%; min-width: 0; }
-.render-frame {
-  width: 100%; aspect-ratio: var(--render-ratio); overflow: hidden;
-  display: flex; align-items: center; justify-content: center;
-  background: var(--paper);
-}
-.render-frame img {
-  width: 100%; height: 100%; object-fit: contain; object-position: center;
-}
-.intro-information { min-width: 0; align-self: end; padding-bottom: 2px; }
-.project-title { font-size: 28px; font-weight: 400; letter-spacing: .015em; line-height: 1.2; margin-bottom: 12px; }
-.project-category { font-size: 14px; font-weight: 400; line-height: 1.5; }
-.project-year { margin-top: 8px; font-size: 13px; color: var(--muted); line-height: 1.6; }
-.project-description { margin-top: 35px; }
-.project-description p { font-size: 14px; font-weight: 400; line-height: 1.85; margin-bottom: 18px; }
-.project-description p:last-child { margin-bottom: 0; }
+    <title>PHOENIX | Marc Karakus</title>
 
-/* All project renders have exactly the same outside dimensions */
-.project-gallery {
-  width: min(66.24vw, 1180.8px);
-  margin: clamp(85px, 9vw, 170px) auto 130px;
-  display: flex; flex-direction: column; align-items: center;
-  gap: clamp(70px, 8vw, 150px);
-}
-.gallery-image { width: 100%; aspect-ratio: var(--render-ratio); }
+    <style>
 
-/* Four inspiration photographs of identical frame size */
-.inspiration-row { width: 100%; display: flex; justify-content: center; align-items: flex-start; }
-.inspiration-grid {
-  width: 76%; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(8px, 1vw, 18px); align-items: start;
-}
-.inspiration-grid figure {
-  min-width: 0; width: 100%; aspect-ratio: var(--inspiration-ratio);
-  overflow: hidden; display: flex; align-items: center; justify-content: center;
-  background: var(--paper);
-}
-.inspiration-grid img { width: 100%; height: 100%; object-fit: contain; object-position: center; }
+        :root {
+            --paper: #faf9f6;
+            --ink: #292623;
+            --muted: #928b84;
 
-.project-footer {
-  display: flex; justify-content: flex-end; align-items: center;
-  padding: 45px 4% 50px; border-top: 1px solid #e3e0db;
-}
-.project-footer a { font-size: 14px; transition: opacity .3s ease; }
-.project-footer a:hover { opacity: .5; }
+            --serif:
+                Georgia,
+                "Times New Roman",
+                serif;
 
-@media (max-width: 1050px) {
-  .project-intro { grid-template-columns: minmax(0, 65%) minmax(0, 31%); gap: 4%; }
-  .project-gallery { width: min(59.8vw, 1066px); }
-  .project-title { font-size: 24px; }
-  .project-description { margin-top: 20px; }
-  .project-description p { font-size: 12px; line-height: 1.7; }
-  .inspiration-grid { width: 80%; }
-}
-@media (max-width: 700px) {
-  .site-header { padding: 20px 5%; align-items: center; }
-  .site-brand { font-size: 19px; }
-  .close-button { width: 30px; height: 30px; font-size: 29px; }
-  .project-intro { display: block; width: 90%; padding-top: 110px; }
-  .intro-image { width: 100%; }
-  .intro-information { margin-top: 30px; }
-  .project-title { font-size: 27px; }
-  .project-category { font-size: 13px; }
-  .project-description { margin-top: 25px; }
-  .project-description p { font-size: 14px; line-height: 1.8; }
-  .project-gallery { width: 90%; margin: 75px auto 85px; gap: 55px; }
-  .inspiration-grid { width: 100%; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; }
-  .project-footer { padding: 35px 5%; }
-  .project-footer a { font-size: 13px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  .close-button { transition: none; }
-}
-  </style>
+            --sans:
+                -apple-system,
+                BlinkMacSystemFont,
+                "Segoe UI",
+                Helvetica,
+                Arial,
+                sans-serif;
+
+            --render-ratio: 16 / 9;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--paper);
+            color: var(--ink);
+            font-family: var(--serif);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        img {
+            display: block;
+            max-width: 100%;
+        }
+
+        figure {
+            margin: 0;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        /* HEADER */
+
+        .site-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+
+            padding: 22px 4%;
+            background: var(--paper);
+        }
+
+        .site-brand {
+            font-family: var(--serif);
+            font-size: 23px;
+            font-weight: 400;
+            letter-spacing: 0.01em;
+            line-height: 1.2;
+
+            transition: opacity 0.3s ease;
+        }
+
+        .site-brand:hover {
+            opacity: 0.6;
+        }
+
+        .close-button {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            width: 32px;
+            height: 32px;
+
+            font-family: var(--sans);
+            font-size: 32px;
+            font-weight: 200;
+            line-height: 1;
+
+            transition:
+                opacity 0.3s ease,
+                transform 0.3s ease;
+        }
+
+        .close-button:hover {
+            opacity: 0.55;
+            transform: rotate(90deg);
+        }
+
+        .close-button:focus-visible {
+            outline: 1px solid var(--ink);
+            outline-offset: 5px;
+        }
+
+        /* FIRST IMAGE + PROJECT INFORMATION */
+
+        .project-intro {
+            width: 92%;
+            max-width: 1640px;
+
+            margin: 0 auto;
+            padding-top: 125px;
+
+            display: grid;
+
+            grid-template-columns:
+                minmax(0, 72%)
+                minmax(0, 24%);
+
+            gap: 4%;
+            align-items: end;
+        }
+
+        .render-frame {
+            width: 100%;
+            aspect-ratio: var(--render-ratio);
+
+            overflow: hidden;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background: var(--paper);
+        }
+
+        .render-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            object-position: center;
+        }
+
+        .intro-image {
+            width: 100%;
+            min-width: 0;
+        }
+
+        .intro-information {
+            min-width: 0;
+            align-self: end;
+            padding-bottom: 2px;
+        }
+
+        .project-title {
+            font-family: var(--serif);
+            font-size: 28px;
+            font-weight: 400;
+
+            letter-spacing: 0.015em;
+            line-height: 1.2;
+
+            margin-bottom: 12px;
+        }
+
+        .project-category {
+            font-family: var(--serif);
+            font-size: 14px;
+            font-weight: 400;
+            line-height: 1.5;
+        }
+
+        .project-year {
+            margin-top: 8px;
+
+            font-family: var(--serif);
+            font-size: 13px;
+
+            color: var(--muted);
+        }
+
+        /* JUSTIFIED TEXT FOR FUTURE DESCRIPTION */
+
+        .project-description {
+            margin-top: 35px;
+        }
+
+        .project-description p {
+            font-family: var(--serif);
+            font-size: 14px;
+            font-weight: 400;
+
+            line-height: 1.85;
+
+            text-align: justify;
+
+            margin-bottom: 18px;
+        }
+
+        .project-description p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* GALLERY — HALF SPACING */
+
+        .project-gallery {
+            width: min(66.24vw, 1180.8px);
+
+            margin:
+                clamp(42.5px, 4.5vw, 85px)
+                auto
+                130px;
+
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+
+            gap: clamp(35px, 4vw, 75px);
+        }
+
+        .gallery-image {
+            width: 100%;
+            aspect-ratio: var(--render-ratio);
+        }
+
+        /* INSPIRATION IMAGES */
+
+        .inspiration-row {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+        }
+
+        .inspiration-grid {
+            width: 76%;
+
+            display: grid;
+            grid-template-columns:
+                repeat(4, minmax(0, 1fr));
+
+            gap: clamp(8px, 1vw, 18px);
+        }
+
+        .inspiration-grid figure {
+            width: 100%;
+            aspect-ratio: 4 / 5;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            overflow: hidden;
+        }
+
+        .inspiration-grid img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        /* FUTURE DRAWINGS */
+
+        .drawings-section {
+            width: 80%;
+            max-width: 1400px;
+            margin: 0 auto 130px;
+        }
+
+        .drawing-frame {
+            width: 100%;
+            margin-bottom: 80px;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            background: var(--paper);
+        }
+
+        .drawing-frame img {
+            width: 100%;
+            height: auto;
+            object-fit: contain;
+        }
+
+        /* FOOTER */
+
+        .project-footer {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+
+            padding: 45px 4% 50px;
+            border-top: 1px solid #e3e0db;
+        }
+
+        .project-footer a {
+            font-family: var(--serif);
+            font-size: 14px;
+            transition: opacity 0.3s ease;
+        }
+
+        .project-footer a:hover {
+            opacity: 0.5;
+        }
+
+        /* TABLET */
+
+        @media (max-width: 1050px) {
+
+            .project-intro {
+                grid-template-columns:
+                    minmax(0, 65%)
+                    minmax(0, 31%);
+                gap: 4%;
+            }
+
+            .project-gallery {
+                width: min(59.8vw, 1066px);
+            }
+
+            .project-title {
+                font-size: 24px;
+            }
+
+            .project-description {
+                margin-top: 20px;
+            }
+
+            .project-description p {
+                font-size: 12px;
+                line-height: 1.7;
+            }
+
+            .drawings-section {
+                width: 85%;
+            }
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 700px) {
+
+            .site-header {
+                padding: 20px 5%;
+                align-items: center;
+            }
+
+            .site-brand {
+                font-size: 19px;
+            }
+
+            .close-button {
+                width: 30px;
+                height: 30px;
+                font-size: 29px;
+            }
+
+            .project-intro {
+                display: block;
+                width: 90%;
+                padding-top: 110px;
+            }
+
+            .intro-image {
+                width: 100%;
+            }
+
+            .intro-information {
+                margin-top: 30px;
+            }
+
+            .project-title {
+                font-size: 27px;
+            }
+
+            .project-category {
+                font-size: 13px;
+            }
+
+            .project-description {
+                margin-top: 25px;
+            }
+
+            .project-description p {
+                font-size: 14px;
+                line-height: 1.8;
+            }
+
+            .project-gallery {
+                width: 90%;
+                margin: 37.5px auto 85px;
+                gap: 27.5px;
+            }
+
+            .drawings-section {
+                width: 90%;
+                margin-bottom: 85px;
+            }
+
+            .drawing-frame {
+                margin-bottom: 40px;
+            }
+
+            .project-footer {
+                padding: 35px 5%;
+            }
+
+            .project-footer a {
+                font-size: 13px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            .close-button {
+                transition: none;
+            }
+        }
+
+    </style>
 </head>
+
 <body>
-  <header class="site-header">
-    <a class="site-brand" href="index.html">Marc Karakus</a>
-    <a class="close-button" href="projects.html#phoenix" aria-label="Close project and return to projects"><span aria-hidden="true">&times;</span></a>
-  </header>
 
-  <main>
-    <section class="project-intro">
-      <figure class="intro-image render-frame">
-        <img src="WEB/home/phoenix.webp" alt="PHOENIX — 42m motor yacht" fetchpriority="high">
-      </figure>
-      <aside class="intro-information">
-        <h1 class="project-title">PHOENIX</h1>
-        <p class="project-category">42M MOTOR YACHT</p>
-        <p class="project-year">YACHT DESIGN CONCEPT</p>
-        <div class="project-description">
+    <header class="site-header">
+
+        <a class="site-brand" href="index.html">
+            Marc Karakus
+        </a>
+
+        <a class="close-button"
+           href="projects.html#phoenix"
+           aria-label="Close project and return to Projects">
+            <span aria-hidden="true">&times;</span>
+        </a>
+
+    </header>
+
+    <main>
+
+        <!-- FIRST IMAGE -->
+
+        <section class="project-intro">
+
+            <figure class="intro-image render-frame">
+
+                <img
+                    src="WEB/home/phoenix.webp"
+                    alt="PHOENIX — 42m motor yacht"
+                    fetchpriority="high">
+
+            </figure>
+
+            <aside class="intro-information">
+
+                <h1 class="project-title">
+                    PHOENIX
+                </h1>
+
+                <p class="project-category">
+                    42M MOTOR YACHT
+                </p>
+
+                <p class="project-year">
+                    YACHT DESIGN CONCEPT
+                </p>
+
+                <!--
+                    A project description can be
+                    added here in the future:
+
+                    <div class="project-description">
+                        <p>Project description.</p>
+                    </div>
+                -->
+
+            </aside>
+
+        </section>
+
+        <!-- IMAGE GALLERY -->
+
+        <div class="project-gallery">
+
+            <figure class="gallery-image render-frame">
+                <img
+                    src="WEB/phoenix/render-01.webp"
+                    alt="PHOENIX render 1"
+                    loading="lazy">
+            </figure>
+
+            <!-- FOUR INSPIRATION IMAGES -->
+
+            <div class="inspiration-row">
+
+                <div class="inspiration-grid">
+
+                    <figure>
+                        <img
+                            src="WEB/phoenix/inspiration-01.webp"
+                            alt="PHOENIX inspiration 1"
+                            loading="lazy">
+                    </figure>
+
+                    <figure>
+                        <img
+                            src="WEB/phoenix/inspiration-02.webp"
+                            alt="PHOENIX inspiration 2"
+                            loading="lazy">
+                    </figure>
+
+                    <figure>
+                        <img
+                            src="WEB/phoenix/inspiration-03.webp"
+                            alt="PHOENIX inspiration 3"
+                            loading="lazy">
+                    </figure>
+
+                    <figure>
+                        <img
+                            src="WEB/phoenix/inspiration-04.webp"
+                            alt="PHOENIX inspiration 4"
+                            loading="lazy">
+                    </figure>
+
+                </div>
+
+            </div>
+
+            <figure class="gallery-image render-frame">
+                <img
+                    src="WEB/phoenix/render-02.webp"
+                    alt="PHOENIX render 2"
+                    loading="lazy">
+            </figure>
+
+            <figure class="gallery-image render-frame">
+                <img
+                    src="WEB/phoenix/render-03.webp"
+                    alt="PHOENIX render 3"
+                    loading="lazy">
+            </figure>
+
+            <figure class="gallery-image render-frame">
+                <img
+                    src="WEB/phoenix/render-04.webp"
+                    alt="PHOENIX render 4"
+                    loading="lazy">
+            </figure>
+
+            <figure class="gallery-image render-frame">
+                <img
+                    src="WEB/phoenix/render-05.webp"
+                    alt="PHOENIX render 5"
+                    loading="lazy">
+            </figure>
+
         </div>
-      </aside>
-    </section>
 
-    <div class="project-gallery">
-      <figure class="gallery-image render-frame" data-optional="true">
-        <img src="WEB/phoenix/render-01.webp" alt="PHOENIX yacht exterior render one" loading="lazy">
-      </figure>
+        <!-- FUTURE DRAWINGS CAN BE ADDED HERE -->
 
-      <div class="inspiration-row" data-inspiration-optional="true">
-        <div class="inspiration-grid">
-          <figure><img src="WEB/phoenix/inspiration-01.webp" alt="PHOENIX design inspiration 1" loading="lazy"></figure>
-          <figure><img src="WEB/phoenix/inspiration-02.webp" alt="PHOENIX design inspiration 2" loading="lazy"></figure>
-          <figure><img src="WEB/phoenix/inspiration-03.webp" alt="PHOENIX design inspiration 3" loading="lazy"></figure>
-          <figure><img src="WEB/phoenix/inspiration-04.webp" alt="PHOENIX design inspiration 4" loading="lazy"></figure>
-        </div>
-      </div>
+    </main>
 
-      <figure class="gallery-image render-frame" data-optional="true">
-        <img src="WEB/phoenix/render-02.webp" alt="PHOENIX yacht design render 2" loading="lazy">
-      </figure>
+    <footer class="project-footer">
+        <a href="projects.html#phoenix">
+            ALL PROJECTS &rarr;
+        </a>
+    </footer>
 
-      <figure class="gallery-image render-frame" data-optional="true">
-        <img src="WEB/phoenix/render-03.webp" alt="PHOENIX yacht design render 3" loading="lazy">
-      </figure>
+    <script>
 
-      <figure class="gallery-image render-frame" data-optional="true">
-        <img src="WEB/phoenix/render-04.webp" alt="PHOENIX yacht design render 4" loading="lazy">
-      </figure>
+        /* Hide gallery images that have not been uploaded */
 
-      <figure class="gallery-image render-frame" data-optional="true">
-        <img src="WEB/phoenix/render-05.webp" alt="PHOENIX yacht design render 5" loading="lazy">
-      </figure>
-    </div>
-  </main>
+        document.querySelectorAll(
+            ".project-gallery .gallery-image img"
+        ).forEach(img => {
 
-  <footer class="project-footer">
-    <a href="projects.html#phoenix">ALL PROJECTS →</a>
-  </footer>
+            function hideMissingImage() {
+                img.closest("figure").hidden = true;
+            }
 
-  <script>
-    // PHOENIX: gallery image names are a proposed upload structure.
-    // Hide image slots until their actual files are available.
+            img.addEventListener(
+                "error",
+                hideMissingImage
+            );
 
-    const optionalImages = document.querySelectorAll('[data-optional="true"]');
-    const inspiration = document.querySelector('[data-inspiration-optional="true"]');
-    const gallery = document.querySelector('.project-gallery');
+            if (
+                img.complete &&
+                img.naturalWidth === 0
+            ) {
+                hideMissingImage();
+            }
+        });
 
-    function updateGallery() {
-      const visible = [...gallery.children].some(item => !item.hidden);
-      gallery.hidden = !visible;
-    }
+        /* Hide inspiration row if any image is missing */
 
-    optionalImages.forEach(frame => {
-      const img = frame.querySelector('img');
-      const hide = () => {
-        frame.hidden = true;
-        updateGallery();
-      };
-      img.addEventListener('error', hide);
-      if (img.complete && img.naturalWidth === 0) hide();
-    });
+        document.querySelectorAll(
+            ".inspiration-row"
+        ).forEach(row => {
 
-    if (inspiration) {
-      const images = [...inspiration.querySelectorAll('img')];
-      let failures = 0;
+            row.querySelectorAll("img").forEach(img => {
 
-      images.forEach(img => {
-        const hide = () => {
-          failures++;
-          if (failures > 0) {
-            inspiration.hidden = true;
-            updateGallery();
-          }
-        };
-        img.addEventListener('error', hide);
-        if (img.complete && img.naturalWidth === 0) hide();
-      });
-    }
-  </script>
+                function hideRow() {
+                    row.hidden = true;
+                }
+
+                img.addEventListener("error", hideRow);
+
+                if (
+                    img.complete &&
+                    img.naturalWidth === 0
+                ) {
+                    hideRow();
+                }
+            });
+        });
+
+    </script>
+
 </body>
 </html>
