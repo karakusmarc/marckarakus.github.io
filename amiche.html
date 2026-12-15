@@ -8,16 +8,11 @@
           content="width=device-width, initial-scale=1.0">
 
     <meta name="description"
-          content="AMICHE — 60 metre motor yacht concept by Marc Karakus Pérez.">
+          content="AMICHE — yacht design project by Marc Karakus Pérez.">
 
     <title>AMICHE | Marc Karakus</title>
 
     <style>
-
-        /* =====================================
-           KARAKUS — AMICHE
-           Editorial Project Page
-        ===================================== */
 
         :root {
             --paper: #faf9f6;
@@ -25,11 +20,16 @@
             --muted: #928b84;
 
             --serif: Georgia, "Times New Roman", serif;
-            --sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
 
-            /* Shared proportions for all renders */
+            --sans:
+                -apple-system,
+                BlinkMacSystemFont,
+                "Segoe UI",
+                Helvetica,
+                Arial,
+                sans-serif;
+
             --render-ratio: 16 / 9;
-            --inspiration-ratio: 4 / 5;
         }
 
         * {
@@ -56,23 +56,24 @@
 
         img {
             display: block;
+            max-width: 100%;
         }
 
         figure {
             margin: 0;
         }
 
+        [hidden] {
+            display: none !important;
+        }
 
-        /* =====================================
-           HEADER
-        ===================================== */
+        /* HEADER */
 
         .site-header {
             position: fixed;
             top: 0;
             left: 0;
             right: 0;
-
             z-index: 100;
 
             display: flex;
@@ -89,18 +90,12 @@
             font-weight: 400;
             letter-spacing: 0.01em;
             line-height: 1.2;
-
             transition: opacity 0.3s ease;
         }
 
         .site-brand:hover {
             opacity: 0.6;
         }
-
-
-        /* =====================================
-           CLOSE BUTTON
-        ===================================== */
 
         .close-button {
             display: flex;
@@ -114,8 +109,6 @@
             font-size: 32px;
             font-weight: 200;
             line-height: 1;
-
-            color: var(--ink);
 
             transition:
                 opacity 0.3s ease,
@@ -132,13 +125,7 @@
             outline-offset: 5px;
         }
 
-
-        /* =====================================
-           INTRO SECTION
-
-           First render on the left
-           Description on the right
-        ===================================== */
+        /* FIRST IMAGE + DESCRIPTION */
 
         .project-intro {
             width: 92%;
@@ -148,23 +135,13 @@
             padding-top: 125px;
 
             display: grid;
-
             grid-template-columns:
                 minmax(0, 72%)
                 minmax(0, 24%);
 
             gap: 4%;
-
             align-items: end;
         }
-
-
-        /* =====================================
-           SHARED RENDER FRAME
-
-           Every render uses the same
-           proportions without cropping.
-        ===================================== */
 
         .render-frame {
             width: 100%;
@@ -180,29 +157,16 @@
         }
 
         .render-frame img {
-            display: block;
-
             width: 100%;
             height: 100%;
-
             object-fit: contain;
             object-position: center;
         }
-
-
-        /* =====================================
-           FIRST IMAGE
-        ===================================== */
 
         .intro-image {
             width: 100%;
             min-width: 0;
         }
-
-
-        /* =====================================
-           PROJECT DESCRIPTION
-        ===================================== */
 
         .intro-information {
             min-width: 0;
@@ -214,10 +178,8 @@
             font-family: var(--serif);
             font-size: 28px;
             font-weight: 400;
-
             letter-spacing: 0.015em;
             line-height: 1.2;
-
             margin-bottom: 12px;
         }
 
@@ -230,11 +192,12 @@
 
         .project-year {
             margin-top: 8px;
-
             font-family: var(--serif);
             font-size: 13px;
             color: var(--muted);
         }
+
+        /* JUSTIFIED DESCRIPTION */
 
         .project-description {
             margin-top: 35px;
@@ -244,8 +207,9 @@
             font-family: var(--serif);
             font-size: 14px;
             font-weight: 400;
-
             line-height: 1.85;
+
+            text-align: justify;
 
             margin-bottom: 18px;
         }
@@ -254,21 +218,13 @@
             margin-bottom: 0;
         }
 
-
-        /* =====================================
-           EDITORIAL GALLERY
-
-           Same width as the first render.
-
-           92% page width x 72% image column
-           = 66.24% viewport width.
-        ===================================== */
+        /* GALLERY — HALF SPACING */
 
         .project-gallery {
             width: min(66.24vw, 1180.8px);
 
             margin:
-                clamp(85px, 9vw, 170px)
+                clamp(42.5px, 4.5vw, 85px)
                 auto
                 130px;
 
@@ -276,41 +232,20 @@
             flex-direction: column;
             align-items: center;
 
-            gap: clamp(70px, 8vw, 150px);
+            gap: clamp(35px, 4vw, 75px);
         }
-
-
-        /* =====================================
-           ALL MAIN GALLERY IMAGES
-
-           Exterior
-           Tender garage
-           Flybridge
-           Interior
-
-           Identical width and height
-        ===================================== */
 
         .gallery-image {
             width: 100%;
             aspect-ratio: var(--render-ratio);
         }
 
-
-        /* =====================================
-           INSPIRATION
-
-           Four equal-sized images
-           In one horizontal row
-           Centered relative to exterior
-        ===================================== */
+        /* INSPIRATION IMAGES */
 
         .inspiration-row {
             width: 100%;
-
             display: flex;
             justify-content: center;
-            align-items: flex-start;
         }
 
         .inspiration-grid {
@@ -321,17 +256,35 @@
                 repeat(4, minmax(0, 1fr));
 
             gap: clamp(8px, 1vw, 18px);
-
-            align-items: start;
         }
 
         .inspiration-grid figure {
-            min-width: 0;
             width: 100%;
+            aspect-ratio: 4 / 5;
 
-            aspect-ratio: var(--inspiration-ratio);
-
+            display: flex;
+            align-items: center;
+            justify-content: center;
             overflow: hidden;
+        }
+
+        .inspiration-grid img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        /* FUTURE DRAWINGS */
+
+        .drawings-section {
+            width: 80%;
+            max-width: 1400px;
+            margin: 0 auto 130px;
+        }
+
+        .drawing-frame {
+            width: 100%;
+            margin-bottom: 80px;
 
             display: flex;
             justify-content: center;
@@ -340,20 +293,13 @@
             background: var(--paper);
         }
 
-        .inspiration-grid img {
-            display: block;
-
+        .drawing-frame img {
             width: 100%;
-            height: 100%;
-
+            height: auto;
             object-fit: contain;
-            object-position: center;
         }
 
-
-        /* =====================================
-           PROJECT FOOTER
-        ===================================== */
+        /* FOOTER */
 
         .project-footer {
             display: flex;
@@ -361,14 +307,12 @@
             align-items: center;
 
             padding: 45px 4% 50px;
-
             border-top: 1px solid #e3e0db;
         }
 
         .project-footer a {
             font-family: var(--serif);
             font-size: 14px;
-
             transition: opacity 0.3s ease;
         }
 
@@ -376,10 +320,7 @@
             opacity: 0.5;
         }
 
-
-        /* =====================================
-           TABLET
-        ===================================== */
+        /* TABLET */
 
         @media (max-width: 1050px) {
 
@@ -387,7 +328,6 @@
                 grid-template-columns:
                     minmax(0, 65%)
                     minmax(0, 31%);
-
                 gap: 4%;
             }
 
@@ -408,16 +348,12 @@
                 line-height: 1.7;
             }
 
-            .inspiration-grid {
-                width: 80%;
+            .drawings-section {
+                width: 85%;
             }
-
         }
 
-
-        /* =====================================
-           MOBILE
-        ===================================== */
+        /* MOBILE */
 
         @media (max-width: 700px) {
 
@@ -436,12 +372,8 @@
                 font-size: 29px;
             }
 
-
-            /* First render and text stacked */
-
             .project-intro {
                 display: block;
-
                 width: 90%;
                 padding-top: 110px;
             }
@@ -471,30 +403,20 @@
                 line-height: 1.8;
             }
 
-
-            /* All renders same size on mobile */
-
             .project-gallery {
                 width: 90%;
-
-                margin: 75px auto 85px;
-                gap: 55px;
+                margin: 37.5px auto 85px;
+                gap: 27.5px;
             }
 
-
-            /* Inspiration images */
-
-            .inspiration-grid {
-                width: 100%;
-
-                grid-template-columns:
-                    repeat(4, minmax(0, 1fr));
-
-                gap: 7px;
+            .drawings-section {
+                width: 90%;
+                margin-bottom: 85px;
             }
 
-
-            /* Footer */
+            .drawing-frame {
+                margin-bottom: 40px;
+            }
 
             .project-footer {
                 padding: 35px 5%;
@@ -503,16 +425,9 @@
             .project-footer a {
                 font-size: 13px;
             }
-
         }
 
-
-        /* =====================================
-           REDUCED MOTION
-        ===================================== */
-
         @media (prefers-reduced-motion: reduce) {
-
             html {
                 scroll-behavior: auto;
             }
@@ -520,20 +435,12 @@
             .close-button {
                 transition: none;
             }
-
         }
 
     </style>
-
 </head>
 
-
 <body>
-
-
-    <!-- =====================================
-         HEADER
-    ===================================== -->
 
     <header class="site-header">
 
@@ -543,44 +450,28 @@
 
         <a class="close-button"
            href="projects.html#amiche"
-           aria-label="Close project and return to projects">
-
+           aria-label="Close project and return to Projects">
             <span aria-hidden="true">&times;</span>
-
         </a>
 
     </header>
 
-
     <main>
 
-
-        <!-- =====================================
-             FIRST SECTION
-        ===================================== -->
+        <!-- FIRST IMAGE -->
 
         <section class="project-intro">
 
-
-            <!-- HERO -->
-
             <figure class="intro-image render-frame">
-
                 <img
                     src="WEB/amiche/hero.webp"
-                    alt="AMICHE — 60 metre motor yacht"
+                    alt="AMICHE — 60m motor yacht concept"
                     fetchpriority="high">
-
             </figure>
-
-
-            <!-- PROJECT INFORMATION -->
 
             <aside class="intro-information">
 
-                <h1 class="project-title">
-                    AMICHE
-                </h1>
+                <h1 class="project-title">AMICHE</h1>
 
                 <p class="project-category">
                     60M MOTOR YACHT
@@ -590,12 +481,11 @@
                     2026
                 </p>
 
-
                 <div class="project-description">
 
                     <p>
-                        AMICHE explores a refined approach
-                        to yacht design, where organic forms,
+                        AMICHE explores a refined approach to
+                        yacht design, where organic forms,
                         soft transitions and a restrained
                         architectural language create a
                         sense of timeless elegance.
@@ -613,25 +503,16 @@
 
         </section>
 
-
-        <!-- =====================================
-             CENTERED EDITORIAL GALLERY
-        ===================================== -->
+        <!-- IMAGE GALLERY -->
 
         <div class="project-gallery">
 
-
-            <!-- EXTERIOR -->
-
             <figure class="gallery-image render-frame">
-
                 <img
                     src="WEB/amiche/exterior.webp"
-                    alt="AMICHE exterior design"
+                    alt="AMICHE exterior view"
                     loading="lazy">
-
             </figure>
-
 
             <!-- FOUR INSPIRATION IMAGES -->
 
@@ -640,103 +521,119 @@
                 <div class="inspiration-grid">
 
                     <figure>
-
                         <img
                             src="WEB/amiche/inspiration-01.webp"
-                            alt="Intimate design inspiration"
+                            alt="AMICHE inspiration 1"
                             loading="lazy">
-
                     </figure>
 
-
                     <figure>
-
                         <img
                             src="WEB/amiche/inspiration-02.webp"
-                            alt="Organic design inspiration"
+                            alt="AMICHE inspiration 2"
                             loading="lazy">
-
                     </figure>
 
-
                     <figure>
-
                         <img
                             src="WEB/amiche/inspiration-03.webp"
-                            alt="Softness design inspiration"
+                            alt="AMICHE inspiration 3"
                             loading="lazy">
-
                     </figure>
 
-
                     <figure>
-
                         <img
                             src="WEB/amiche/inspiration-04.webp"
-                            alt="Minimalism design inspiration"
+                            alt="AMICHE inspiration 4"
                             loading="lazy">
-
                     </figure>
 
                 </div>
 
             </div>
 
-
-            <!-- TENDER GARAGE -->
-
             <figure class="gallery-image render-frame">
-
                 <img
                     src="WEB/amiche/garage.webp"
-                    alt="AMICHE convertible tender garage"
+                    alt="AMICHE garage"
                     loading="lazy">
-
             </figure>
 
-
-            <!-- FLYBRIDGE -->
-
             <figure class="gallery-image render-frame">
-
                 <img
                     src="WEB/amiche/flybridge.webp"
-                    alt="AMICHE flybridge design"
+                    alt="AMICHE flybridge"
                     loading="lazy">
-
             </figure>
-
-
-            <!-- INTERIOR -->
 
             <figure class="gallery-image render-frame">
-
                 <img
                     src="WEB/amiche/interior.webp"
-                    alt="AMICHE interior design"
+                    alt="AMICHE interior"
                     loading="lazy">
-
             </figure>
-
 
         </div>
 
+        <!-- FUTURE DRAWINGS CAN BE ADDED HERE -->
+
     </main>
 
-
-    <!-- =====================================
-         NEXT PROJECT
-    ===================================== -->
-
     <footer class="project-footer">
-
         <a href="kai.html">
-            NEXT PROJECT — KAI →
+            NEXT PROJECT — KAI &rarr;
         </a>
-
     </footer>
 
+    <script>
+
+        /* Hide gallery images that have not been uploaded */
+
+        document.querySelectorAll(
+            ".project-gallery .gallery-image img"
+        ).forEach(img => {
+
+            function hideMissingImage() {
+                img.closest("figure").hidden = true;
+            }
+
+            img.addEventListener(
+                "error",
+                hideMissingImage
+            );
+
+            if (
+                img.complete &&
+                img.naturalWidth === 0
+            ) {
+                hideMissingImage();
+            }
+        });
+
+        /* Hide inspiration row if any image is missing */
+
+        document.querySelectorAll(
+            ".inspiration-row"
+        ).forEach(row => {
+
+            row.querySelectorAll("img").forEach(img => {
+
+                function hideRow() {
+                    row.hidden = true;
+                }
+
+                img.addEventListener("error", hideRow);
+
+                if (
+                    img.complete &&
+                    img.naturalWidth === 0
+                ) {
+                    hideRow();
+                }
+            });
+        });
+
+    </script>
 
 </body>
-
 </html>
