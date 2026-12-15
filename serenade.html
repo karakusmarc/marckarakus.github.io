@@ -15,11 +15,6 @@
 
     <style>
 
-        /* =====================================
-           KARAKUS — SERENADE
-           Editorial Project Page
-        ===================================== */
-
         :root {
             --paper: #faf9f6;
             --ink: #292623;
@@ -55,7 +50,6 @@
             background: var(--paper);
             color: var(--ink);
             font-family: var(--serif);
-
             -webkit-font-smoothing: antialiased;
         }
 
@@ -80,7 +74,6 @@
 
         .site-header {
             position: fixed;
-
             top: 0;
             left: 0;
             right: 0;
@@ -92,7 +85,6 @@
             align-items: flex-start;
 
             padding: 22px 4%;
-
             background: var(--paper);
         }
 
@@ -150,11 +142,6 @@
 
         /* =====================================
            INTRO SECTION
-
-           First render on the left.
-           Project information on the right.
-
-           Both scroll together.
         ===================================== */
 
         .project-intro {
@@ -177,12 +164,7 @@
 
 
         /* =====================================
-           SHARED RENDER FRAME
-
-           Identical dimensions for
-           all four images.
-
-           Images are never cropped.
+           RENDER FRAME
         ===================================== */
 
         .render-frame {
@@ -224,9 +206,7 @@
 
         .intro-information {
             min-width: 0;
-
             align-self: end;
-
             padding-bottom: 2px;
         }
 
@@ -263,6 +243,8 @@
 
         /* =====================================
            PROJECT DESCRIPTION
+
+           Text justified
         ===================================== */
 
         .project-description {
@@ -277,6 +259,9 @@
 
             line-height: 1.85;
 
+            /* UPDATED: JUSTIFIED TEXT */
+            text-align: justify;
+
             margin-bottom: 18px;
         }
 
@@ -288,15 +273,21 @@
         /* =====================================
            EDITORIAL GALLERY
 
-           Same dimensions as first image.
-           Centered relative to the page.
+           Half the previous spacing
         ===================================== */
 
         .project-gallery {
             width: min(66.24vw, 1180.8px);
 
+            /*
+             Previously:
+             clamp(85px, 9vw, 170px)
+
+             Now: half
+            */
+
             margin:
-                clamp(85px, 9vw, 170px)
+                clamp(42.5px, 4.5vw, 85px)
                 auto
                 130px;
 
@@ -304,22 +295,24 @@
             flex-direction: column;
             align-items: center;
 
-            gap: clamp(70px, 8vw, 150px);
+            /*
+             Previously:
+             clamp(70px, 8vw, 150px)
+
+             Now: half
+            */
+
+            gap: clamp(35px, 4vw, 75px);
         }
 
         .gallery-image {
             width: 100%;
-
             aspect-ratio: var(--render-ratio);
         }
 
 
         /* =====================================
            FUTURE DRAWINGS SECTION
-
-           Already styled, but not
-           visible until drawings
-           are added to the HTML.
         ===================================== */
 
         .drawings-section {
@@ -406,6 +399,7 @@
             .project-description p {
                 font-size: 12px;
                 line-height: 1.7;
+                text-align: justify;
             }
 
             .drawings-section {
@@ -437,13 +431,12 @@
             }
 
 
-            /* First image and text stacked */
+            /* FIRST IMAGE AND TEXT */
 
             .project-intro {
                 display: block;
 
                 width: 90%;
-
                 padding-top: 110px;
             }
 
@@ -470,25 +463,27 @@
             .project-description p {
                 font-size: 14px;
                 line-height: 1.8;
+                text-align: justify;
             }
 
 
-            /* Centered gallery */
+            /* GALLERY — HALF THE SPACING */
 
             .project-gallery {
                 width: 90%;
 
-                margin: 75px auto 85px;
+                /* Previously 75px */
+                margin: 37.5px auto 85px;
 
-                gap: 55px;
+                /* Previously 55px */
+                gap: 27.5px;
             }
 
 
-            /* Future drawings */
+            /* FUTURE DRAWINGS */
 
             .drawings-section {
                 width: 90%;
-
                 margin-bottom: 85px;
             }
 
@@ -497,7 +492,7 @@
             }
 
 
-            /* Footer */
+            /* FOOTER */
 
             .project-footer {
                 padding: 35px 5%;
@@ -532,10 +527,7 @@
 
 <body>
 
-
-    <!-- =====================================
-         HEADER
-    ===================================== -->
+    <!-- HEADER -->
 
     <header class="site-header">
 
@@ -544,7 +536,7 @@
         </a>
 
         <a class="close-button"
-           href="projects.html#serenity"
+           href="projects.html#serenade"
            aria-label="Close project and return to Projects">
 
             <span aria-hidden="true">&times;</span>
@@ -556,15 +548,13 @@
 
     <main>
 
-
         <!-- =====================================
              FIRST SECTION
         ===================================== -->
 
         <section class="project-intro">
 
-
-            <!-- IMAGE 01 — MAIN IMAGE -->
+            <!-- IMAGE 01 -->
 
             <figure class="intro-image render-frame">
 
@@ -619,16 +609,11 @@
         </section>
 
 
-
         <!-- =====================================
              MAIN IMAGE GALLERY
-
-             All images have the same size.
-             No titles or captions between them.
         ===================================== -->
 
         <div class="project-gallery">
-
 
             <!-- IMAGE 02 -->
 
@@ -640,7 +625,6 @@
                     loading="lazy">
 
             </figure>
-
 
 
             <!-- IMAGE 03 -->
@@ -655,7 +639,6 @@
             </figure>
 
 
-
             <!-- IMAGE 04 -->
 
             <figure class="gallery-image render-frame">
@@ -667,56 +650,28 @@
 
             </figure>
 
-
         </div>
 
 
-
         <!-- =====================================
-             FUTURE DRAWINGS
+             FUTURE DRAWINGS SECTION
 
-             This section can be inserted here
-             when the general arrangement plans
-             and other drawings are ready.
-
-             Example:
-
-             <section class="drawings-section">
-
-                 <figure class="drawing-frame">
-                     <img
-                         src="WEB/serenade/ga-01.webp"
-                         alt="SERENADE general arrangement">
-                 </figure>
-
-                 <figure class="drawing-frame">
-                     <img
-                         src="WEB/serenade/ga-02.webp"
-                         alt="SERENADE deck plans">
-                 </figure>
-
-             </section>
-
-             For now nothing is displayed.
+             Add general arrangement drawings
+             here when ready.
         ===================================== -->
-
 
     </main>
 
 
-
-    <!-- =====================================
-         NEXT PROJECT
-    ===================================== -->
+    <!-- NEXT PROJECT -->
 
     <footer class="project-footer">
 
         <a href="amiche.html">
-            NEXT PROJECT — AMICHE →
+            NEXT PROJECT — AMICHE &rarr;
         </a>
 
     </footer>
-
 
 </body>
 </html>
