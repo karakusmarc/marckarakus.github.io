@@ -4,12 +4,14 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
 
     <meta name="description"
           content="About Marc Karakus Pérez — Yacht Designer and Design Engineer.">
 
-    <title>About | Marc Karakus</title>
+    <title>About me | Marc Karakus</title>
 
     <style>
 
@@ -18,8 +20,16 @@
             --ink: #292623;
             --muted: #aaa39d;
 
-            --serif: Georgia, "Times New Roman", serif;
-            --sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+            --serif:
+                Georgia,
+                "Times New Roman",
+                serif;
+
+            --sans:
+                "Helvetica Neue",
+                Helvetica,
+                Arial,
+                sans-serif;
         }
 
         * {
@@ -35,8 +45,10 @@
         body {
             background: var(--paper);
             color: var(--ink);
+
             font-family: var(--serif);
             font-weight: 400;
+
             -webkit-font-smoothing: antialiased;
         }
 
@@ -52,11 +64,12 @@
 
 
         /* =====================================
-           HEADER — SAME AS PROJECTS
+           HEADER
         ===================================== */
 
         .site-header {
             position: fixed;
+
             top: 0;
             left: 0;
             right: 0;
@@ -66,17 +79,22 @@
             display: flex;
             align-items: flex-start;
 
-            padding: 22px 4%;
+            padding: 22px 2%;
+
             background: var(--paper);
         }
 
         .site-brand {
-            font-family: var(--serif);
+            font-family: var(--sans);
+
             font-size: 23px;
             font-weight: 400;
+
             letter-spacing: 0.01em;
             line-height: 1.2;
+
             white-space: nowrap;
+
             transition: opacity 0.3s ease;
         }
 
@@ -86,45 +104,13 @@
 
 
         /* =====================================
-           PROJECT MENU — SAME AS PROJECTS
-        ===================================== */
+           LEFT NAVIGATION
 
-        .project-menu {
-            position: fixed;
+           Projects
+           About me
+           Contact
 
-            left: 4%;
-            top: 80px;
-
-            z-index: 90;
-
-            display: flex;
-            flex-direction: column;
-            align-items: flex-start;
-
-            gap: 9px;
-        }
-
-        .project-menu a {
-            display: block;
-
-            font-family: var(--serif);
-            font-size: 13px;
-            font-weight: 400;
-
-            line-height: 1.25;
-            letter-spacing: 0.025em;
-
-            color: var(--muted);
-            transition: color 0.3s ease;
-        }
-
-        .project-menu a:hover {
-            color: var(--ink);
-        }
-
-
-        /* =====================================
-           BOTTOM LEFT MENU — SAME AS PROJECTS
+           Previous project menu removed.
         ===================================== */
 
         .secondary-menu {
@@ -144,6 +130,7 @@
 
         .secondary-menu a {
             font-family: var(--serif);
+
             font-size: 13px;
             font-weight: 400;
 
@@ -151,6 +138,7 @@
             line-height: 1.3;
 
             color: var(--muted);
+
             transition: color 0.3s ease;
         }
 
@@ -160,12 +148,14 @@
 
         .secondary-menu a.active {
             color: var(--ink);
-            font-weight: 700;
         }
 
 
         /* =====================================
-           MAIN ABOUT LAYOUT
+           ABOUT LAYOUT
+
+           Portrait on the left.
+           Biography on the right.
         ===================================== */
 
         .about-layout {
@@ -182,12 +172,13 @@
                 minmax(0, 47%);
 
             column-gap: 8%;
+
             align-items: start;
         }
 
 
         /* =====================================
-           PORTRAIT — 20% SMALLER
+           PORTRAIT
         ===================================== */
 
         .portrait {
@@ -196,19 +187,19 @@
         }
 
         .portrait-frame {
-            position: relative;
-
             width: 100%;
             aspect-ratio: 4 / 5;
 
-            background: #e5e2dc;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
             overflow: hidden;
+
+            background: var(--paper);
         }
 
         .portrait-frame img {
-            position: absolute;
-            inset: 0;
-
             width: 100%;
             height: 100%;
 
@@ -218,46 +209,40 @@
 
 
         /* =====================================
-           BIOGRAPHY — RIGHT
+           BIOGRAPHY
         ===================================== */
 
-        .biography-column {
+        .about-content {
             width: 100%;
             min-width: 0;
         }
 
         .about-title {
             font-family: var(--serif);
+
             font-size: 28px;
             font-weight: 400;
 
-            letter-spacing: 0.005em;
-            line-height: 1.25;
-            margin-bottom: 35px;
+            line-height: 1.3;
+            letter-spacing: 0;
+
+            margin-bottom: 32px;
         }
 
-        .biography {
-            width: 100%;
-
-            text-align: justify;
-            text-align-last: left;
-
-            hyphens: auto;
-            -webkit-hyphens: auto;
-        }
-
-        .biography p {
+        .about-text p {
             font-family: var(--serif);
+
             font-size: 12px;
             font-weight: 400;
 
             line-height: 1.85;
-            letter-spacing: 0;
+
+            text-align: justify;
 
             margin-bottom: 25px;
         }
 
-        .biography p:last-child {
+        .about-text p:last-child {
             margin-bottom: 0;
         }
 
@@ -268,45 +253,35 @@
 
         @media (max-width: 1050px) {
 
-            .project-menu a,
-            .secondary-menu a {
-                font-size: 12px;
-            }
-
             .about-layout {
-                margin-left: 23%;
+                margin-left: 24%;
                 margin-right: 4%;
 
                 grid-template-columns:
-                    minmax(0, 42%)
-                    minmax(0, 50%);
+                    minmax(0, 40%)
+                    minmax(0, 52%);
 
-                column-gap: 6%;
-                padding-top: 120px;
+                column-gap: 8%;
             }
 
             .about-title {
-                font-size: 24px;
-                margin-bottom: 25px;
+                font-size: 25px;
             }
 
-            .biography p {
+            .secondary-menu a {
                 font-size: 12px;
-                line-height: 1.8;
             }
-
         }
 
 
         /* =====================================
            MOBILE
-           NAVIGATION MATCHES PROJECTS
         ===================================== */
 
         @media (max-width: 700px) {
 
             .site-header {
-                padding: 20px 5%;
+                padding: 20px 2%;
                 align-items: center;
             }
 
@@ -314,30 +289,17 @@
                 font-size: 19px;
             }
 
-            .project-menu {
-                top: 65px;
-                left: 0;
-                right: 0;
 
-                padding: 10px 5%;
-                background: var(--paper);
-
-                flex-direction: row;
-                justify-content: space-between;
-                align-items: center;
-                gap: 8px;
-            }
-
-            .project-menu a {
-                font-size: 11px;
-                letter-spacing: 0.015em;
-            }
+            /* Horizontal bottom navigation */
 
             .secondary-menu {
                 left: 5%;
+                right: 5%;
                 bottom: 18px;
 
                 flex-direction: row;
+                align-items: center;
+
                 gap: 25px;
             }
 
@@ -345,47 +307,47 @@
                 font-size: 11px;
             }
 
+
+            /* Portrait above biography */
+
             .about-layout {
-                width: 88%;
-                max-width: 560px;
+                width: 90%;
+
                 margin: 0 auto;
+
+                padding-top: 110px;
+                padding-bottom: 120px;
 
                 display: flex;
                 flex-direction: column;
-                gap: 45px;
 
-                padding-top: 135px;
-                padding-bottom: 110px;
+                gap: 45px;
             }
 
             .portrait {
                 width: 80%;
             }
 
-            .portrait-frame {
-                aspect-ratio: 4 / 5;
-            }
-
-            .biography-column {
+            .about-content {
                 width: 100%;
             }
 
             .about-title {
                 font-size: 27px;
-                margin-bottom: 30px;
+                margin-bottom: 28px;
             }
 
-            .biography p {
-                font-size: 12px;
+            .about-text p {
+                font-size: 13px;
                 line-height: 1.85;
+
                 margin-bottom: 25px;
             }
-
         }
 
 
         /* =====================================
-           REDUCED MOTION
+           ACCESSIBILITY
         ===================================== */
 
         @media (prefers-reduced-motion: reduce) {
@@ -395,21 +357,21 @@
             }
 
             .site-brand,
-            .project-menu a,
             .secondary-menu a {
                 transition: none;
             }
-
         }
 
     </style>
-
 </head>
 
 
 <body>
 
-    <!-- HEADER -->
+
+    <!-- =====================================
+         HEADER
+    ===================================== -->
 
     <header class="site-header">
 
@@ -420,34 +382,18 @@
     </header>
 
 
-    <!-- PROJECT MENU -->
+    <!-- =====================================
+         NAVIGATION
 
-    <nav class="project-menu"
-         aria-label="Project navigation">
-
-        <a href="projects.html#serenity">
-            SERENITY
-        </a>
-
-        <a href="projects.html#amiche">
-            AMICHE
-        </a>
-
-        <a href="projects.html#kai">
-            KAI
-        </a>
-
-        <a href="projects.html#phoenix">
-            PHOENIX
-        </a>
-
-    </nav>
-
-
-    <!-- BOTTOM LEFT MENU -->
+         No project-specific menu.
+    ===================================== -->
 
     <nav class="secondary-menu"
-         aria-label="Personal navigation">
+         aria-label="Main navigation">
+
+        <a href="projects.html">
+            Projects
+        </a>
 
         <a href="about.html"
            class="active"
@@ -462,129 +408,117 @@
     </nav>
 
 
-    <!-- MAIN CONTENT -->
+    <!-- =====================================
+         ABOUT ME
+    ===================================== -->
 
-    <main class="about-layout">
+    <main>
 
-
-        <!-- PORTRAIT -->
-
-        <figure class="portrait">
-
-            <div class="portrait-frame">
-
-                <img
-                    id="aboutPortrait"
-                    src="WEB/about/portrait.webp"
-                    alt="Portrait of Marc Karakus Pérez">
-
-            </div>
-
-        </figure>
+        <section class="about-layout">
 
 
-        <!-- BIOGRAPHY -->
+            <!-- PORTRAIT -->
 
-        <article class="biography-column">
+            <figure class="portrait">
 
-            <h1 class="about-title">
-                Marc Karakus Pérez
-            </h1>
+                <div class="portrait-frame">
 
-            <div class="biography" lang="en">
+                    <img
+                        src="WEB/about/portrait.webp"
+                        alt="Portrait of Marc Karakus Pérez"
+                        fetchpriority="high">
 
-                <p>
-                    From engineering to yacht design,
-                    an evolving interest in architecture
-                    and life at sea.
-                </p>
+                </div>
 
-                <p>
-                    Born and raised in Mallorca, the sea
-                    has always been a natural part of my life.
-                    Growing up surrounded by the Mediterranean
-                    and its maritime culture, I developed a
-                    fascination with boats and life on the water.
-                </p>
+            </figure>
 
-                <p>
-                    Towards the end of my engineering degree,
-                    I wanted to take my career in a different
-                    direction. Yacht design offered the
-                    opportunity to bring together my passion
-                    for the sea with my interests in
-                    engineering, architecture and design.
-                </p>
 
-                <p>
-                    My experiences in Milan and South Africa
-                    have been personally and professionally
-                    very enriching.
-                </p>
+            <!-- BIOGRAPHY -->
 
-                <p>
-                    Living and working in different environments
-                    has broadened my perspective, strengthened
-                    my interest in yacht design and reassured
-                    me that this is the path I want to pursue.
-                </p>
+            <article class="about-content">
 
-                <p>
-                    For now, my ambition is to keep learning,
-                    gaining experience and developing my own
-                    approach to design. In the longer term,
-                    I hope to establish my own yacht design
-                    studio in Mallorca, returning to the place
-                    where my connection with the sea first began.
-                </p>
+                <h1 class="about-title">
+                    Marc Karakus Pérez
+                </h1>
 
-                <p>
-                    Beyond design, I find inspiration in the
-                    simple things: reading, travelling, staying
-                    active and spending time outdoors,
-                    particularly by the sea. These moments
-                    allow me to disconnect, discover new
-                    perspectives and nurture the curiosity
-                    that has always guided both my personal
-                    and professional journey.
-                </p>
 
-            </div>
+                <div class="about-text">
 
-        </article>
+                    <p>
+                        From engineering to yacht design,
+                        an evolving interest in architecture
+                        and life at sea.
+                    </p>
+
+                    <p>
+                        Born and raised in Mallorca,
+                        the sea has always been a natural
+                        part of my life. Growing up
+                        surrounded by the Mediterranean
+                        and its maritime culture,
+                        I developed a fascination with
+                        boats and life on the water.
+                    </p>
+
+                    <p>
+                        Towards the end of my engineering
+                        degree, I wanted to take my career
+                        in a different direction.
+                        Yacht design offered the opportunity
+                        to bring together my passion
+                        for the sea with my interests
+                        in engineering, architecture
+                        and design.
+                    </p>
+
+                    <p>
+                        My experiences in Milan and
+                        South Africa have been personally
+                        and professionally very enriching.
+                    </p>
+
+                    <p>
+                        Living and working in different
+                        environments has broadened
+                        my perspective, strengthened
+                        my interest in yacht design
+                        and reassured me that this is
+                        the path I want to pursue.
+                    </p>
+
+                    <p>
+                        For now, my ambition is to keep
+                        learning, gaining experience
+                        and developing my own approach
+                        to design. In the longer term,
+                        I hope to establish my own yacht
+                        design studio in Mallorca,
+                        returning to the place where
+                        my connection with the sea
+                        first began.
+                    </p>
+
+                    <p>
+                        Beyond design, I find inspiration
+                        in the simple things: reading,
+                        travelling, staying active
+                        and spending time outdoors,
+                        particularly by the sea.
+                        These moments allow me to
+                        disconnect, discover new
+                        perspectives and nurture the
+                        curiosity that has always
+                        guided both my personal and
+                        professional journey.
+                    </p>
+
+                </div>
+
+            </article>
+
+        </section>
 
     </main>
-
-
-    <!-- PORTRAIT FALLBACK -->
-
-    <script>
-
-        const portrait = document.getElementById(
-            "aboutPortrait"
-        );
-
-        if (portrait) {
-
-            function hideMissingPortrait() {
-                portrait.style.display = "none";
-            }
-
-            portrait.addEventListener(
-                "error",
-                hideMissingPortrait
-            );
-
-            if (
-                portrait.complete &&
-                portrait.naturalWidth === 0
-            ) {
-                hideMissingPortrait();
-            }
-
-        }
-
-    </script>
 
 </body>
 </html>
