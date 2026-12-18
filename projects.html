@@ -84,7 +84,6 @@
             top: 0;
             left: 0;
             right: 0;
-
             z-index: 100;
 
             display: flex;
@@ -127,7 +126,8 @@
             flex-direction: column;
             align-items: flex-start;
 
-            gap: 6px;
+            /* Reduced from 6px to 3px */
+            gap: 3px;
         }
 
         .project-menu a {
@@ -169,7 +169,8 @@
             flex-direction: column;
             align-items: flex-start;
 
-            gap: 7px;
+            /* Reduced from 7px to 3px */
+            gap: 3px;
         }
 
         .secondary-menu a {
@@ -295,17 +296,20 @@
         /* =====================================
            PROJECT INFORMATION
 
-           Fixed in the viewport.
-           Changes instantly between projects.
+           Fixed to the viewport.
+           Only the active project's text
+           is visible.
+
+           No transition or animation.
         ===================================== */
 
         .project-information {
             position: fixed;
 
-            left: 0;
-            bottom: 0;
+            right: 4%;
+            bottom: 16.7%;
 
-            z-index: 80;
+            left: auto;
 
             width: clamp(130px, 12vw, 205px);
 
@@ -314,12 +318,23 @@
 
             font-family: var(--project-font);
 
-            display: none;
+            z-index: 20;
+
+            opacity: 0;
+            visibility: hidden;
+
+            pointer-events: auto;
         }
 
         .project-information.active {
-            display: block;
+            opacity: 1;
+            visibility: visible;
         }
+
+
+        /* =====================================
+           PROJECT TITLE
+        ===================================== */
 
         .project-information h2 {
             font-family: var(--project-font);
@@ -331,6 +346,11 @@
 
             margin-bottom: 1px;
         }
+
+
+        /* =====================================
+           PROJECT CATEGORY
+        ===================================== */
 
         .project-category {
             font-family: var(--project-font);
@@ -344,8 +364,16 @@
             color: var(--ink);
         }
 
+
+        /* =====================================
+           YEAR + MORE INFO
+        ===================================== */
+
         .project-secondary {
-            margin-top: 6px;
+
+            /* Reduced from 6px to 3px */
+            margin-top: 3px;
+
             padding-left: 12px;
         }
 
@@ -405,6 +433,7 @@
             }
 
             .project-information {
+                right: 4%;
                 width: 15vw;
             }
         }
@@ -468,6 +497,7 @@
             .project-stage {
                 width: 100%;
                 max-width: 100%;
+
                 margin: 0 auto;
             }
 
@@ -480,10 +510,7 @@
                 min-height: 35svh;
             }
 
-            /*
-               On mobile, information stays
-               below its own project image.
-            */
+            /* Information remains below each image on mobile */
 
             .project-information {
                 position: static;
@@ -491,7 +518,10 @@
                 width: 100%;
                 margin-top: 18px;
 
-                display: block;
+                opacity: 1;
+                visibility: visible;
+
+                pointer-events: auto;
             }
 
             .project-information h2,
@@ -502,7 +532,7 @@
             }
 
             .project-secondary {
-                margin-top: 6px;
+                margin-top: 3px;
                 padding-left: 12px;
             }
 
@@ -533,9 +563,7 @@
 <body>
 
 
-    <!-- =====================================
-         HEADER
-    ===================================== -->
+    <!-- HEADER -->
 
     <header class="site-header">
 
@@ -546,9 +574,7 @@
     </header>
 
 
-    <!-- =====================================
-         PROJECT MENU
-    ===================================== -->
+    <!-- PROJECT MENU -->
 
     <nav class="project-menu"
          aria-label="Project selection">
@@ -572,9 +598,7 @@
     </nav>
 
 
-    <!-- =====================================
-         SECONDARY MENU
-    ===================================== -->
+    <!-- SECONDARY MENU -->
 
     <nav class="secondary-menu"
          aria-label="Secondary navigation">
@@ -857,9 +881,28 @@
         );
 
 
-        /* ANIMATION SETTINGS */
+        /* =====================================
+           PROJECT INFORMATION ELEMENTS
+
+           Each information block stays fixed
+           in the same position.
+
+           Only the active one is displayed.
+        ===================================== */
+
+        const projectInformations = panels.map(
+            panel => panel.querySelector(
+                ".project-information"
+            )
+        );
+
+
+        /* =====================================
+           ANIMATION SETTINGS
+        ===================================== */
 
         const SCROLL_DURATION = 1400;
+
         const WHEEL_COOLDOWN = 450;
 
         let isAnimating = false;
@@ -871,7 +914,9 @@
         let currentTargetIndex = 0;
 
 
-        /* DISABLE BROWSER SCROLL RESTORATION */
+        /* =====================================
+           BROWSER SCROLL RESTORATION
+        ===================================== */
 
         if ("scrollRestoration" in history) {
             history.scrollRestoration = "manual";
@@ -879,7 +924,7 @@
 
 
         /* =====================================
-           EASING
+           SCROLL EASING
         ===================================== */
 
         function easeInOutCubic(t) {
@@ -892,10 +937,10 @@
 
 
         /* =====================================
-           ACTIVE PROJECT
+           UPDATE ACTIVE PROJECT
 
            Changes the menu and the information
-           panel instantly, without animation.
+           immediately, without a transition.
         ===================================== */
 
         function setActiveProject(id) {
@@ -928,18 +973,16 @@
             });
 
 
-            /* Show only the selected project's information */
+            /* Switch the information on the right */
 
-            panels.forEach(panel => {
+            projectInformations.forEach((info, index) => {
 
-                const information =
-                    panel.querySelector(".project-information");
+                const active =
+                    panels[index].id === id;
 
-                if (!information) return;
-
-                information.classList.toggle(
+                info.classList.toggle(
                     "active",
-                    panel.id === id
+                    active
                 );
 
             });
@@ -950,8 +993,8 @@
         /* =====================================
            IMAGE SPACING
 
-           Reduce the empty space between
-           consecutive project images by 50%.
+           Reduce the blank space between
+           consecutive images by 50%.
         ===================================== */
 
         function layoutPanels() {
@@ -984,7 +1027,7 @@
                 });
 
 
-                /* Center first and last images */
+                /* Center the first and last images */
 
                 const firstHeight =
                     panels[0].getBoundingClientRect().height;
@@ -1020,63 +1063,7 @@
 
 
         /* =====================================
-           FIXED INFORMATION POSITION
-
-           Aligns the information with the
-           bottom of the selected project's
-           image in its final position.
-
-           The information itself does not
-           move during the transition.
-        ===================================== */
-
-        function positionProjectInformation(index) {
-
-            if (!desktopControl.matches) return;
-
-            const panel = panels[index];
-
-            if (!panel) return;
-
-            const stage =
-                panel.querySelector(".project-stage");
-
-            const frame =
-                panel.querySelector(".image-frame");
-
-            const information =
-                panel.querySelector(".project-information");
-
-            if (!stage || !frame || !information) return;
-
-            const stageRect =
-                stage.getBoundingClientRect();
-
-            const imageHeight =
-                frame.getBoundingClientRect().height;
-
-            const horizontalGap =
-                window.matchMedia("(max-width: 1050px)").matches
-                    ? 20
-                    : 25;
-
-            const bottomPosition =
-                Math.max(
-                    0,
-                    (window.innerHeight - imageHeight) / 2
-                );
-
-            information.style.left =
-                (stageRect.right + horizontalGap) + "px";
-
-            information.style.bottom =
-                bottomPosition + "px";
-
-        }
-
-
-        /* =====================================
-           CENTER A PROJECT IN THE VIEWPORT
+           TARGET POSITION
         ===================================== */
 
         function getTargetY(index) {
@@ -1128,8 +1115,9 @@
                 const panelMiddle =
                     rect.top + rect.height / 2;
 
-                const distance =
-                    Math.abs(panelMiddle - viewportMiddle);
+                const distance = Math.abs(
+                    panelMiddle - viewportMiddle
+                );
 
                 if (distance < closestDistance) {
 
@@ -1146,12 +1134,10 @@
 
 
         /* =====================================
-           UPDATE ACTIVE PROJECT ON SCROLL
+           UPDATE ACTIVE PROJECT DURING SCROLL
         ===================================== */
 
         function updateActiveOnScroll() {
-
-            if (isAnimating) return;
 
             if (scrollUpdateScheduled) return;
 
@@ -1162,9 +1148,9 @@
                 const index =
                     getClosestProjectIndex();
 
-                setActiveProject(panels[index].id);
-
-                positionProjectInformation(index);
+                setActiveProject(
+                    panels[index].id
+                );
 
                 scrollUpdateScheduled = false;
 
@@ -1181,9 +1167,6 @@
 
         /* =====================================
            ANIMATED PROJECT TRANSITION
-
-           Images move continuously.
-           Information changes immediately.
         ===================================== */
 
         function animateToProject(index) {
@@ -1202,16 +1185,7 @@
 
             currentTargetIndex = index;
 
-
-            /* Change information immediately */
-
-            setActiveProject(panels[index].id);
-
-            positionProjectInformation(index);
-
-
             const startY = window.scrollY;
-
             const endY = getTargetY(index);
 
             const distance = endY - startY;
@@ -1226,7 +1200,9 @@
 
                 isAnimating = false;
 
-                setActiveProject(panels[index].id);
+                setActiveProject(
+                    panels[index].id
+                );
 
                 wheelLockUntil =
                     performance.now() + WHEEL_COOLDOWN;
@@ -1258,7 +1234,7 @@
                     startY + distance * eased;
 
 
-                /* Continuous image movement */
+                /* Continuous vertical movement */
 
                 window.scrollTo(0, currentY);
 
@@ -1305,7 +1281,6 @@
             event => {
 
                 if (!desktopControl.matches) return;
-
                 if (event.ctrlKey) return;
 
                 event.preventDefault();
@@ -1388,9 +1363,9 @@
                             block: "center"
                         });
 
-                        setActiveProject(id);
-
                     }
+
+                    setActiveProject(id);
 
                 }
             );
@@ -1523,8 +1498,6 @@
                         block: "center"
                     });
 
-                    setActiveProject(id);
-
                 }
 
             }
@@ -1545,14 +1518,18 @@
                     frame.querySelector("img");
 
                 const fallback =
-                    frame.querySelector(".image-fallback");
+                    frame.querySelector(
+                        ".image-fallback"
+                    );
 
                 function showFallback() {
 
                     img.hidden = true;
                     fallback.hidden = false;
 
-                    frame.classList.add("is-empty");
+                    frame.classList.add(
+                        "is-empty"
+                    );
 
                 }
 
@@ -1604,14 +1581,8 @@
                 panels[initialIndex].id
             );
 
-            positionProjectInformation(
-                initialIndex
-            );
-
         }
 
-
-        /* WAIT FOR IMAGES BEFORE INITIALIZING */
 
         window.addEventListener(
             "load",
@@ -1632,9 +1603,7 @@
 
                 if (resizeFrame !== null) {
 
-                    cancelAnimationFrame(
-                        resizeFrame
-                    );
+                    cancelAnimationFrame(resizeFrame);
 
                 }
 
@@ -1665,12 +1634,6 @@
                             );
 
                         }
-
-                        setActiveProject(
-                            panels[index].id
-                        );
-
-                        positionProjectInformation(index);
 
                         resizeFrame = null;
 
