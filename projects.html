@@ -198,6 +198,145 @@
 
 
         /* =====================================
+           CONTACT OVERLAY
+        ===================================== */
+
+        body.contact-open {
+            overflow: hidden;
+        }
+
+        body.contact-open .secondary-menu {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .contact-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 200;
+
+            background: rgba(250, 249, 246, 0.76);
+            -webkit-backdrop-filter: blur(2px);
+            backdrop-filter: blur(2px);
+
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+
+            transition:
+                opacity 0.35s ease,
+                visibility 0s linear 0.35s;
+        }
+
+        .contact-overlay.is-open {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+
+            transition:
+                opacity 0.35s ease,
+                visibility 0s;
+        }
+
+        .contact-close {
+            position: absolute;
+            top: 22px;
+            right: 2%;
+
+            padding: 4px;
+
+            border: 0;
+            background: transparent;
+            color: var(--ink);
+
+            font-family: var(--sans);
+            font-size: 27px;
+            font-weight: 300;
+            line-height: 1;
+
+            cursor: pointer;
+            transition: opacity 0.3s ease;
+        }
+
+        .contact-close:hover {
+            opacity: 0.55;
+        }
+
+        .contact-details {
+            position: absolute;
+            left: 4%;
+            bottom: 35px;
+
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 3px;
+
+            color: var(--ink);
+            font-family: var(--serif);
+            font-size: 12px;
+            font-weight: 400;
+            line-height: 1.5;
+            letter-spacing: 0.01em;
+        }
+
+        .contact-details h2 {
+            margin: 0 0 5px;
+
+            font-family: var(--serif);
+            font-size: 14px;
+            font-weight: 400;
+            line-height: 1.4;
+        }
+
+        .contact-details p {
+            margin: 0;
+        }
+
+        .contact-details a {
+            transition: opacity 0.3s ease;
+        }
+
+        .contact-details a:hover {
+            opacity: 0.55;
+        }
+
+        .contact-socials {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            margin-top: 8px;
+        }
+
+        .contact-social-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            width: 17px;
+            height: 17px;
+
+            color: var(--ink);
+        }
+
+        .contact-social-icon svg {
+            display: block;
+            width: 17px;
+            height: 17px;
+        }
+
+        .contact-copyright {
+            margin-top: 17px !important;
+
+            font-family: var(--serif);
+            font-size: 10px;
+            font-weight: 400;
+            line-height: 1.4;
+            color: var(--muted);
+        }
+
+
+        /* =====================================
            PROJECT SECTIONS
         ===================================== */
 
@@ -507,6 +646,16 @@
                 font-size: 10px;
             }
 
+            .contact-close {
+                top: 19px;
+                right: 5%;
+            }
+
+            .contact-details {
+                left: 5%;
+                bottom: 26px;
+            }
+
             .project-panel {
                 height: auto;
                 min-height: 75svh;
@@ -637,11 +786,87 @@
             About
         </a>
 
-        <a href="mailto:karakusmarc@gmail.com">
+        <a href="#contact"
+           id="contact-trigger"
+           aria-haspopup="dialog"
+           aria-controls="contact-overlay">
             Contact
         </a>
 
     </nav>
+
+
+    <!-- =====================================
+         CONTACT OVERLAY
+    ===================================== -->
+
+    <div class="contact-overlay"
+         id="contact-overlay"
+         role="dialog"
+         aria-modal="true"
+         aria-labelledby="contact-name"
+         aria-hidden="true">
+
+        <button class="contact-close"
+                type="button"
+                aria-label="Close contact">
+            &times;
+        </button>
+
+        <div class="contact-details">
+
+            <h2 id="contact-name">
+                Marc Karakus Pérez
+            </h2>
+
+            <p>Madrid, Spain</p>
+
+            <p>
+                T: <a href="tel:+34620265077">+34 620 265 077</a>
+            </p>
+
+            <p>
+                Mail: <a href="mailto:karakusmarc@gmail.com">karakusmarc@gmail.com</a>
+            </p>
+
+            <div class="contact-socials"
+                 aria-label="Social media">
+
+                <span class="contact-social-icon"
+                      role="img"
+                      aria-label="LinkedIn">
+                    <svg viewBox="0 0 24 24"
+                         fill="currentColor"
+                         aria-hidden="true">
+                        <path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45Z"/>
+                    </svg>
+                </span>
+
+                <span class="contact-social-icon"
+                      role="img"
+                      aria-label="Instagram">
+                    <svg viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.7"
+                         stroke-linecap="round"
+                         stroke-linejoin="round"
+                         aria-hidden="true">
+                        <rect x="3.5" y="3.5" width="17" height="17" rx="5"/>
+                        <circle cx="12" cy="12" r="4"/>
+                        <circle cx="17.7" cy="6.5" r="0.8" fill="currentColor" stroke="none"/>
+                    </svg>
+                </span>
+
+            </div>
+
+            <p class="contact-copyright">
+                © Marc Karakus Perez
+            </p>
+
+        </div>
+
+    </div>
 
 
     <main>
@@ -949,6 +1174,67 @@
 
         const fixedInformation = document.querySelector(
             ".project-information-overlay"
+        );
+
+        const contactTrigger = document.getElementById(
+            "contact-trigger"
+        );
+
+        const contactOverlay = document.getElementById(
+            "contact-overlay"
+        );
+
+        const contactClose = document.querySelector(
+            ".contact-close"
+        );
+
+        let previouslyFocusedElement = null;
+
+        function openContactOverlay(event) {
+
+            event.preventDefault();
+
+            previouslyFocusedElement = document.activeElement;
+
+            contactOverlay.classList.add("is-open");
+            contactOverlay.setAttribute("aria-hidden", "false");
+            document.body.classList.add("contact-open");
+
+            contactClose.focus();
+
+        }
+
+        function closeContactOverlay() {
+
+            contactOverlay.classList.remove("is-open");
+            contactOverlay.setAttribute("aria-hidden", "true");
+            document.body.classList.remove("contact-open");
+
+            if (previouslyFocusedElement) {
+                previouslyFocusedElement.focus();
+            }
+
+        }
+
+        contactTrigger.addEventListener(
+            "click",
+            openContactOverlay
+        );
+
+        contactClose.addEventListener(
+            "click",
+            closeContactOverlay
+        );
+
+        contactOverlay.addEventListener(
+            "click",
+            event => {
+
+                if (event.target === contactOverlay) {
+                    closeContactOverlay();
+                }
+
+            }
         );
 
         const reduceMotion = window.matchMedia(
@@ -1399,6 +1685,12 @@
             event => {
 
                 if (!desktopControl.matches) return;
+
+                if (contactOverlay.classList.contains("is-open")) {
+                    event.preventDefault();
+                    return;
+                }
+
                 if (event.ctrlKey) return;
 
                 event.preventDefault();
@@ -1500,6 +1792,17 @@
             "keydown",
 
             event => {
+
+                if (contactOverlay.classList.contains("is-open")) {
+
+                    if (event.key === "Escape") {
+                        event.preventDefault();
+                        closeContactOverlay();
+                    }
+
+                    return;
+
+                }
 
                 if (!desktopControl.matches) return;
 
