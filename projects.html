@@ -40,7 +40,6 @@
                 sans-serif;
 
             --image-width: 68vw;
-            --image-side-offset: min(34vw, 640px);
         }
 
         * {
@@ -58,6 +57,7 @@
             color: var(--ink);
             font-family: var(--sans);
             font-weight: 400;
+
             -webkit-font-smoothing: antialiased;
         }
 
@@ -98,11 +98,13 @@
 
         .site-brand {
             font-family: var(--sans);
+
             font-size: 23px;
             font-weight: 400;
 
             letter-spacing: 0.01em;
             line-height: 1.2;
+
             white-space: nowrap;
 
             transition: opacity 0.3s ease;
@@ -119,10 +121,11 @@
 
         .project-menu {
             position: fixed;
+
             left: 4%;
             top: 80px;
 
-            z-index: 100;
+            z-index: 90;
 
             display: flex;
             flex-direction: column;
@@ -162,6 +165,7 @@
 
         .secondary-menu {
             position: fixed;
+
             left: 4%;
             bottom: 35px;
 
@@ -176,6 +180,7 @@
 
         .secondary-menu a {
             font-family: var(--serif);
+
             font-size: 13px;
             font-weight: 400;
 
@@ -194,10 +199,18 @@
 
         /* =====================================
            PROJECT SECTIONS
+
+           Heights calculated automatically
+           by JavaScript to reduce image
+           spacing by 50%.
+
+           Native scroll snapping disabled.
+           Mouse wheel navigation is animated.
         ===================================== */
 
         .project-panel {
             width: 100%;
+
             height: 80svh;
 
             display: flex;
@@ -205,8 +218,17 @@
             align-items: center;
 
             padding: 0;
+
             position: relative;
         }
+
+        /*
+           Invisible space before and after
+           the project sequence.
+
+           Keeps the first and last images
+           centered in the viewport.
+        */
 
         .page-spacer {
             height: 0;
@@ -215,7 +237,7 @@
 
 
         /* =====================================
-           PROJECT IMAGES
+           CENTERED PROJECT IMAGE
         ===================================== */
 
         .project-stage {
@@ -233,6 +255,7 @@
         .project-visual {
             display: block;
             width: 100%;
+
             cursor: pointer;
         }
 
@@ -251,8 +274,10 @@
 
             width: auto;
             height: auto;
+
             max-width: 100%;
 
+            max-height: 76vh;
             max-height: min(
                 76svh,
                 calc(100svh - 155px)
@@ -282,6 +307,7 @@
 
         .image-fallback {
             font-family: var(--serif);
+
             font-size: 20px;
             font-weight: 400;
 
@@ -293,28 +319,16 @@
 
 
         /* =====================================
-           FIXED PROJECT INFORMATION
-
-           This block does NOT move with
-           the project images.
-
-           Only its text content changes.
+           PROJECT INFORMATION
         ===================================== */
 
         .project-information {
-            position: fixed;
+            position: absolute;
 
-            left: calc(
-                50% + var(--image-side-offset) + 25px
-            );
-
-            top: calc(50% + 30vh);
-
-            transform: translateY(-100%);
+            left: calc(100% + 25px);
+            bottom: 0;
 
             width: clamp(130px, 12vw, 205px);
-
-            z-index: 80;
 
             margin: 0;
             padding: 0;
@@ -343,6 +357,7 @@
             letter-spacing: 0;
             line-height: 1.5;
 
+            text-transform: none;
             color: var(--ink);
         }
 
@@ -374,6 +389,8 @@
 
             line-height: 1.5;
             color: var(--muted);
+
+            transition: color 0.3s ease;
         }
 
         .project-link:hover {
@@ -389,7 +406,6 @@
 
             :root {
                 --image-width: 62vw;
-                --image-side-offset: 31vw;
             }
 
             .project-menu a {
@@ -408,7 +424,7 @@
             }
 
             .project-information {
-                top: calc(50% + 20vh);
+                left: calc(100% + 20px);
                 width: 15vw;
             }
         }
@@ -485,23 +501,11 @@
                 min-height: 35svh;
             }
 
-            /*
-               On mobile the shared information
-               stays fixed near the bottom.
-            */
-
             .project-information {
-                left: 5%;
-                right: 5%;
+                position: static;
 
-                top: auto;
-                bottom: 68px;
-
-                transform: none;
-
-                width: auto;
-
-                background: var(--paper);
+                width: 100%;
+                margin-top: 18px;
             }
 
             .project-information h2,
@@ -530,8 +534,7 @@
 
             .project-visual img,
             .project-menu a,
-            .secondary-menu a,
-            .site-brand {
+            .secondary-menu a {
                 transition: none;
             }
 
@@ -601,45 +604,9 @@
     </nav>
 
 
-    <!-- =====================================
-         FIXED INFORMATION
-
-         The content is updated by JavaScript.
-         It remains stationary during scrolling.
-    ===================================== -->
-
-    <aside class="project-information"
-           id="project-information"
-           aria-live="polite">
-
-        <h2 id="project-title">
-            SERENADE
-        </h2>
-
-        <p class="project-category"
-           id="project-category">
-            65m Catamaran
-        </p>
-
-        <div class="project-secondary">
-
-            <p class="project-year"
-               id="project-year">
-                2026
-            </p>
-
-            <a class="project-link"
-               id="project-link"
-               href="serenade.html">
-                More info
-            </a>
-
-        </div>
-
-    </aside>
-
-
     <main>
+
+        <!-- INVISIBLE TOP SPACING -->
 
         <div class="page-spacer top-spacer"
              aria-hidden="true"></div>
@@ -649,12 +616,7 @@
              SERENADE
         ===================================== -->
 
-        <section class="project-panel"
-                 id="serenade"
-                 data-title="SERENADE"
-                 data-category="65m Catamaran"
-                 data-year="2026"
-                 data-link="serenade.html">
+        <section class="project-panel" id="serenade">
 
             <div class="project-stage">
 
@@ -677,6 +639,29 @@
 
                 </a>
 
+                <div class="project-information">
+
+                    <h2>SERENADE</h2>
+
+                    <p class="project-category">
+                        65m Catamaran
+                    </p>
+
+                    <div class="project-secondary">
+
+                        <p class="project-year">
+                            2026
+                        </p>
+
+                        <a class="project-link"
+                           href="serenade.html">
+                            More info
+                        </a>
+
+                    </div>
+
+                </div>
+
             </div>
 
         </section>
@@ -686,12 +671,7 @@
              AMICHE
         ===================================== -->
 
-        <section class="project-panel"
-                 id="amiche"
-                 data-title="AMICHE"
-                 data-category="60m Motor Yacht"
-                 data-year="2025"
-                 data-link="amiche.html">
+        <section class="project-panel" id="amiche">
 
             <div class="project-stage">
 
@@ -714,6 +694,29 @@
 
                 </a>
 
+                <div class="project-information">
+
+                    <h2>AMICHE</h2>
+
+                    <p class="project-category">
+                        60m Motor Yacht
+                    </p>
+
+                    <div class="project-secondary">
+
+                        <p class="project-year">
+                            2025
+                        </p>
+
+                        <a class="project-link"
+                           href="amiche.html">
+                            More info
+                        </a>
+
+                    </div>
+
+                </div>
+
             </div>
 
         </section>
@@ -723,12 +726,7 @@
              KAI
         ===================================== -->
 
-        <section class="project-panel"
-                 id="kai"
-                 data-title="KAI"
-                 data-category="24m Sailing Yacht"
-                 data-year="2025"
-                 data-link="kai.html">
+        <section class="project-panel" id="kai">
 
             <div class="project-stage">
 
@@ -751,6 +749,29 @@
 
                 </a>
 
+                <div class="project-information">
+
+                    <h2>KAI</h2>
+
+                    <p class="project-category">
+                        24m Sailing Yacht
+                    </p>
+
+                    <div class="project-secondary">
+
+                        <p class="project-year">
+                            2025
+                        </p>
+
+                        <a class="project-link"
+                           href="kai.html">
+                            More info
+                        </a>
+
+                    </div>
+
+                </div>
+
             </div>
 
         </section>
@@ -760,12 +781,7 @@
              PHOENIX
         ===================================== -->
 
-        <section class="project-panel"
-                 id="phoenix"
-                 data-title="PHOENIX"
-                 data-category="42m Motor Yacht"
-                 data-year="2025"
-                 data-link="phoenix.html">
+        <section class="project-panel" id="phoenix">
 
             <div class="project-stage">
 
@@ -788,10 +804,35 @@
 
                 </a>
 
+                <div class="project-information">
+
+                    <h2>PHOENIX</h2>
+
+                    <p class="project-category">
+                        42m Motor Yacht
+                    </p>
+
+                    <div class="project-secondary">
+
+                        <p class="project-year">
+                            2025
+                        </p>
+
+                        <a class="project-link"
+                           href="phoenix.html">
+                            More info
+                        </a>
+
+                    </div>
+
+                </div>
+
             </div>
 
         </section>
 
+
+        <!-- INVISIBLE BOTTOM SPACING -->
 
         <div class="page-spacer bottom-spacer"
              aria-hidden="true"></div>
@@ -821,22 +862,6 @@
             ".bottom-spacer"
         );
 
-        const projectTitle = document.querySelector(
-            "#project-title"
-        );
-
-        const projectCategory = document.querySelector(
-            "#project-category"
-        );
-
-        const projectYear = document.querySelector(
-            "#project-year"
-        );
-
-        const projectLink = document.querySelector(
-            "#project-link"
-        );
-
         const reduceMotion = window.matchMedia(
             "(prefers-reduced-motion: reduce)"
         );
@@ -848,9 +873,13 @@
 
         /* =====================================
            ANIMATION SETTINGS
+
+           One complete movement per wheel action.
+           1400ms visible vertical transition.
         ===================================== */
 
         const SCROLL_DURATION = 1400;
+
         const WHEEL_COOLDOWN = 450;
 
         let isAnimating = false;
@@ -860,11 +889,12 @@
         let scrollUpdateScheduled = false;
 
         let currentTargetIndex = 0;
-        let activeProjectId = null;
 
 
         /* =====================================
-           BROWSER SCROLL RESTORATION
+           DISABLE BROWSER SCROLL RESTORATION
+
+           Navigation is controlled manually.
         ===================================== */
 
         if ("scrollRestoration" in history) {
@@ -873,7 +903,9 @@
 
 
         /* =====================================
-           EASING
+           SCROLL EASING
+
+           Smooth acceleration and deceleration.
         ===================================== */
 
         function easeInOutCubic(t) {
@@ -887,49 +919,10 @@
 
 
         /* =====================================
-           CHANGE PROJECT INFORMATION
-
-           Text changes immediately.
-           No opacity, fade or movement.
-        ===================================== */
-
-        function updateProjectInformation(panel) {
-
-            if (!panel) return;
-
-            projectTitle.textContent =
-                panel.dataset.title;
-
-            projectCategory.textContent =
-                panel.dataset.category;
-
-            projectYear.textContent =
-                panel.dataset.year;
-
-            projectLink.href =
-                panel.dataset.link;
-
-        }
-
-
-        /* =====================================
-           ACTIVE PROJECT
+           ACTIVE PROJECT MENU
         ===================================== */
 
         function setActiveProject(id) {
-
-            const panel = panels.find(
-                item => item.id === id
-            );
-
-            if (!panel) return;
-
-            if (activeProjectId !== id) {
-
-                activeProjectId = id;
-
-                updateProjectInformation(panel);
-            }
 
             menuLinks.forEach(link => {
 
@@ -960,14 +953,18 @@
 
 
         /* =====================================
-           REDUCE DISTANCE BETWEEN IMAGES
+           DISTANCE BETWEEN PROJECT IMAGES
 
            Original center-to-center distance:
            one viewport height.
 
            New distance:
-           half of the original empty space,
-           without reducing the image dimensions.
+           image height + half the original
+           empty space.
+
+           This reduces the actual blank gap
+           between images by approximately 50%,
+           while preserving render dimensions.
         ===================================== */
 
         function layoutPanels() {
@@ -999,6 +996,8 @@
 
                 });
 
+
+                /* Center the first and last images */
 
                 const firstHeight =
                     panels[0].getBoundingClientRect().height;
@@ -1033,7 +1032,7 @@
 
 
         /* =====================================
-           CENTER PROJECT IN VIEWPORT
+           CENTER A PROJECT IN THE VIEWPORT
         ===================================== */
 
         function getTargetY(index) {
@@ -1061,11 +1060,12 @@
                 0,
                 Math.min(desiredY, maxScroll)
             );
+
         }
 
 
         /* =====================================
-           CLOSEST PROJECT
+           FIND CLOSEST PROJECT
         ===================================== */
 
         function getClosestProjectIndex() {
@@ -1102,11 +1102,7 @@
 
 
         /* =====================================
-           UPDATE INFORMATION ON MANUAL SCROLL
-
-           During an animated transition,
-           the target project's information
-           remains visible and stationary.
+           UPDATE ACTIVE MENU DURING SCROLL
         ===================================== */
 
         function updateActiveOnScroll() {
@@ -1117,22 +1113,10 @@
 
             requestAnimationFrame(() => {
 
-                if (isAnimating) {
+                const index =
+                    getClosestProjectIndex();
 
-                    setActiveProject(
-                        panels[currentTargetIndex].id
-                    );
-
-                } else {
-
-                    const index =
-                        getClosestProjectIndex();
-
-                    setActiveProject(
-                        panels[index].id
-                    );
-
-                }
+                setActiveProject(panels[index].id);
 
                 scrollUpdateScheduled = false;
 
@@ -1149,9 +1133,10 @@
         /* =====================================
            ANIMATED PROJECT TRANSITION
 
-           The image scrolls.
-           The information stays fixed.
-           Its content changes at the start.
+           Always travels through the space
+           between projects.
+
+           Never jumps directly to the target.
         ===================================== */
 
         function animateToProject(index) {
@@ -1170,14 +1155,14 @@
 
             currentTargetIndex = index;
 
-            const target = panels[index];
-
             const startY = window.scrollY;
 
             const endY = getTargetY(index);
 
             const distance = endY - startY;
 
+
+            /* Respect reduced-motion preference */
 
             if (
                 reduceMotion.matches ||
@@ -1187,8 +1172,7 @@
                 window.scrollTo(0, endY);
 
                 isAnimating = false;
-
-                setActiveProject(target.id);
+                setActiveProject(panels[index].id);
 
                 wheelLockUntil =
                     performance.now() + WHEEL_COOLDOWN;
@@ -1198,14 +1182,6 @@
 
 
             isAnimating = true;
-
-            /*
-               Update the text immediately,
-               before the image starts moving.
-            */
-
-            setActiveProject(target.id);
-
 
             const startTime = performance.now();
 
@@ -1227,7 +1203,7 @@
                     startY + distance * eased;
 
 
-                /* Continuous image movement */
+                /* Continuous frame-by-frame movement */
 
                 window.scrollTo(0, currentY);
 
@@ -1248,7 +1224,9 @@
                         performance.now()
                         + WHEEL_COOLDOWN;
 
-                    setActiveProject(target.id);
+                    setActiveProject(
+                        panels[index].id
+                    );
 
                 }
 
@@ -1256,6 +1234,7 @@
 
             animationFrame =
                 requestAnimationFrame(step);
+
         }
 
 
@@ -1263,6 +1242,9 @@
            MOUSE WHEEL
 
            One wheel movement = one project.
+
+           Further wheel events are ignored
+           during the animated transition.
         ===================================== */
 
         window.addEventListener(
@@ -1271,9 +1253,11 @@
             event => {
 
                 if (!desktopControl.matches) return;
+
                 if (event.ctrlKey) return;
 
                 event.preventDefault();
+
 
                 if (
                     isAnimating ||
@@ -1282,9 +1266,11 @@
                     return;
                 }
 
+
                 if (Math.abs(event.deltaY) < 4) {
                     return;
                 }
+
 
                 const current =
                     getClosestProjectIndex();
@@ -1294,6 +1280,7 @@
 
                 const next =
                     current + direction;
+
 
                 if (
                     next >= 0 &&
@@ -1339,13 +1326,12 @@
                         "#" + id
                     );
 
+
                     if (desktopControl.matches) {
 
                         animateToProject(index);
 
                     } else {
-
-                        setActiveProject(id);
 
                         panels[index].scrollIntoView({
                             behavior:
@@ -1356,6 +1342,8 @@
                         });
 
                     }
+
+                    setActiveProject(id);
 
                 }
             );
@@ -1431,11 +1419,15 @@
 
                     next -= 1;
 
-                } else if (event.key === "Home") {
+                } else if (
+                    event.key === "Home"
+                ) {
 
                     next = 0;
 
-                } else if (event.key === "End") {
+                } else if (
+                    event.key === "End"
+                ) {
 
                     next = panels.length - 1;
 
@@ -1477,8 +1469,6 @@
                     animateToProject(index);
 
                 } else {
-
-                    setActiveProject(id);
 
                     panels[index].scrollIntoView({
                         behavior: "auto",
@@ -1554,21 +1544,41 @@
                 panel => panel.id === id
             );
 
-            const initialIndex =
-                index !== -1 ? index : 0;
+            if (index !== -1) {
 
-            currentTargetIndex = initialIndex;
+                currentTargetIndex = index;
 
-            window.scrollTo(
-                0,
-                getTargetY(initialIndex)
-            );
+                window.scrollTo(
+                    0,
+                    getTargetY(index)
+                );
 
-            setActiveProject(
-                panels[initialIndex].id
-            );
+                setActiveProject(id);
+
+            } else {
+
+                currentTargetIndex = 0;
+
+                window.scrollTo(
+                    0,
+                    getTargetY(0)
+                );
+
+                setActiveProject(
+                    panels[0].id
+                );
+
+            }
 
         }
+
+
+        /* =====================================
+           INITIAL LOAD
+
+           Wait for images so section heights
+           can be measured correctly.
+        ===================================== */
 
         window.addEventListener(
             "load",
@@ -1588,7 +1598,11 @@
             () => {
 
                 if (resizeFrame !== null) {
-                    cancelAnimationFrame(resizeFrame);
+
+                    cancelAnimationFrame(
+                        resizeFrame
+                    );
+
                 }
 
                 resizeFrame =
@@ -1608,8 +1622,6 @@
 
                         }
 
-                        currentTargetIndex = index;
-
                         layoutPanels();
 
                         if (desktopControl.matches) {
@@ -1620,10 +1632,6 @@
                             );
 
                         }
-
-                        setActiveProject(
-                            panels[index].id
-                        );
 
                         resizeFrame = null;
 
