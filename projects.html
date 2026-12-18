@@ -57,6 +57,7 @@
             color: var(--ink);
             font-family: var(--sans);
             font-weight: 400;
+
             -webkit-font-smoothing: antialiased;
         }
 
@@ -97,7 +98,8 @@
 
         .site-brand {
             font-family: var(--sans);
-            font-size: 21px;
+
+            font-size: 22px;
             font-weight: 400;
 
             letter-spacing: 0.01em;
@@ -119,6 +121,7 @@
 
         .project-menu {
             position: fixed;
+
             left: 4%;
             top: 80px;
 
@@ -135,7 +138,7 @@
             display: block;
 
             font-family: var(--sans);
-            font-size: 9px;
+            font-size: 10px;
             font-weight: 400;
 
             line-height: 1.25;
@@ -162,6 +165,7 @@
 
         .secondary-menu {
             position: fixed;
+
             left: 4%;
             bottom: 35px;
 
@@ -176,7 +180,8 @@
 
         .secondary-menu a {
             font-family: var(--serif);
-            font-size: 11px;
+
+            font-size: 12px;
             font-weight: 400;
 
             letter-spacing: 0.025em;
@@ -197,15 +202,17 @@
         ===================================== */
 
         .project-panel {
+            position: relative;
+
             width: 100%;
-            height: 80svh;
+            height: 100svh;
+            min-height: 540px;
 
             display: flex;
             justify-content: center;
             align-items: center;
 
             padding: 0;
-            position: relative;
         }
 
         .page-spacer {
@@ -215,7 +222,7 @@
 
 
         /* =====================================
-           CENTERED PROJECT IMAGE
+           PROJECT IMAGE
         ===================================== */
 
         .project-stage {
@@ -252,6 +259,7 @@
 
             width: auto;
             height: auto;
+
             max-width: 100%;
 
             max-height: 76vh;
@@ -284,7 +292,8 @@
 
         .image-fallback {
             font-family: var(--serif);
-            font-size: 18px;
+
+            font-size: 19px;
             font-weight: 400;
 
             letter-spacing: 0.08em;
@@ -295,39 +304,57 @@
 
 
         /* =====================================
-           FIXED PROJECT INFORMATION
+           PROJECT INFORMATION
 
-           This information stays stationary
-           while the project images move.
+           Desktop information is fixed.
+           Its content changes when the active
+           project changes.
 
            Its bottom position is calculated
-           dynamically to align with the
-           bottom of the active image.
+           from the actual image height.
         ===================================== */
 
         .project-information {
+            font-family: var(--project-font);
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Original information stored inside
+           each project, used on mobile and
+           as the content source on desktop. */
+
+        .project-information-source {
+            display: none;
+        }
+
+        /* Fixed information shown on desktop */
+
+        .project-information-overlay {
             position: fixed;
 
-            z-index: 50;
+            left: calc(
+                50% + min(34vw, 640px) + 25px
+            );
 
-            left: 0;
-            bottom: 0;
+            bottom: 15vh;
+
+            z-index: 80;
 
             width: clamp(130px, 12vw, 205px);
 
-            margin: 0;
-            padding: 0;
-
-            font-family: var(--project-font);
-
-            visibility: hidden;
+            pointer-events: auto;
         }
 
-        .project-information h2,
-        .mobile-project-information h2 {
+
+        /* =====================================
+           PROJECT NAME
+        ===================================== */
+
+        .project-information h2 {
             font-family: var(--project-font);
 
-            font-size: 10px;
+            font-size: 11px;
             font-weight: 700;
 
             letter-spacing: 0.14em;
@@ -336,11 +363,15 @@
             margin-bottom: 1px;
         }
 
-        .project-category,
-        .mobile-project-information .project-category {
+
+        /* =====================================
+           PROJECT CATEGORY
+        ===================================== */
+
+        .project-category {
             font-family: var(--project-font);
 
-            font-size: 10px;
+            font-size: 11px;
             font-weight: 400;
 
             letter-spacing: 0;
@@ -350,25 +381,27 @@
             color: var(--ink);
         }
 
-        .project-secondary,
-        .mobile-project-information .project-secondary {
+
+        /* =====================================
+           YEAR AND MORE INFO
+        ===================================== */
+
+        .project-secondary {
             margin-top: 3px;
             padding-left: 12px;
         }
 
-        .project-year,
-        .mobile-project-information .project-year {
+        .project-year {
             font-family: var(--project-font);
 
-            font-size: 10px;
+            font-size: 11px;
             font-weight: 400;
 
             line-height: 1.25;
             color: var(--muted);
         }
 
-        .project-link,
-        .mobile-project-information .project-link {
+        .project-link {
             display: block;
             width: fit-content;
 
@@ -376,7 +409,7 @@
 
             font-family: var(--project-font);
 
-            font-size: 10px;
+            font-size: 11px;
             font-weight: 400;
 
             line-height: 1.5;
@@ -391,18 +424,6 @@
 
 
         /* =====================================
-           MOBILE PROJECT INFORMATION
-
-           On mobile, information remains
-           underneath its own image.
-        ===================================== */
-
-        .mobile-project-information {
-            display: none;
-        }
-
-
-        /* =====================================
            TABLET
         ===================================== */
 
@@ -413,11 +434,11 @@
             }
 
             .project-menu a {
-                font-size: 8px;
+                font-size: 9px;
             }
 
             .secondary-menu a {
-                font-size: 10px;
+                font-size: 11px;
             }
 
             .project-visual img {
@@ -427,9 +448,14 @@
                 );
             }
 
-            .project-information {
+            .project-information-overlay {
+                left: calc(
+                    50% + min(31vw, 640px) + 20px
+                );
+
                 width: 15vw;
             }
+
         }
 
 
@@ -445,7 +471,7 @@
             }
 
             .site-brand {
-                font-size: 17px;
+                font-size: 18px;
             }
 
             .project-menu {
@@ -461,11 +487,11 @@
                 justify-content: space-between;
                 align-items: center;
 
-                gap: 8px;
+                gap: 3px;
             }
 
             .project-menu a {
-                font-size: 7px;
+                font-size: 8px;
                 letter-spacing: 0.015em;
             }
 
@@ -474,11 +500,11 @@
                 bottom: 18px;
 
                 flex-direction: row;
-                gap: 25px;
+                gap: 3px;
             }
 
             .secondary-menu a {
-                font-size: 9px;
+                font-size: 10px;
             }
 
             .project-panel {
@@ -504,15 +530,15 @@
                 min-height: 35svh;
             }
 
-            /* Hide the fixed information on mobile */
+            /* Fixed information is hidden on mobile */
 
-            .project-information {
+            .project-information-overlay {
                 display: none;
             }
 
-            /* Show the information below each image */
+            /* Information remains below each image */
 
-            .mobile-project-information {
+            .project-information-source {
                 display: block;
 
                 position: static;
@@ -521,14 +547,14 @@
                 margin-top: 18px;
             }
 
-            .mobile-project-information h2,
-            .mobile-project-information .project-category,
-            .mobile-project-information .project-year,
-            .mobile-project-information .project-link {
-                font-size: 10px;
+            .project-information h2,
+            .project-category,
+            .project-year,
+            .project-link {
+                font-size: 11px;
             }
 
-            .mobile-project-information .project-secondary {
+            .project-secondary {
                 margin-top: 3px;
                 padding-left: 12px;
             }
@@ -536,6 +562,7 @@
             .page-spacer {
                 display: none;
             }
+
         }
 
 
@@ -550,6 +577,7 @@
             .secondary-menu a {
                 transition: none;
             }
+
         }
 
     </style>
@@ -652,9 +680,9 @@
                 </a>
 
 
-                <!-- MOBILE INFORMATION -->
+                <!-- Information source -->
 
-                <div class="mobile-project-information">
+                <div class="project-information project-information-source">
 
                     <h2>SERENADE</h2>
 
@@ -710,9 +738,9 @@
                 </a>
 
 
-                <!-- MOBILE INFORMATION -->
+                <!-- Information source -->
 
-                <div class="mobile-project-information">
+                <div class="project-information project-information-source">
 
                     <h2>AMICHE</h2>
 
@@ -768,9 +796,9 @@
                 </a>
 
 
-                <!-- MOBILE INFORMATION -->
+                <!-- Information source -->
 
-                <div class="mobile-project-information">
+                <div class="project-information project-information-source">
 
                     <h2>KAI</h2>
 
@@ -826,9 +854,9 @@
                 </a>
 
 
-                <!-- MOBILE INFORMATION -->
+                <!-- Information source -->
 
-                <div class="mobile-project-information">
+                <div class="project-information project-information-source">
 
                     <h2>PHOENIX</h2>
 
@@ -861,45 +889,40 @@
         <div class="page-spacer bottom-spacer"
              aria-hidden="true"></div>
 
+    </main>
 
-        <!-- =====================================
-             FIXED DESKTOP PROJECT INFORMATION
 
-             Content changes instantly when
-             the active project changes.
-        ===================================== -->
+    <!-- =====================================
+         FIXED PROJECT INFORMATION
 
-        <aside class="project-information"
-               id="projectInformation"
-               aria-label="Current project information">
+         This content is replaced dynamically.
+         It does not move with the images.
+    ===================================== -->
 
-            <h2 id="projectTitle">
-                SERENADE
-            </h2>
+    <aside class="project-information project-information-overlay"
+           id="project-information"
+           aria-live="polite">
 
-            <p class="project-category"
-               id="projectCategory">
-                65m Catamaran
+        <h2>SERENADE</h2>
+
+        <p class="project-category">
+            65m Catamaran
+        </p>
+
+        <div class="project-secondary">
+
+            <p class="project-year">
+                2026
             </p>
 
-            <div class="project-secondary">
+            <a class="project-link"
+               href="serenade.html">
+                More info
+            </a>
 
-                <p class="project-year"
-                   id="projectYear">
-                    2026
-                </p>
+        </div>
 
-                <a class="project-link"
-                   id="projectLink"
-                   href="serenade.html">
-                    More info
-                </a>
-
-            </div>
-
-        </aside>
-
-    </main>
+    </aside>
 
 
     <!-- =====================================
@@ -924,24 +947,8 @@
             ".bottom-spacer"
         );
 
-        const information = document.getElementById(
-            "projectInformation"
-        );
-
-        const informationTitle = document.getElementById(
-            "projectTitle"
-        );
-
-        const informationCategory = document.getElementById(
-            "projectCategory"
-        );
-
-        const informationYear = document.getElementById(
-            "projectYear"
-        );
-
-        const informationLink = document.getElementById(
-            "projectLink"
+        const fixedInformation = document.querySelector(
+            ".project-information-overlay"
         );
 
         const reduceMotion = window.matchMedia(
@@ -951,50 +958,6 @@
         const desktopControl = window.matchMedia(
             "(min-width: 701px) and (hover: hover) and (pointer: fine)"
         );
-
-
-        /* =====================================
-           PROJECT CONTENT
-
-           Same project names, descriptions,
-           years and links as before.
-        ===================================== */
-
-        const projectDetails = [
-
-            {
-                id: "serenade",
-                title: "SERENADE",
-                category: "65m Catamaran",
-                year: "2026",
-                url: "serenade.html"
-            },
-
-            {
-                id: "amiche",
-                title: "AMICHE",
-                category: "60m Motor Yacht",
-                year: "2025",
-                url: "amiche.html"
-            },
-
-            {
-                id: "kai",
-                title: "KAI",
-                category: "24m Sailing Yacht",
-                year: "2025",
-                url: "kai.html"
-            },
-
-            {
-                id: "phoenix",
-                title: "PHOENIX",
-                category: "42m Motor Yacht",
-                year: "2025",
-                url: "phoenix.html"
-            }
-
-        ];
 
 
         /* =====================================
@@ -1010,10 +973,12 @@
         let wheelLockUntil = 0;
         let scrollUpdateScheduled = false;
 
-        let activeProjectIndex = -1;
+        let displayedInformationIndex = -1;
 
 
-        /* DISABLE BROWSER SCROLL RESTORATION */
+        /* =====================================
+           BROWSER SCROLL RESTORATION
+        ===================================== */
 
         if ("scrollRestoration" in history) {
             history.scrollRestoration = "manual";
@@ -1027,9 +992,7 @@
         function easeInOutCubic(t) {
 
             return t < 0.5
-
                 ? 4 * t * t * t
-
                 : 1 - Math.pow(-2 * t + 2, 3) / 2;
 
         }
@@ -1072,131 +1035,76 @@
 
 
         /* =====================================
-           FIXED INFORMATION POSITION
+           FIXED INFORMATION UPDATE
 
-           Horizontal position:
-           right side of the centered image.
+           The text is copied from the active
+           project's source.
 
-           Vertical position:
-           aligned with the bottom edge
-           of the active image when centered.
+           The information itself stays fixed.
+           Only its content changes.
         ===================================== */
 
         function updateProjectInformation(index) {
 
             if (!desktopControl.matches) return;
 
-            const project = projectDetails[index];
-
             const panel = panels[index];
 
-            const stage = panel.querySelector(
-                ".project-stage"
+            if (!panel) return;
+
+            const source = panel.querySelector(
+                ".project-information-source"
             );
 
             const frame = panel.querySelector(
                 ".image-frame"
             );
 
-            if (!project || !stage || !frame) return;
+            if (!source || !frame) return;
 
 
-            /* Change content immediately */
+            /* Change content only when the project changes */
 
-            informationTitle.textContent =
-                project.title;
+            if (displayedInformationIndex !== index) {
 
-            informationCategory.textContent =
-                project.category;
+                fixedInformation.innerHTML =
+                    source.innerHTML;
 
-            informationYear.textContent =
-                project.year;
+                displayedInformationIndex = index;
 
-            informationLink.href =
-                project.url;
+            }
 
 
-            /* Calculate position relative to image */
+            /*
+               Align the bottom of the fixed text
+               with the bottom of the image when
+               the image is centered in the viewport.
+            */
 
-            const stageRect =
-                stage.getBoundingClientRect();
-
-            const frameHeight =
+            const imageHeight =
                 frame.getBoundingClientRect().height;
-
-            const horizontalGap =
-                window.innerWidth <= 1050 ? 20 : 25;
 
             const bottomPosition =
                 Math.max(
                     0,
-                    (window.innerHeight - frameHeight) / 2
+                    (window.innerHeight - imageHeight) / 2
                 );
 
-
-            information.style.left =
-                (stageRect.right + horizontalGap) + "px";
-
-            information.style.bottom =
+            fixedInformation.style.bottom =
                 bottomPosition + "px";
 
-
-            if (window.innerWidth <= 1050) {
-
-                information.style.width =
-                    (window.innerWidth * 0.15) + "px";
-
-            } else {
-
-                information.style.removeProperty("width");
-
-            }
-
-
-            information.style.visibility = "visible";
-
         }
 
 
         /* =====================================
-           ACTIVATE PROJECT
+           REDUCE SPACE BETWEEN IMAGES BY 50%
 
-           Information does not animate.
-           It changes instantly when the
-           active project changes.
-        ===================================== */
+           Original distance between image centers:
+           100% of viewport height.
 
-        function activateProject(index) {
-
-            if (
-                index < 0 ||
-                index >= panels.length
-            ) {
-                return;
-            }
-
-            if (index === activeProjectIndex) {
-                return;
-            }
-
-            activeProjectIndex = index;
-
-            setActiveProject(
-                panels[index].id
-            );
-
-            updateProjectInformation(index);
-
-        }
-
-
-        /* =====================================
-           DISTANCE BETWEEN PROJECT IMAGES
-
-           The empty space between images
-           remains reduced by approximately 50%.
-
-           Render dimensions remain unchanged.
+           New distance:
+           half of the original empty space,
+           preserving image dimensions.
         ===================================== */
 
         function layoutPanels() {
@@ -1238,13 +1146,11 @@
                     panels[panels.length - 1]
                         .getBoundingClientRect().height;
 
-
                 topSpacer.style.height =
                     Math.max(
                         0,
                         (viewportHeight - firstHeight) / 2
                     ) + "px";
-
 
                 bottomSpacer.style.height =
                     Math.max(
@@ -1269,7 +1175,7 @@
 
 
         /* =====================================
-           CENTER A PROJECT IN THE VIEWPORT
+           TARGET POSITION
         ===================================== */
 
         function getTargetY(index) {
@@ -1302,7 +1208,7 @@
 
 
         /* =====================================
-           FIND CLOSEST PROJECT
+           CLOSEST PROJECT
         ===================================== */
 
         function getClosestProjectIndex() {
@@ -1321,9 +1227,10 @@
                 const panelMiddle =
                     rect.top + rect.height / 2;
 
-                const distance = Math.abs(
-                    panelMiddle - viewportMiddle
-                );
+                const distance =
+                    Math.abs(
+                        panelMiddle - viewportMiddle
+                    );
 
                 if (distance < closestDistance) {
 
@@ -1340,7 +1247,7 @@
 
 
         /* =====================================
-           UPDATE ACTIVE PROJECT ON SCROLL
+           UPDATE MENU AND INFORMATION ON SCROLL
         ===================================== */
 
         function updateActiveOnScroll() {
@@ -1354,7 +1261,11 @@
                 const index =
                     getClosestProjectIndex();
 
-                activateProject(index);
+                setActiveProject(
+                    panels[index].id
+                );
+
+                updateProjectInformation(index);
 
                 scrollUpdateScheduled = false;
 
@@ -1402,7 +1313,11 @@
 
                 isAnimating = false;
 
-                activateProject(index);
+                setActiveProject(
+                    panels[index].id
+                );
+
+                updateProjectInformation(index);
 
                 wheelLockUntil =
                     performance.now() + WHEEL_COOLDOWN;
@@ -1434,7 +1349,7 @@
                     startY + distance * eased;
 
 
-                /* Continuous frame-by-frame movement */
+                /* Continuous vertical movement */
 
                 window.scrollTo(0, currentY);
 
@@ -1455,7 +1370,11 @@
                         performance.now()
                         + WHEEL_COOLDOWN;
 
-                    activateProject(index);
+                    setActiveProject(
+                        panels[index].id
+                    );
+
+                    updateProjectInformation(index);
 
                 }
 
@@ -1471,7 +1390,7 @@
            MOUSE WHEEL
 
            One wheel movement = one project.
-           Continuous vertical transition.
+           The transition is continuous.
         ===================================== */
 
         window.addEventListener(
@@ -1480,11 +1399,9 @@
             event => {
 
                 if (!desktopControl.matches) return;
-
                 if (event.ctrlKey) return;
 
                 event.preventDefault();
-
 
                 if (
                     isAnimating ||
@@ -1493,11 +1410,9 @@
                     return;
                 }
 
-
                 if (Math.abs(event.deltaY) < 4) {
                     return;
                 }
-
 
                 const current =
                     getClosestProjectIndex();
@@ -1507,7 +1422,6 @@
 
                 const next =
                     current + direction;
-
 
                 if (
                     next >= 0 &&
@@ -1553,7 +1467,6 @@
                         "#" + id
                     );
 
-
                     if (desktopControl.matches) {
 
                         animateToProject(index);
@@ -1571,7 +1484,7 @@
 
                     }
 
-                    activateProject(index);
+                    setActiveProject(id);
 
                 }
             );
@@ -1647,15 +1560,11 @@
 
                     next -= 1;
 
-                } else if (
-                    event.key === "Home"
-                ) {
+                } else if (event.key === "Home") {
 
                     next = 0;
 
-                } else if (
-                    event.key === "End"
-                ) {
+                } else if (event.key === "End") {
 
                     next = panels.length - 1;
 
@@ -1731,26 +1640,11 @@
                 function showFallback() {
 
                     img.hidden = true;
-
                     fallback.hidden = false;
 
                     frame.classList.add(
                         "is-empty"
                     );
-
-                    requestAnimationFrame(() => {
-
-                        layoutPanels();
-
-                        if (activeProjectIndex >= 0) {
-
-                            updateProjectInformation(
-                                activeProjectIndex
-                            );
-
-                        }
-
-                    });
 
                 }
 
@@ -1791,19 +1685,21 @@
             const initialIndex =
                 index !== -1 ? index : 0;
 
-
             window.scrollTo(
                 0,
                 getTargetY(initialIndex)
             );
 
+            setActiveProject(
+                panels[initialIndex].id
+            );
 
-            activateProject(initialIndex);
+            updateProjectInformation(
+                initialIndex
+            );
 
         }
 
-
-        /* WAIT FOR IMAGES */
 
         window.addEventListener(
             "load",
@@ -1823,11 +1719,7 @@
             () => {
 
                 if (resizeFrame !== null) {
-
-                    cancelAnimationFrame(
-                        resizeFrame
-                    );
-
+                    cancelAnimationFrame(resizeFrame);
                 }
 
                 resizeFrame =
@@ -1849,7 +1741,6 @@
 
                         layoutPanels();
 
-
                         if (desktopControl.matches) {
 
                             window.scrollTo(
@@ -1857,9 +1748,7 @@
                                 getTargetY(index)
                             );
 
-                            activeProjectIndex = -1;
-
-                            activateProject(index);
+                            updateProjectInformation(index);
 
                         }
 
