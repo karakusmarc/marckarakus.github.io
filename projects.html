@@ -1,746 +1,1685 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Projects | Marc Karakus</title>
+    <meta charset="UTF-8">
 
-  <style>
-    :root {
-      --background: #faf9f6;
-      --ink: #292623;
-      --muted: #aaa39d;
-      --image-side-offset: 34vw;
-    }
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
 
-    * {
-      box-sizing: border-box;
-    }
+    <meta name="description"
+          content="Selected yacht design projects by Marc Karakus Pérez.">
 
-    html,
-    body {
-      margin: 0;
-      padding: 0;
-      width: 100%;
-      min-height: 100%;
-      background: var(--background);
-      color: var(--ink);
-      overflow-x: hidden;
-      scrollbar-width: none;
-    }
+    <title>Projects | Marc Karakus</title>
 
-    body::-webkit-scrollbar {
-      display: none;
-    }
+    <style>
 
-    body {
-      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-    }
+        :root {
+            --paper: #faf9f6;
+            --ink: #292623;
+            --muted: #aaa39d;
 
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
+            --sans:
+                "Helvetica Neue",
+                Helvetica,
+                Arial,
+                sans-serif;
 
-    /* HEADER */
+            --serif:
+                Georgia,
+                "Times New Roman",
+                serif;
 
-    .site-header {
-      position: fixed;
-      top: 30px;
-      left: 2%;
-      z-index: 100;
-    }
+            --project-font:
+                -apple-system,
+                BlinkMacSystemFont,
+                "Segoe UI",
+                Helvetica,
+                Arial,
+                sans-serif;
 
-    .brand {
-      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-      font-size: 11px;
-      font-weight: 400;
-      letter-spacing: 0.02em;
-      color: var(--ink);
-    }
+            --image-width: 68vw;
+        }
 
-    /* PROJECT MENU */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
 
-    .project-menu {
-      position: fixed;
-      top: 80px;
-      left: 4%;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      z-index: 100;
-    }
+        html {
+            scroll-behavior: auto;
+        }
 
-    .project-menu a {
-      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-      font-size: 11px;
-      font-weight: 400;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--muted);
-      transition: color 0.25s ease;
-    }
+        body {
+            background: var(--paper);
+            color: var(--ink);
+            font-family: var(--sans);
+            font-weight: 400;
+            -webkit-font-smoothing: antialiased;
+        }
 
-    .project-menu a:hover,
-    .project-menu a.active {
-      color: var(--ink);
-    }
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
 
-    /* BOTTOM MENU */
+        img {
+            display: block;
+            max-width: 100%;
+        }
 
-    .bottom-menu {
-      position: fixed;
-      left: 4%;
-      bottom: 35px;
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-      z-index: 100;
-    }
+        [hidden] {
+            display: none !important;
+        }
 
-    .bottom-menu a {
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 13px;
-      font-weight: 400;
-      color: var(--ink);
-      transition: opacity 0.25s ease;
-    }
 
-    .bottom-menu a:hover {
-      opacity: 0.55;
-    }
+        /* =====================================
+           HEADER
+        ===================================== */
 
-    /* PROJECTS LAYOUT */
+        .site-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
 
-    .projects {
-      position: relative;
-      width: 100%;
-    }
+            z-index: 100;
 
-    .scroll-spacer {
-      width: 100%;
-      height: 0;
-      pointer-events: none;
-    }
+            display: flex;
+            align-items: flex-start;
 
-    .project-panel {
-      position: relative;
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
+            padding: 22px 2%;
 
-    .project-image-link {
-      display: block;
-      width: 68vw;
-      max-width: 1280px;
-      line-height: 0;
-      cursor: pointer;
-    }
+            background: var(--paper);
+        }
 
-    .project-image-link img {
-      display: block;
-      width: 100%;
-      height: auto;
-      max-height: 76svh;
-      object-fit: contain;
-      object-position: center;
-      transition: transform 0.7s ease;
-    }
+        .site-brand {
+            font-family: var(--sans);
+            font-size: 23px;
+            font-weight: 400;
 
-    .project-image-link:hover img {
-      transform: scale(1.012);
-    }
+            letter-spacing: 0.01em;
+            line-height: 1.2;
 
-    /* PROJECT INFORMATION */
+            white-space: nowrap;
 
-    .project-information {
-      position: fixed;
-      left: calc(50% + var(--image-side-offset) + 25px);
-      top: 50%;
-      transform: translateY(-100%);
-      width: clamp(130px, 12vw, 205px);
-      z-index: 80;
-      transition: none;
-    }
+            transition: opacity 0.3s ease;
+        }
 
-    .project-information a {
-      display: block;
-      color: var(--ink);
-      transition: none;
-    }
+        .site-brand:hover {
+            opacity: 0.6;
+        }
 
-    .project-information h2 {
-      margin: 0 0 8px;
-      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-      font-size: 11px;
-      font-weight: 500;
-      letter-spacing: 0.14em;
-      line-height: 1.4;
-      text-transform: uppercase;
-    }
 
-    .project-information p {
-      margin: 0 0 4px;
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 11px;
-      font-weight: 400;
-      line-height: 1.5;
-      color: var(--muted);
-    }
+        /* =====================================
+           PROJECT MENU
+        ===================================== */
 
-    .project-information p:last-child {
-      margin-bottom: 0;
-    }
+        .project-menu {
+            position: fixed;
+            left: 4%;
+            top: 80px;
+            z-index: 90;
 
-    /* TABLET */
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
 
-    @media (max-width: 1100px) and (min-width: 701px) {
-      :root {
-        --image-side-offset: 31vw;
-      }
+            gap: 6px;
+        }
 
-      .project-image-link {
-        width: 62vw;
-      }
+        .project-menu a {
+            display: block;
 
-      .project-information {
-        width: 15vw;
-        left: calc(50% + var(--image-side-offset) + 20px);
-      }
-    }
+            font-family: var(--sans);
+            font-size: 11px;
+            font-weight: 400;
 
-    /* MOBILE */
+            line-height: 1.25;
+            letter-spacing: 0.025em;
 
-    @media (max-width: 700px) {
-      .site-header {
-        top: 25px;
-        left: 5%;
-      }
+            color: var(--muted);
 
-      .project-menu {
-        top: 70px;
-        left: 5%;
-        gap: 7px;
-      }
+            transition: color 0.35s ease;
+        }
 
-      .project-menu a {
-        font-size: 10px;
-      }
+        .project-menu a:hover {
+            color: var(--ink);
+        }
 
-      .bottom-menu {
-        left: 5%;
-        bottom: 22px;
-        gap: 4px;
-      }
+        .project-menu a.active {
+            color: var(--ink);
+            font-weight: 700;
+        }
 
-      .bottom-menu a {
-        font-size: 12px;
-      }
 
-      .project-panel {
-        min-height: 75svh;
-        height: auto;
-        padding: 100px 0 150px;
-      }
+        /* =====================================
+           SECONDARY MENU
+        ===================================== */
 
-      .project-image-link {
-        width: 90vw;
-        max-width: none;
-      }
+        .secondary-menu {
+            position: fixed;
+            left: 4%;
+            bottom: 35px;
+            z-index: 100;
 
-      .project-image-link img {
-        max-height: 58svh;
-      }
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
 
-      .project-information {
-        position: fixed;
-        left: 5%;
-        right: 5%;
-        top: auto;
-        bottom: 68px;
-        transform: none;
-        width: auto;
-      }
+            gap: 7px;
+        }
 
-      .project-information h2 {
-        font-size: 10px;
-        margin-bottom: 5px;
-      }
+        .secondary-menu a {
+            font-family: var(--serif);
+            font-size: 13px;
+            font-weight: 400;
 
-      .project-information p {
-        font-size: 10px;
-        margin-bottom: 2px;
-      }
-    }
+            letter-spacing: 0.025em;
+            line-height: 1.3;
 
-    @media (prefers-reduced-motion: reduce) {
-      .project-image-link img {
-        transition: none;
-      }
-    }
-  </style>
+            color: var(--muted);
+
+            transition: color 0.3s ease;
+        }
+
+        .secondary-menu a:hover {
+            color: var(--ink);
+        }
+
+
+        /* =====================================
+           PROJECT SECTIONS
+        ===================================== */
+
+        .project-panel {
+            width: 100%;
+            height: 80svh;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            padding: 0;
+            position: relative;
+        }
+
+        .page-spacer {
+            height: 0;
+            pointer-events: none;
+        }
+
+
+        /* =====================================
+           CENTERED PROJECT IMAGE
+        ===================================== */
+
+        .project-stage {
+            position: relative;
+
+            width: var(--image-width);
+            max-width: 1280px;
+
+            margin-left: auto;
+            margin-right: auto;
+
+            flex-shrink: 0;
+        }
+
+        .project-visual {
+            display: block;
+            width: 100%;
+            cursor: pointer;
+        }
+
+        .image-frame {
+            width: 100%;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            overflow: hidden;
+        }
+
+        .project-visual img {
+            display: block;
+
+            width: auto;
+            height: auto;
+
+            max-width: 100%;
+
+            max-height: 76vh;
+            max-height: min(
+                76svh,
+                calc(100svh - 155px)
+            );
+
+            object-fit: contain;
+            object-position: center;
+
+            transition:
+                transform 1.2s
+                cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .project-visual:hover img {
+            transform: scale(1.012);
+        }
+
+
+        /* =====================================
+           IMAGE FALLBACK
+        ===================================== */
+
+        .image-frame.is-empty {
+            min-height: 50svh;
+            background: #e8e5e0;
+        }
+
+        .image-fallback {
+            font-family: var(--serif);
+            font-size: 20px;
+            font-weight: 400;
+
+            letter-spacing: 0.08em;
+            color: #aaa39a;
+
+            text-align: center;
+        }
+
+
+        /* =====================================
+           PROJECT INFORMATION
+
+           Fixed in the viewport.
+           Changes instantly between projects.
+        ===================================== */
+
+        .project-information {
+            position: fixed;
+
+            left: 0;
+            bottom: 0;
+
+            z-index: 80;
+
+            width: clamp(130px, 12vw, 205px);
+
+            margin: 0;
+            padding: 0;
+
+            font-family: var(--project-font);
+
+            display: none;
+        }
+
+        .project-information.active {
+            display: block;
+        }
+
+        .project-information h2 {
+            font-family: var(--project-font);
+            font-size: 12px;
+            font-weight: 700;
+
+            letter-spacing: 0.14em;
+            line-height: 1.25;
+
+            margin-bottom: 1px;
+        }
+
+        .project-category {
+            font-family: var(--project-font);
+            font-size: 12px;
+            font-weight: 400;
+
+            letter-spacing: 0;
+            line-height: 1.5;
+
+            text-transform: none;
+            color: var(--ink);
+        }
+
+        .project-secondary {
+            margin-top: 6px;
+            padding-left: 12px;
+        }
+
+        .project-year {
+            font-family: var(--project-font);
+            font-size: 12px;
+            font-weight: 400;
+
+            line-height: 1.25;
+            color: var(--muted);
+        }
+
+        .project-link {
+            display: block;
+            width: fit-content;
+
+            margin-top: 1px;
+
+            font-family: var(--project-font);
+            font-size: 12px;
+            font-weight: 400;
+
+            line-height: 1.5;
+            color: var(--muted);
+
+            transition: color 0.3s ease;
+        }
+
+        .project-link:hover {
+            color: var(--ink);
+        }
+
+
+        /* =====================================
+           TABLET
+        ===================================== */
+
+        @media (max-width: 1050px) {
+
+            :root {
+                --image-width: 62vw;
+            }
+
+            .project-menu a {
+                font-size: 10px;
+            }
+
+            .secondary-menu a {
+                font-size: 12px;
+            }
+
+            .project-visual img {
+                max-height: min(
+                    72svh,
+                    calc(100svh - 150px)
+                );
+            }
+
+            .project-information {
+                width: 15vw;
+            }
+        }
+
+
+        /* =====================================
+           MOBILE
+        ===================================== */
+
+        @media (max-width: 700px) {
+
+            .site-header {
+                padding: 20px 2%;
+                align-items: center;
+            }
+
+            .site-brand {
+                font-size: 19px;
+            }
+
+            .project-menu {
+                top: 65px;
+                left: 0;
+                right: 0;
+
+                padding: 10px 5%;
+
+                background: var(--paper);
+
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: center;
+
+                gap: 8px;
+            }
+
+            .project-menu a {
+                font-size: 9px;
+                letter-spacing: 0.015em;
+            }
+
+            .secondary-menu {
+                left: 5%;
+                bottom: 18px;
+
+                flex-direction: row;
+                gap: 25px;
+            }
+
+            .secondary-menu a {
+                font-size: 11px;
+            }
+
+            .project-panel {
+                height: auto;
+                min-height: 75svh;
+
+                padding: 125px 6% 55px;
+            }
+
+            .project-stage {
+                width: 100%;
+                max-width: 100%;
+                margin: 0 auto;
+            }
+
+            .project-visual img {
+                max-height: 53svh;
+                max-width: 100%;
+            }
+
+            .image-frame.is-empty {
+                min-height: 35svh;
+            }
+
+            /*
+               On mobile, information stays
+               below its own project image.
+            */
+
+            .project-information {
+                position: static;
+
+                width: 100%;
+                margin-top: 18px;
+
+                display: block;
+            }
+
+            .project-information h2,
+            .project-category,
+            .project-year,
+            .project-link {
+                font-size: 12px;
+            }
+
+            .project-secondary {
+                margin-top: 6px;
+                padding-left: 12px;
+            }
+
+            .page-spacer {
+                display: none;
+            }
+        }
+
+
+        /* =====================================
+           ACCESSIBILITY
+        ===================================== */
+
+        @media (prefers-reduced-motion: reduce) {
+
+            .project-visual img,
+            .project-menu a,
+            .secondary-menu a {
+                transition: none;
+            }
+
+        }
+
+    </style>
 </head>
+
 
 <body>
 
-  <header class="site-header">
-    <a class="brand" href="index.html">Marc Karakus</a>
-  </header>
 
-  <nav class="project-menu" aria-label="Projects">
-    <a href="#serenade" data-project-link="serenade" class="active">Serenade</a>
-    <a href="#amiche" data-project-link="amiche">Amiche</a>
-    <a href="#kai" data-project-link="kai">Kai</a>
-    <a href="#phoenix" data-project-link="phoenix">Phoenix</a>
-  </nav>
+    <!-- =====================================
+         HEADER
+    ===================================== -->
 
-  <nav class="bottom-menu">
-    <a href="about.html">About</a>
-    <a href="contact.html">Contact</a>
-  </nav>
+    <header class="site-header">
 
-  <main class="projects" id="projects">
+        <a class="site-brand" href="index.html">
+            Marc Karakus
+        </a>
 
-    <div class="scroll-spacer" id="top-spacer"></div>
+    </header>
 
-    <section
-      class="project-panel"
-      id="serenade"
-      data-title="Serenade"
-      data-category="Catamaran"
-      data-year="2026"
-      data-link="serenade.html"
-    >
-      <a class="project-image-link" href="serenade.html">
-        <img
-          src="WEB/home/serenade.webp"
-          alt="Serenade 65 metre catamaran"
-        >
-      </a>
-    </section>
 
-    <section
-      class="project-panel"
-      id="amiche"
-      data-title="Amiche"
-      data-category="Motor Yacht"
-      data-year="2025"
-      data-link="amiche.html"
-    >
-      <a class="project-image-link" href="amiche.html">
-        <img
-          src="WEB/home/amiche.webp"
-          alt="Amiche 60 metre motor yacht"
-        >
-      </a>
-    </section>
+    <!-- =====================================
+         PROJECT MENU
+    ===================================== -->
 
-    <section
-      class="project-panel"
-      id="kai"
-      data-title="Kai"
-      data-category="Sailing Yacht"
-      data-year="2025"
-      data-link="kai.html"
-    >
-      <a class="project-image-link" href="kai.html">
-        <img
-          src="WEB/home/kai.webp"
-          alt="Kai 80 sailing yacht"
-        >
-      </a>
-    </section>
+    <nav class="project-menu"
+         aria-label="Project selection">
 
-    <section
-      class="project-panel"
-      id="phoenix"
-      data-title="Phoenix"
-      data-category="Motor Yacht"
-      data-year="2025"
-      data-link="phoenix.html"
-    >
-      <a class="project-image-link" href="phoenix.html">
-        <img
-          src="WEB/home/phoenix.webp"
-          alt="Phoenix 42 metre motor yacht"
-        >
-      </a>
-    </section>
+        <a href="#serenade" class="active">
+            SERENADE
+        </a>
 
-    <div class="scroll-spacer" id="bottom-spacer"></div>
+        <a href="#amiche">
+            AMICHE
+        </a>
 
-  </main>
+        <a href="#kai">
+            KAI
+        </a>
 
-  <aside class="project-information" id="project-information">
-    <a href="serenade.html" id="project-info-link">
-      <h2 id="info-title">Serenade</h2>
-      <p id="info-category">Catamaran</p>
-      <p id="info-year">2026</p>
-    </a>
-  </aside>
+        <a href="#phoenix">
+            PHOENIX
+        </a>
 
-  <script>
-    const panels = Array.from(
-      document.querySelectorAll(".project-panel")
-    );
+    </nav>
 
-    const menuLinks = Array.from(
-      document.querySelectorAll("[data-project-link]")
-    );
 
-    const topSpacer = document.getElementById("top-spacer");
-    const bottomSpacer = document.getElementById("bottom-spacer");
+    <!-- =====================================
+         SECONDARY MENU
+    ===================================== -->
 
-    const info = document.getElementById("project-information");
-    const infoLink = document.getElementById("project-info-link");
-    const infoTitle = document.getElementById("info-title");
-    const infoCategory = document.getElementById("info-category");
-    const infoYear = document.getElementById("info-year");
+    <nav class="secondary-menu"
+         aria-label="Secondary navigation">
 
-    const SCROLL_DURATION = 1400;
-    const WHEEL_COOLDOWN = 450;
+        <a href="about.html">
+            About
+        </a>
 
-    let currentTargetIndex = 0;
-    let activeProjectId = "serenade";
-    let isAnimating = false;
-    let lastWheelTime = 0;
-    let initialized = false;
+        <a href="mailto:karakusmarc@gmail.com">
+            Contact
+        </a>
 
-    const isDesktop = () => window.innerWidth > 700;
+    </nav>
 
-    function easeInOutCubic(t) {
-      return t < 0.5
-        ? 4 * t * t * t
-        : 1 - Math.pow(-2 * t + 2, 3) / 2;
-    }
 
-    /* CALCULATE PANEL HEIGHTS AND SPACING */
+    <main>
 
-    function layoutPanels() {
-      if (!panels.length) return;
+        <!-- TOP SPACING -->
 
-      if (!isDesktop()) {
-        topSpacer.style.height = "0px";
-        bottomSpacer.style.height = "0px";
+        <div class="page-spacer top-spacer"
+             aria-hidden="true"></div>
 
-        panels.forEach(panel => {
-          panel.style.height = "";
+
+        <!-- =====================================
+             SERENADE
+        ===================================== -->
+
+        <section class="project-panel" id="serenade">
+
+            <div class="project-stage">
+
+                <a class="project-visual"
+                   href="serenade.html"
+                   aria-label="View Serenade project">
+
+                    <div class="image-frame">
+
+                        <img
+                            src="WEB/home/serenade.webp"
+                            alt="SERENADE 65 metre catamaran"
+                            fetchpriority="high">
+
+                        <span class="image-fallback" hidden>
+                            SERENADE
+                        </span>
+
+                    </div>
+
+                </a>
+
+                <div class="project-information">
+
+                    <h2>SERENADE</h2>
+
+                    <p class="project-category">
+                        65m Catamaran
+                    </p>
+
+                    <div class="project-secondary">
+
+                        <p class="project-year">
+                            2026
+                        </p>
+
+                        <a class="project-link"
+                           href="serenade.html">
+                            More info
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             AMICHE
+        ===================================== -->
+
+        <section class="project-panel" id="amiche">
+
+            <div class="project-stage">
+
+                <a class="project-visual"
+                   href="amiche.html"
+                   aria-label="View Amiche project">
+
+                    <div class="image-frame">
+
+                        <img
+                            src="WEB/home/amiche.webp"
+                            alt="AMICHE 60 metre motor yacht"
+                            loading="eager">
+
+                        <span class="image-fallback" hidden>
+                            AMICHE
+                        </span>
+
+                    </div>
+
+                </a>
+
+                <div class="project-information">
+
+                    <h2>AMICHE</h2>
+
+                    <p class="project-category">
+                        60m Motor Yacht
+                    </p>
+
+                    <div class="project-secondary">
+
+                        <p class="project-year">
+                            2025
+                        </p>
+
+                        <a class="project-link"
+                           href="amiche.html">
+                            More info
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             KAI
+        ===================================== -->
+
+        <section class="project-panel" id="kai">
+
+            <div class="project-stage">
+
+                <a class="project-visual"
+                   href="kai.html"
+                   aria-label="View Kai project">
+
+                    <div class="image-frame">
+
+                        <img
+                            src="WEB/home/kai.webp"
+                            alt="KAI 24 metre sailing yacht"
+                            loading="eager">
+
+                        <span class="image-fallback" hidden>
+                            KAI
+                        </span>
+
+                    </div>
+
+                </a>
+
+                <div class="project-information">
+
+                    <h2>KAI</h2>
+
+                    <p class="project-category">
+                        24m Sailing Yacht
+                    </p>
+
+                    <div class="project-secondary">
+
+                        <p class="project-year">
+                            2025
+                        </p>
+
+                        <a class="project-link"
+                           href="kai.html">
+                            More info
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             PHOENIX
+        ===================================== -->
+
+        <section class="project-panel" id="phoenix">
+
+            <div class="project-stage">
+
+                <a class="project-visual"
+                   href="phoenix.html"
+                   aria-label="View Phoenix project">
+
+                    <div class="image-frame">
+
+                        <img
+                            src="WEB/home/phoenix.webp"
+                            alt="PHOENIX 42 metre motor yacht"
+                            loading="eager">
+
+                        <span class="image-fallback" hidden>
+                            PHOENIX
+                        </span>
+
+                    </div>
+
+                </a>
+
+                <div class="project-information">
+
+                    <h2>PHOENIX</h2>
+
+                    <p class="project-category">
+                        42m Motor Yacht
+                    </p>
+
+                    <div class="project-secondary">
+
+                        <p class="project-year">
+                            2025
+                        </p>
+
+                        <a class="project-link"
+                           href="phoenix.html">
+                            More info
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- BOTTOM SPACING -->
+
+        <div class="page-spacer bottom-spacer"
+             aria-hidden="true"></div>
+
+    </main>
+
+
+    <!-- =====================================
+         PROJECT NAVIGATION
+    ===================================== -->
+
+    <script>
+
+        const panels = Array.from(
+            document.querySelectorAll(".project-panel")
+        );
+
+        const menuLinks = Array.from(
+            document.querySelectorAll(".project-menu a")
+        );
+
+        const topSpacer = document.querySelector(
+            ".top-spacer"
+        );
+
+        const bottomSpacer = document.querySelector(
+            ".bottom-spacer"
+        );
+
+        const reduceMotion = window.matchMedia(
+            "(prefers-reduced-motion: reduce)"
+        );
+
+        const desktopControl = window.matchMedia(
+            "(min-width: 701px) and (hover: hover) and (pointer: fine)"
+        );
+
+
+        /* ANIMATION SETTINGS */
+
+        const SCROLL_DURATION = 1400;
+        const WHEEL_COOLDOWN = 450;
+
+        let isAnimating = false;
+        let animationFrame = null;
+
+        let wheelLockUntil = 0;
+        let scrollUpdateScheduled = false;
+
+        let currentTargetIndex = 0;
+
+
+        /* DISABLE BROWSER SCROLL RESTORATION */
+
+        if ("scrollRestoration" in history) {
+            history.scrollRestoration = "manual";
+        }
+
+
+        /* =====================================
+           EASING
+        ===================================== */
+
+        function easeInOutCubic(t) {
+
+            return t < 0.5
+                ? 4 * t * t * t
+                : 1 - Math.pow(-2 * t + 2, 3) / 2;
+
+        }
+
+
+        /* =====================================
+           ACTIVE PROJECT
+
+           Changes the menu and the information
+           panel instantly, without animation.
+        ===================================== */
+
+        function setActiveProject(id) {
+
+            menuLinks.forEach(link => {
+
+                const active =
+                    link.getAttribute("href") === "#" + id;
+
+                link.classList.toggle(
+                    "active",
+                    active
+                );
+
+                if (active) {
+
+                    link.setAttribute(
+                        "aria-current",
+                        "location"
+                    );
+
+                } else {
+
+                    link.removeAttribute(
+                        "aria-current"
+                    );
+
+                }
+
+            });
+
+
+            /* Show only the selected project's information */
+
+            panels.forEach(panel => {
+
+                const information =
+                    panel.querySelector(".project-information");
+
+                if (!information) return;
+
+                information.classList.toggle(
+                    "active",
+                    panel.id === id
+                );
+
+            });
+
+        }
+
+
+        /* =====================================
+           IMAGE SPACING
+
+           Reduce the empty space between
+           consecutive project images by 50%.
+        ===================================== */
+
+        function layoutPanels() {
+
+            if (desktopControl.matches) {
+
+                const viewportHeight =
+                    window.innerHeight;
+
+                panels.forEach(panel => {
+
+                    const frame = panel.querySelector(
+                        ".image-frame"
+                    );
+
+                    const imageHeight =
+                        frame.getBoundingClientRect().height;
+
+                    const measuredHeight =
+                        imageHeight > 0
+                            ? imageHeight
+                            : viewportHeight * 0.5;
+
+                    const panelHeight =
+                        (viewportHeight + measuredHeight) / 2;
+
+                    panel.style.height =
+                        panelHeight + "px";
+
+                });
+
+
+                /* Center first and last images */
+
+                const firstHeight =
+                    panels[0].getBoundingClientRect().height;
+
+                const lastHeight =
+                    panels[panels.length - 1]
+                        .getBoundingClientRect().height;
+
+                topSpacer.style.height =
+                    Math.max(
+                        0,
+                        (viewportHeight - firstHeight) / 2
+                    ) + "px";
+
+                bottomSpacer.style.height =
+                    Math.max(
+                        0,
+                        (viewportHeight - lastHeight) / 2
+                    ) + "px";
+
+            } else {
+
+                panels.forEach(panel => {
+                    panel.style.removeProperty("height");
+                });
+
+                topSpacer.style.height = "0px";
+                bottomSpacer.style.height = "0px";
+
+            }
+
+        }
+
+
+        /* =====================================
+           FIXED INFORMATION POSITION
+
+           Aligns the information with the
+           bottom of the selected project's
+           image in its final position.
+
+           The information itself does not
+           move during the transition.
+        ===================================== */
+
+        function positionProjectInformation(index) {
+
+            if (!desktopControl.matches) return;
+
+            const panel = panels[index];
+
+            if (!panel) return;
+
+            const stage =
+                panel.querySelector(".project-stage");
+
+            const frame =
+                panel.querySelector(".image-frame");
+
+            const information =
+                panel.querySelector(".project-information");
+
+            if (!stage || !frame || !information) return;
+
+            const stageRect =
+                stage.getBoundingClientRect();
+
+            const imageHeight =
+                frame.getBoundingClientRect().height;
+
+            const horizontalGap =
+                window.matchMedia("(max-width: 1050px)").matches
+                    ? 20
+                    : 25;
+
+            const bottomPosition =
+                Math.max(
+                    0,
+                    (window.innerHeight - imageHeight) / 2
+                );
+
+            information.style.left =
+                (stageRect.right + horizontalGap) + "px";
+
+            information.style.bottom =
+                bottomPosition + "px";
+
+        }
+
+
+        /* =====================================
+           CENTER A PROJECT IN THE VIEWPORT
+        ===================================== */
+
+        function getTargetY(index) {
+
+            const panel = panels[index];
+
+            const rect =
+                panel.getBoundingClientRect();
+
+            const centerY =
+                window.scrollY
+                + rect.top
+                + rect.height / 2;
+
+            const desiredY =
+                centerY - window.innerHeight / 2;
+
+            const maxScroll = Math.max(
+                0,
+                document.documentElement.scrollHeight
+                - window.innerHeight
+            );
+
+            return Math.max(
+                0,
+                Math.min(desiredY, maxScroll)
+            );
+
+        }
+
+
+        /* =====================================
+           CLOSEST PROJECT
+        ===================================== */
+
+        function getClosestProjectIndex() {
+
+            const viewportMiddle =
+                window.innerHeight / 2;
+
+            let closestIndex = 0;
+            let closestDistance = Infinity;
+
+            panels.forEach((panel, index) => {
+
+                const rect =
+                    panel.getBoundingClientRect();
+
+                const panelMiddle =
+                    rect.top + rect.height / 2;
+
+                const distance =
+                    Math.abs(panelMiddle - viewportMiddle);
+
+                if (distance < closestDistance) {
+
+                    closestDistance = distance;
+                    closestIndex = index;
+
+                }
+
+            });
+
+            return closestIndex;
+
+        }
+
+
+        /* =====================================
+           UPDATE ACTIVE PROJECT ON SCROLL
+        ===================================== */
+
+        function updateActiveOnScroll() {
+
+            if (isAnimating) return;
+
+            if (scrollUpdateScheduled) return;
+
+            scrollUpdateScheduled = true;
+
+            requestAnimationFrame(() => {
+
+                const index =
+                    getClosestProjectIndex();
+
+                setActiveProject(panels[index].id);
+
+                positionProjectInformation(index);
+
+                scrollUpdateScheduled = false;
+
+            });
+
+        }
+
+        window.addEventListener(
+            "scroll",
+            updateActiveOnScroll,
+            { passive: true }
+        );
+
+
+        /* =====================================
+           ANIMATED PROJECT TRANSITION
+
+           Images move continuously.
+           Information changes immediately.
+        ===================================== */
+
+        function animateToProject(index) {
+
+            index = Math.max(
+                0,
+                Math.min(index, panels.length - 1)
+            );
+
+            if (animationFrame !== null) {
+
+                cancelAnimationFrame(animationFrame);
+                animationFrame = null;
+
+            }
+
+            currentTargetIndex = index;
+
+
+            /* Change information immediately */
+
+            setActiveProject(panels[index].id);
+
+            positionProjectInformation(index);
+
+
+            const startY = window.scrollY;
+
+            const endY = getTargetY(index);
+
+            const distance = endY - startY;
+
+
+            if (
+                reduceMotion.matches ||
+                Math.abs(distance) < 1
+            ) {
+
+                window.scrollTo(0, endY);
+
+                isAnimating = false;
+
+                setActiveProject(panels[index].id);
+
+                wheelLockUntil =
+                    performance.now() + WHEEL_COOLDOWN;
+
+                return;
+
+            }
+
+
+            isAnimating = true;
+
+            const startTime = performance.now();
+
+
+            function step(now) {
+
+                const elapsed =
+                    now - startTime;
+
+                const progress = Math.min(
+                    elapsed / SCROLL_DURATION,
+                    1
+                );
+
+                const eased =
+                    easeInOutCubic(progress);
+
+                const currentY =
+                    startY + distance * eased;
+
+
+                /* Continuous image movement */
+
+                window.scrollTo(0, currentY);
+
+
+                if (progress < 1) {
+
+                    animationFrame =
+                        requestAnimationFrame(step);
+
+                } else {
+
+                    window.scrollTo(0, endY);
+
+                    animationFrame = null;
+                    isAnimating = false;
+
+                    wheelLockUntil =
+                        performance.now()
+                        + WHEEL_COOLDOWN;
+
+                    setActiveProject(
+                        panels[index].id
+                    );
+
+                }
+
+            }
+
+            animationFrame =
+                requestAnimationFrame(step);
+
+        }
+
+
+        /* =====================================
+           MOUSE WHEEL
+
+           One wheel movement = one project.
+        ===================================== */
+
+        window.addEventListener(
+            "wheel",
+
+            event => {
+
+                if (!desktopControl.matches) return;
+
+                if (event.ctrlKey) return;
+
+                event.preventDefault();
+
+                if (
+                    isAnimating ||
+                    performance.now() < wheelLockUntil
+                ) {
+                    return;
+                }
+
+                if (Math.abs(event.deltaY) < 4) {
+                    return;
+                }
+
+                const current =
+                    getClosestProjectIndex();
+
+                const direction =
+                    event.deltaY > 0 ? 1 : -1;
+
+                const next =
+                    current + direction;
+
+                if (
+                    next >= 0 &&
+                    next < panels.length
+                ) {
+
+                    animateToProject(next);
+
+                }
+
+            },
+
+            { passive: false }
+        );
+
+
+        /* =====================================
+           PROJECT MENU NAVIGATION
+        ===================================== */
+
+        menuLinks.forEach(link => {
+
+            link.addEventListener(
+                "click",
+
+                event => {
+
+                    event.preventDefault();
+
+                    const id = link
+                        .getAttribute("href")
+                        .substring(1);
+
+                    const index = panels.findIndex(
+                        panel => panel.id === id
+                    );
+
+                    if (index === -1) return;
+
+                    history.pushState(
+                        null,
+                        "",
+                        "#" + id
+                    );
+
+                    if (desktopControl.matches) {
+
+                        animateToProject(index);
+
+                    } else {
+
+                        panels[index].scrollIntoView({
+                            behavior:
+                                reduceMotion.matches
+                                    ? "instant"
+                                    : "smooth",
+                            block: "center"
+                        });
+
+                        setActiveProject(id);
+
+                    }
+
+                }
+            );
+
         });
 
-        return;
-      }
 
-      const viewportHeight = window.innerHeight;
+        /* =====================================
+           KEYBOARD NAVIGATION
+        ===================================== */
 
-      const panelHeights = panels.map(panel => {
-        const image = panel.querySelector("img");
-        const imageHeight = image.getBoundingClientRect().height;
+        window.addEventListener(
+            "keydown",
 
-        return (viewportHeight + imageHeight) / 2;
-      });
+            event => {
 
-      panels.forEach((panel, index) => {
-        panel.style.height = `${panelHeights[index]}px`;
-      });
+                if (!desktopControl.matches) return;
 
-      const firstHeight = panelHeights[0];
-      const lastHeight = panelHeights[panelHeights.length - 1];
+                if (
+                    event.altKey ||
+                    event.ctrlKey ||
+                    event.metaKey
+                ) {
+                    return;
+                }
 
-      topSpacer.style.height =
-        `${Math.max(0, (viewportHeight - firstHeight) / 2)}px`;
+                const tag = event.target.tagName;
 
-      bottomSpacer.style.height =
-        `${Math.max(0, (viewportHeight - lastHeight) / 2)}px`;
-    }
+                if (
+                    [
+                        "INPUT",
+                        "TEXTAREA",
+                        "SELECT",
+                        "BUTTON"
+                    ].includes(tag) ||
+                    event.target.isContentEditable
+                ) {
+                    return;
+                }
 
-    /* FIND THE SCROLL POSITION FOR EACH PROJECT */
+                if (
+                    tag === "A" &&
+                    (
+                        event.key === " " ||
+                        event.key === "Enter"
+                    )
+                ) {
+                    return;
+                }
 
-    function getTargetY(index) {
-      const panel = panels[index];
+                let next =
+                    getClosestProjectIndex();
 
-      if (!panel) return 0;
+                if (
+                    event.key === "ArrowDown" ||
+                    event.key === "PageDown" ||
+                    (
+                        event.key === " " &&
+                        !event.shiftKey
+                    )
+                ) {
 
-      const panelCenter =
-        panel.offsetTop + panel.offsetHeight / 2;
+                    next += 1;
 
-      return Math.max(
-        0,
-        panelCenter - window.innerHeight / 2
-      );
-    }
+                } else if (
+                    event.key === "ArrowUp" ||
+                    event.key === "PageUp" ||
+                    (
+                        event.key === " " &&
+                        event.shiftKey
+                    )
+                ) {
 
-    /* ALIGN INFORMATION WITH THE FINAL IMAGE POSITION */
+                    next -= 1;
 
-    function alignProjectInformation() {
-      if (!isDesktop()) {
-        info.style.top = "";
-        return;
-      }
+                } else if (
+                    event.key === "Home"
+                ) {
 
-      const activePanel = document.getElementById(activeProjectId);
+                    next = 0;
 
-      if (!activePanel) return;
+                } else if (
+                    event.key === "End"
+                ) {
 
-      const image = activePanel.querySelector("img");
+                    next = panels.length - 1;
 
-      if (!image) return;
+                } else {
 
-      const imageHeight = image.getBoundingClientRect().height;
+                    return;
 
-      const imageBottom =
-        (window.innerHeight + imageHeight) / 2;
+                }
 
-      info.style.top = `${imageBottom}px`;
-    }
+                event.preventDefault();
 
-    /* UPDATE THE INFORMATION INSTANTLY */
+                if (!isAnimating) {
+                    animateToProject(next);
+                }
 
-    function setActiveProject(id) {
-      const panel = document.getElementById(id);
-
-      if (!panel) return;
-
-      if (activeProjectId !== id) {
-        activeProjectId = id;
-
-        infoTitle.textContent = panel.dataset.title;
-        infoCategory.textContent = panel.dataset.category;
-        infoYear.textContent = panel.dataset.year;
-
-        infoLink.href = panel.dataset.link;
-      }
-
-      menuLinks.forEach(link => {
-        const isActive = link.dataset.projectLink === id;
-
-        link.classList.toggle("active", isActive);
-
-        if (isActive) {
-          link.setAttribute("aria-current", "page");
-        } else {
-          link.removeAttribute("aria-current");
-        }
-      });
-
-      // Reposition instantly. The information does not follow the image.
-      alignProjectInformation();
-    }
-
-    /* SMOOTH TRANSITION BETWEEN PROJECTS */
-
-    function animateToProject(index) {
-      if (isAnimating) return;
-
-      const targetIndex = Math.max(
-        0,
-        Math.min(index, panels.length - 1)
-      );
-
-      if (targetIndex === currentTargetIndex) return;
-
-      const targetPanel = panels[targetIndex];
-
-      const startY = window.scrollY;
-      const targetY = getTargetY(targetIndex);
-      const startTime = performance.now();
-
-      currentTargetIndex = targetIndex;
-      isAnimating = true;
-
-      // Change the information immediately, independently of the image.
-      setActiveProject(targetPanel.id);
-
-      function animate(currentTime) {
-        const elapsed = currentTime - startTime;
-
-        const progress = Math.min(
-          elapsed / SCROLL_DURATION,
-          1
+            }
         );
 
-        const easedProgress = easeInOutCubic(progress);
 
-        const currentY =
-          startY + (targetY - startY) * easedProgress;
+        /* =====================================
+           BROWSER BACK / FORWARD
+        ===================================== */
 
-        window.scrollTo(0, currentY);
+        window.addEventListener(
+            "popstate",
 
-        if (progress < 1) {
-          requestAnimationFrame(animate);
-        } else {
-          window.scrollTo(0, targetY);
+            () => {
 
-          isAnimating = false;
-          lastWheelTime = Date.now();
+                const id =
+                    location.hash.substring(1);
 
-          alignProjectInformation();
-        }
-      }
+                const index = panels.findIndex(
+                    panel => panel.id === id
+                );
 
-      requestAnimationFrame(animate);
-    }
+                if (index === -1) return;
 
-    /* DETECT THE PROJECT CLOSEST TO THE VIEWPORT CENTRE */
+                if (desktopControl.matches) {
 
-    function getClosestProjectIndex() {
-      const viewportCenter = window.innerHeight / 2;
+                    animateToProject(index);
 
-      let closestIndex = 0;
-      let closestDistance = Infinity;
+                } else {
 
-      panels.forEach((panel, index) => {
-        const rect = panel.getBoundingClientRect();
+                    panels[index].scrollIntoView({
+                        behavior: "auto",
+                        block: "center"
+                    });
 
-        const panelCenter = rect.top + rect.height / 2;
-        const distance = Math.abs(panelCenter - viewportCenter);
+                    setActiveProject(id);
 
-        if (distance < closestDistance) {
-          closestDistance = distance;
-          closestIndex = index;
-        }
-      });
+                }
 
-      return closestIndex;
-    }
-
-    function updateActiveOnScroll() {
-      if (isAnimating) return;
-
-      const closestIndex = getClosestProjectIndex();
-
-      if (closestIndex !== currentTargetIndex) {
-        currentTargetIndex = closestIndex;
-
-        setActiveProject(panels[closestIndex].id);
-      }
-    }
-
-    /* DESKTOP WHEEL NAVIGATION: ONE PROJECT PER SCROLL */
-
-    function handleWheel(event) {
-      if (!isDesktop()) return;
-
-      event.preventDefault();
-
-      if (isAnimating) return;
-
-      const now = Date.now();
-
-      if (now - lastWheelTime < WHEEL_COOLDOWN) {
-        return;
-      }
-
-      if (Math.abs(event.deltaY) < 10) return;
-
-      const direction = event.deltaY > 0 ? 1 : -1;
-
-      animateToProject(currentTargetIndex + direction);
-    }
-
-    window.addEventListener("wheel", handleWheel, {
-      passive: false
-    });
-
-    /* PROJECT MENU NAVIGATION */
-
-    menuLinks.forEach(link => {
-      link.addEventListener("click", event => {
-        event.preventDefault();
-
-        const id = link.dataset.projectLink;
-
-        const index = panels.findIndex(
-          panel => panel.id === id
+            }
         );
 
-        if (index === -1) return;
 
-        if (isDesktop()) {
-          animateToProject(index);
-        } else {
-          currentTargetIndex = index;
-          setActiveProject(id);
+        /* =====================================
+           IMAGE FALLBACKS
+        ===================================== */
 
-          panels[index].scrollIntoView({
-            behavior: "smooth",
-            block: "center"
-          });
+        function setupImageFallbacks() {
+
+            document.querySelectorAll(
+                ".image-frame"
+            ).forEach(frame => {
+
+                const img =
+                    frame.querySelector("img");
+
+                const fallback =
+                    frame.querySelector(".image-fallback");
+
+                function showFallback() {
+
+                    img.hidden = true;
+                    fallback.hidden = false;
+
+                    frame.classList.add("is-empty");
+
+                }
+
+                img.addEventListener(
+                    "error",
+                    showFallback
+                );
+
+                if (
+                    img.complete &&
+                    img.naturalWidth === 0
+                ) {
+                    showFallback();
+                }
+
+            });
+
         }
-      });
-    });
 
-    /* MOBILE AND MANUAL SCROLL */
 
-    window.addEventListener("scroll", () => {
-      updateActiveOnScroll();
-    }, { passive: true });
+        /* =====================================
+           INITIALIZE PAGE
+        ===================================== */
 
-    /* RESIZE */
+        function initialize() {
 
-    window.addEventListener("resize", () => {
-      layoutPanels();
+            setupImageFallbacks();
 
-      if (isDesktop()) {
-        window.scrollTo(
-          0,
-          getTargetY(currentTargetIndex)
+            layoutPanels();
+
+            const id =
+                location.hash.substring(1);
+
+            const index = panels.findIndex(
+                panel => panel.id === id
+            );
+
+            const initialIndex =
+                index !== -1 ? index : 0;
+
+            currentTargetIndex = initialIndex;
+
+            window.scrollTo(
+                0,
+                getTargetY(initialIndex)
+            );
+
+            setActiveProject(
+                panels[initialIndex].id
+            );
+
+            positionProjectInformation(
+                initialIndex
+            );
+
+        }
+
+
+        /* WAIT FOR IMAGES BEFORE INITIALIZING */
+
+        window.addEventListener(
+            "load",
+            initialize
         );
-      }
 
-      requestAnimationFrame(() => {
-        alignProjectInformation();
-      });
-    });
 
-    /* INITIALISE */
+        /* =====================================
+           RESPONSIVE RECALCULATION
+        ===================================== */
 
-    function initialize() {
-      if (initialized) return;
+        let resizeFrame = null;
 
-      initialized = true;
+        window.addEventListener(
+            "resize",
 
-      layoutPanels();
+            () => {
 
-      const hash = window.location.hash.replace("#", "");
+                if (resizeFrame !== null) {
 
-      const hashIndex = panels.findIndex(
-        panel => panel.id === hash
-      );
+                    cancelAnimationFrame(
+                        resizeFrame
+                    );
 
-      const initialIndex = hashIndex >= 0 ? hashIndex : 0;
+                }
 
-      currentTargetIndex = initialIndex;
+                resizeFrame =
+                    requestAnimationFrame(() => {
 
-      setActiveProject(panels[initialIndex].id);
+                        const index =
+                            getClosestProjectIndex();
 
-      if (isDesktop()) {
-        window.scrollTo(
-          0,
-          getTargetY(initialIndex)
+                        if (animationFrame !== null) {
+
+                            cancelAnimationFrame(
+                                animationFrame
+                            );
+
+                            animationFrame = null;
+                            isAnimating = false;
+
+                        }
+
+                        layoutPanels();
+
+                        if (desktopControl.matches) {
+
+                            window.scrollTo(
+                                0,
+                                getTargetY(index)
+                            );
+
+                        }
+
+                        setActiveProject(
+                            panels[index].id
+                        );
+
+                        positionProjectInformation(index);
+
+                        resizeFrame = null;
+
+                    });
+
+            }
         );
-      } else if (hashIndex >= 0) {
-        panels[initialIndex].scrollIntoView({
-          behavior: "auto",
-          block: "center"
-        });
-      }
 
-      requestAnimationFrame(() => {
-        alignProjectInformation();
-      });
-    }
-
-    window.addEventListener("load", initialize, {
-      once: true
-    });
-
-    if (document.readyState === "complete") {
-      initialize();
-    }
-  </script>
+    </script>
 
 </body>
 </html>
