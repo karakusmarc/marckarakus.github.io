@@ -163,21 +163,13 @@
       transform: translateY(-100%);
       width: clamp(130px, 12vw, 205px);
       z-index: 80;
-
-      /* No animation or transition */
-      transition: none !important;
-      animation: none !important;
-    }
-
-    .project-information,
-    .project-information * {
-      transition: none !important;
-      animation: none !important;
+      transition: none;
     }
 
     .project-information a {
       display: block;
       color: var(--ink);
+      transition: none;
     }
 
     .project-information h2 {
@@ -382,8 +374,6 @@
 
   </main>
 
-  <!-- STATIC PROJECT INFORMATION -->
-
   <aside class="project-information" id="project-information">
     <a href="serenade.html" id="project-info-link">
       <h2 id="info-title">Serenade</h2>
@@ -427,7 +417,7 @@
         : 1 - Math.pow(-2 * t + 2, 3) / 2;
     }
 
-    /* PANEL HEIGHTS AND SPACING */
+    /* CALCULATE PANEL HEIGHTS AND SPACING */
 
     function layoutPanels() {
       if (!panels.length) return;
@@ -466,7 +456,7 @@
         `${Math.max(0, (viewportHeight - lastHeight) / 2)}px`;
     }
 
-    /* TARGET SCROLL POSITION */
+    /* FIND THE SCROLL POSITION FOR EACH PROJECT */
 
     function getTargetY(index) {
       const panel = panels[index];
@@ -482,7 +472,7 @@
       );
     }
 
-    /* ALIGN INFORMATION WITH IMAGE BOTTOM */
+    /* ALIGN INFORMATION WITH THE FINAL IMAGE POSITION */
 
     function alignProjectInformation() {
       if (!isDesktop()) {
@@ -498,12 +488,15 @@
 
       if (!image) return;
 
-      const imageBottom = image.getBoundingClientRect().bottom;
+      const imageHeight = image.getBoundingClientRect().height;
+
+      const imageBottom =
+        (window.innerHeight + imageHeight) / 2;
 
       info.style.top = `${imageBottom}px`;
     }
 
-    /* CHANGE TEXT INSTANTLY, WITHOUT TRANSITION */
+    /* UPDATE THE INFORMATION INSTANTLY */
 
     function setActiveProject(id) {
       const panel = document.getElementById(id);
@@ -532,17 +525,11 @@
         }
       });
 
-      const alignmentDelay = isAnimating
-        ? SCROLL_DURATION + 100
-        : 100;
-
-      window.setTimeout(
-        alignProjectInformation,
-        alignmentDelay
-      );
+      // Reposition instantly. The information does not follow the image.
+      alignProjectInformation();
     }
 
-    /* SMOOTH IMAGE NAVIGATION */
+    /* SMOOTH TRANSITION BETWEEN PROJECTS */
 
     function animateToProject(index) {
       if (isAnimating) return;
@@ -563,7 +550,7 @@
       currentTargetIndex = targetIndex;
       isAnimating = true;
 
-      // The text changes instantly. Only the image scrolls.
+      // Change the information immediately, independently of the image.
       setActiveProject(targetPanel.id);
 
       function animate(currentTime) {
@@ -596,7 +583,7 @@
       requestAnimationFrame(animate);
     }
 
-    /* ACTIVE PROJECT DETECTION */
+    /* DETECT THE PROJECT CLOSEST TO THE VIEWPORT CENTRE */
 
     function getClosestProjectIndex() {
       const viewportCenter = window.innerHeight / 2;
@@ -631,7 +618,7 @@
       }
     }
 
-    /* WHEEL NAVIGATION */
+    /* DESKTOP WHEEL NAVIGATION: ONE PROJECT PER SCROLL */
 
     function handleWheel(event) {
       if (!isDesktop()) return;
@@ -685,7 +672,7 @@
       });
     });
 
-    /* MANUAL SCROLL */
+    /* MOBILE AND MANUAL SCROLL */
 
     window.addEventListener("scroll", () => {
       updateActiveOnScroll();
